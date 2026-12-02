@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسقط المطبخ 2D | بتاع الألوميتال</title>
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--y:#f5c21b;--ink:#1c1a14;--mut:#6b675c;--line:#e6e2d6}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f7f5ee;color:var(--ink);font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+header{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9;flex-wrap:wrap}
+h1{font-size:15px;margin:0;font-weight:900;flex:1;white-space:nowrap}
+h1 span{background:var(--y);border-radius:7px;padding:1px 6px;margin-inline-end:5px}
+button{font:inherit;cursor:pointer;background:#fff;border:1.5px solid #ddd8ca;border-radius:10px;padding:7px 10px;min-height:36px;font-size:13px;font-weight:700}
+button.y{background:var(--y);border-color:var(--y)}
+#wrap{padding:8px;max-width:1100px;margin:0 auto}
+#shot{width:100%;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+#bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:#fff;border-top:1px solid var(--line);position:sticky;bottom:0}
+select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;max-width:46vw}
+#note{font-size:12px;color:var(--mut);padding:0 12px 10px}
+#toast{position:fixed;inset-inline:0;bottom:70px;text-align:center;pointer-events:none;z-index:99}
+#toast b{display:inline-block;background:#141310;color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;opacity:0;transition:.2s}
+#toast b.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+ <h1><span>▦</span> مسقط المطبخ <b style="color:#b78f00">2D</b></h1>
+ <button class="y" id="bWa" style="font-weight:900">ابعت واتساب</button>
+ <button id="bRoom">الغرفة</button>
+</header>
+<div id="wrap"><img id="shot" alt="مسقط المطبخ"></div>
+<div id="note">نسخة 2D خالصة: مفيش 3D ولا WebGL هنا — بتفتح على أي متصفح وعلى أي موبايل. المسقط والأبعاد والجدول بيتولدوا من الوحدات اللي تحت.</div>
+<div id="bar">
+ <select id="sel"></select>
+ <button id="bRot">دوّر</button>
+ <button id="bDel">حذف</button>
+ <select id="add">
+  <option value="">+ ضيف وحدة…</option>
+  <option value="base60">أرضية 60</option>
+  <option value="base80">أرضية 80</option>
+  <option value="dr60">أدراج 60</option>
+  <option value="sink120">وحدة حوض 120</option>
+  <option value="hob60">وحدة بوتاجاز 60</option>
+  <option value="wall60">علوية 60</option>
+  <option value="wall80">علوية 80</option>
+  <option value="tall60">دولاب طويل 60</option>
+  <option value="fr70">تلاجة 70</option>
+  <option value="isl120">جزيرة 120</option>
+ </select>
+ <button id="bPdf">PDF</button>
+ <button id="bPng">صورة</button>
+</div>
+<div id="toast"><b></b></div>
+<script>
+const SEED={"room":{"w":380,"d":320,"h":265},"units":[{"id":1,"key":"oven","name":"دولاب فرن 60","kind":"oven","style":"","w":60,"d":60,"h":210,"e":0,"glass":0,"rot":0,"x":30,"y":31,"wood":0},{"id":2,"key":"dr60","name":"وحدة أدراج 60","kind":"drawer","style":"","w":60,"d":60,"h":85,"e":0,"drawers":3,"glass":0,"rot":0,"x":90,"y":31,"wood":0},{"id":3,"key":"sink120","name":"وحدة حوض 120","kind":"sink","style":"","w":120,"d":60,"h":85,"e":0,"doors":2,"glass":0,"rot":0,"x":180,"y":31,"wood":0},{"id":4,"key":"hob60","name":"وحدة بوتاجاز 60","kind":"hob","style":"","w":60,"d":60,"h":85,"e":0,"doors":1,"drawers":1,"glass":0,"rot":0,"x":270,"y":31,"wood":0},{"id":5,"key":"dr80","name":"وحدة أدراج 80","kind":"drawer","style":"","w":80,"d":60,"h":85,"e":0,"drawers":3,"glass":0,"rot":0,"x":340,"y":31,"wood":0},{"id":6,"key":"w60","name":"علوية 60","kind":"wall","style":"","w":60,"d":32,"h":70,"e":145,"doors":2,"glass":0,"rot":0,"x":90,"y":17,"wood":0},{"id":7,"key":"hood","name":"شفاط 60","kind":"hood","style":"","w":60,"d":50,"h":20,"e":150,"glass":0,"rot":0,"x":270,"y":26,"wood":0},{"id":8,"key":"w80","name":"علوية 80","kind":"wall","style":"","w":80,"d":32,"h":70,"e":145,"doors":2,"glass":0,"rot":0,"x":340,"y":17,"wood":0},{"id":9,"key":"ws2","name":"سحاب ضلفتين","kind":"window","style":"slide2","w":110,"d":9,"h":125,"e":95,"glass":0,"rot":0,"x":180,"y":4.5,"wood":0,"col":"#3A3E42"},{"id":10,"key":"spice","name":"رف توابل","kind":"spice","style":"","w":40,"d":16,"h":30,"e":120,"glass":0,"rot":0,"x":270,"y":9,"wood":0},{"id":11,"key":"d1","name":"باب فردي","kind":"door","style":"single","w":90,"d":9,"h":210,"e":0,"glass":0,"rot":90,"x":4.5,"y":215,"wood":0,"col":"#3A3E42"},{"id":12,"key":"fr90","name":"تلاجة جانبين 90","kind":"fridge","style":"","w":90,"d":75,"h":180,"e":0,"glass":0,"rot":270,"x":342.5,"y":245,"wood":0,"col":"#9EA3A8"},{"id":13,"key":"isl","name":"جزيرة 120","kind":"island","style":"","w":120,"d":70,"h":90,"e":0,"doors":2,"glass":0,"rot":0,"x":190,"y":190,"wood":0,"ccol":"#2E2E2E"}],"nid":14,"def":{"front":"#F2EDE2","counter":"#2E2E2E","floor":"#E9E4D8","wall":"#F6F4EE","frame":"#A5A8A6","mode":"mdf","aluPanel":"#FFFFFF","tex":"marble","glassHex":"#DFF0F7","glassKind":"clear","ledOn":1,"spots":1,"cove":1,"pendants":0,"daylight":1,"bright":1},"snap":true,"shadow":true,"grid":true,"quality":false,"dims":0};
+const S=JSON.parse(JSON.stringify(SEED));
+S.def=S.def||{};S.def.front=S.def.front||'#F2EDE2';S.def.counter=S.def.counter||'#2E2E2E';
+function halfOf(u){const r=((u.rot||0)%360+360)%360;return (r===90||r===270)?{hx:u.d/2,hy:u.w/2}:{hx:u.w/2,hy:u.d/2}}
+let tT;
+function toast(m){const b=document.querySelector('#toast b');b.textContent=m;b.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>b.classList.remove('on'),2200)}
+/* ---------------- ورقة المسقط التنفيذي: مسقط أفقي بالأبعاد + ٤ واجهات، كلها من بيانات المشروع ---------------- */
+(function(){
+ const WA='201204433469';
+ const F='"Noto Sans Arabic",Tahoma,Arial,sans-serif';
+ const INK='#141310',DIM='#3a3833',GREY='#6b675c',GOLD='#f5c21b',PAPER='#ffffff',LIGHT='#f2efe6';
+ const SW=2000,SH=1250;
+ let REG={};
+
+ function half(u){return halfOf(u)}
+ function bbox(u){const h=half(u);return{x1:u.x-h.hx,x2:u.x+h.hx,y1:u.y-h.hy,y2:u.y+h.hy}}
+ function wallOf(u){
+  const r=S.room,b=bbox(u);
+  const c=[['A',b.y1],['B',r.d-b.y2],['C',b.x1],['D',r.w-b.x2]];
+  c.sort((p,q)=>p[1]-q[1]);
+  return c[0][1]<=5?c[0][0]:null;
+ }
+ const WNAME={A:'الحيطة الشمالية',B:'الحيطة الجنوبية',C:'الحيطة الغربية',D:'الحيطة الشرقية'};
+
+ function index(){
+  const rows=[];
+  ['A','B','C','D'].forEach(w=>{
+   const list=S.units.filter(u=>wallOf(u)===w);
+   list.sort((a,b)=>{
+    const A=bbox(a),B=bbox(b);
+    return (w==='A'||w==='B')?(A.x1-B.x1):(A.y1-B.y1);
+   });
+   list.forEach(u=>{
+    const b=bbox(u);
+    const a0=(w==='A'||w==='B')?b.x1:b.y1, a1=(w==='A'||w==='B')?b.x2:b.y2;
+    rows.push({u:u,wall:w,a0:a0,a1:a1});
+   });
+  });
+  // units not on a wall (islands) get the next numbers
+  S.units.filter(u=>!wallOf(u)).forEach(u=>{rows.push({u:u,wall:null,a0:0,a1:0})});
+  rows.forEach((r,i)=>r.n=i+1);
+  return rows;
+ }
+
+ function fit(g,txt,maxw,fs){
+  let s=fs;
+  g.font='600 '+s+'px '+F;
+  while(g.measureText(txt).width>maxw-4&&s>9){s--;g.font='600 '+s+'px '+F}
+  return g.measureText(txt).width<=maxw-4;
+ }
+ function dimH(g,x1,x2,y,label,fs){
+  g.save();g.strokeStyle=DIM;g.lineWidth=1.1;
+  g.beginPath();g.moveTo(x1,y);g.lineTo(x2,y);g.stroke();
+  [x1,x2].forEach(x=>{g.beginPath();g.moveTo(x-4,y+4);g.lineTo(x+4,y-4);g.stroke()});
+  const w=Math.abs(x2-x1),mx=(x1+x2)/2;
+  if(label&&w>13){
+   g.fillStyle=INK;g.textAlign='center';
+   let vert=false;fit(g,label,w,fs||20)||(vert=true);
+   const key='h'+Math.round(y);const reg=REG[key]||(REG[key]=[]);
+   let size=vert?Math.min(15,fs||20):(fs||20),drawn=false;
+   for(;size>=9;size-=2){
+    g.font='600 '+size+'px '+F;
+    const tw=vert?size+3:g.measureText(label).width;
+    const x0=mx-tw/2,x1b=mx+tw/2;
+    if(!reg.some(iv=>x1b>iv[0]-2&&x0<iv[1]+2)){
+     reg.push([x0,x1b]);
+     if(vert){g.save();g.translate(mx,y-5);g.rotate(-Math.PI/2);g.textBaseline='bottom';g.fillText(label,0,0);g.restore()}
+     else{g.textBaseline='bottom';g.fillText(label,mx,y-5)}
+     drawn=true;break;
+    }
+   }
+  }
+  g.restore();
+ }
+ function dimV(g,y1,y2,x,label,fs){
+  g.save();g.strokeStyle=DIM;g.lineWidth=1.1;
+  g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.stroke();
+  [y1,y2].forEach(y=>{g.beginPath();g.moveTo(x-4,y+4);g.lineTo(x+4,y-4);g.stroke()});
+  const h=Math.abs(y2-y1),my=(y1+y2)/2;
+  if(label&&h>13){
+   g.fillStyle=INK;
+   const key='v'+Math.round(x);const reg=REG[key]||(REG[key]=[]);
+   let size=fs||20;
+   for(;size>=9;size-=2){
+    g.font='600 '+size+'px '+F;
+    const th=Math.min(g.measureText(label).width,h);
+    const a0=my-th/2,a1=my+th/2;
+    if(!reg.some(iv=>a1>iv[0]-2&&a0<iv[1]+2)){
+     reg.push([a0,a1]);
+     g.save();g.translate(x-6,my);g.rotate(-Math.PI/2);g.textAlign='center';
+     if(fit(g,label,h,size)){g.textBaseline='bottom';g.fillText(label,0,0)}
+     else{g.textBaseline='middle';g.textAlign='right';g.fillText(label,-2,0)}
+     g.restore();break;
+    }
+   }
+  }
+  g.restore();
+ }
+ /* سلاسل من غير تكرار: الوحدة العلوية فوق الأرضية بتدي نفس البُعد */
+ function segs(list){
+  const seen={},out=[];
+  list.forEach(rw=>{
+   const k=Math.round(rw.a0)+'|'+Math.round(rw.a1);
+   if(seen[k])return;seen[k]=1;out.push(rw);
+  });
+  return out;
+ }
+ function ext(g,x1,y1,x2,y2){g.save();g.strokeStyle='#b9b4a6';g.lineWidth=.9;g.setLineDash([]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.restore()}
+ function num(g,x,y,n){
+  g.save();g.fillStyle=GOLD;g.beginPath();g.arc(x,y,15,0,7);g.fill();g.strokeStyle='#141310';g.lineWidth=1.4;g.stroke();
+  g.fillStyle='#141310';g.font='800 19px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText(String(n),x,y+1);g.restore();
+ }
+
+ /* ---------- المسقط الأفقي ---------- */
+ function drawPlan(g,X,Y,W,H,rows){
+  const r=S.room,wt=12;
+  const sc=Math.min((W-175)/(r.w+2*wt),(H-175)/(r.d+2*wt));
+  const ox=X+W/2-r.w*sc/2, oy=Y+H/2-r.d*sc/2;
+  const px=x=>ox+x*sc, py=y=>oy+y*sc;
+  // الأرضية والحيطان
+  g.fillStyle='#f7f4ec';g.fillRect(px(0),py(0),r.w*sc,r.d*sc);
+  g.strokeStyle='#141310';g.lineWidth=2.4;g.strokeRect(px(0),py(0),r.w*sc,r.d*sc);
+  g.lineWidth=1.2;g.strokeRect(px(0)-wt*sc,py(0)-wt*sc,r.w*sc+2*wt*sc,r.d*sc+2*wt*sc);
+  g.fillStyle='#e9e5d8';
+  g.fillRect(px(0)-wt*sc,py(0)-wt*sc,r.w*sc+2*wt*sc,wt*sc);
+  g.fillRect(px(0)-wt*sc,py(r.d),r.w*sc+2*wt*sc,wt*sc);
+  g.fillRect(px(0)-wt*sc,py(0),wt*sc,r.d*sc);
+  g.fillRect(px(r.w),py(0),wt*sc,r.d*sc);
+  // شبكة خفيفة كل ٥٠ سم
+  g.save();g.strokeStyle='#00000010';g.lineWidth=1;
+  for(let x=50;x<r.w;x+=50){g.beginPath();g.moveTo(px(x),py(0));g.lineTo(px(x),py(r.d));g.stroke()}
+  for(let y=50;y<r.d;y+=50){g.beginPath();g.moveTo(px(0),py(y));g.lineTo(px(r.w),py(y));g.stroke()}
+  g.restore();
+  // الوحدات
+  const order={base:1,drawer:1,corner:1,cornerL:1,sink:1,hob:1,dw:1,micro:1,island:1,tall:2,oven:2,fridge:2,wall:3,wallcorner:3,hood:3,shelf:3,duct:3,spice:3,rail:3};
+  rows.forEach(rw=>{
+   const u=rw.u,b=bbox(u);
+   const x1=px(b.x1),x2=px(b.x2),y1=py(b.y1),y2=py(b.y2);
+   const wallU=['wall','wallcorner','hood','shelf','duct','spice','rail'].indexOf(u.kind)>=0;
+   const tall=['tall','oven','fridge'].indexOf(u.kind)>=0;
+   g.save();
+   g.lineWidth=1.6;g.strokeStyle='#141310';
+   g.fillStyle=wallU?'#dedacb':(tall?'#e4e0d2':'#ffffff');
+   g.fillRect(x1,y1,x2-x1,y2-y1);
+   g.strokeRect(x1,y1,x2-x1,y2-y1);
+   if(wallU){g.setLineDash([7,5]);g.strokeStyle='#5c5850';g.lineWidth=1.2;g.strokeRect(x1,y1,x2-x1,y2-y1);g.setLineDash([])}
+   if(tall){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.moveTo(x2,y1);g.lineTo(x1,y2);g.lineWidth=1;g.strokeStyle='#8b8677';g.stroke()}
+   // الأجهزة
+   const cx=(x1+x2)/2,cy=(y1+y2)/2,sx=(x2-x1),sy=(y2-y1);
+   if(u.kind==='sink'){g.strokeStyle='#141310';g.lineWidth=1.6;g.strokeRect(cx-sx*.3,cy-sy*.24,sx*.6,sy*.48);g.beginPath();g.arc(cx,cy-sy*.34,Math.min(6,sx*.07),0,7);g.stroke()}
+   if(u.kind==='hob'){g.strokeStyle='#141310';g.lineWidth=1.6;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(o=>{g.beginPath();g.arc(cx+o[0]*sx*.2,cy+o[1]*sy*.2,Math.min(11,Math.min(sx,sy)*.14),0,7);g.stroke()})}
+   if(u.kind==='dw'||u.kind==='oven'){g.strokeStyle='#8b8677';g.lineWidth=1.2;g.strokeRect(x1+4,y1+4,x2-x1-8,y2-y1-8)}
+   // اسم الوحدة لو فيه مساحة
+   const name=(u.name||'').replace(/^\S+\s/,'');
+   if(name&&(x2-x1)>70&&(y2-y1)>40){g.fillStyle=GREY;g.font='500 14px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText(name,cx,cy+(u.kind==='sink'||u.kind==='hob'?sy*.34:0))}
+   g.restore();
+   num(g,x2-17,y1+17,rw.n);
+  });
+  // سلاسل الأبعاد على الأربع جوانب
+  const c1=py(r.d)+wt*sc+30, c2=py(r.d)+wt*sc+66;
+  const t1=py(0)-wt*sc-30, t2=py(0)-wt*sc-66;
+  const l1=px(0)-wt*sc-30, l2=px(0)-wt*sc-66;
+  const r1=px(r.w)+wt*sc+30, r2=px(r.w)+wt*sc+66;
+  // الوحدات على الحيطة الشمالية والجنوبية
+  ['A','B'].forEach(w=>{
+   const list=segs(rows.filter(rw=>rw.wall===w));
+   if(!list.length){const yy=(w==='A')?t2:c2;dimH(g,px(0),px(r.w),yy,String(r.w),22);return}
+   const y=(w==='A')?t1:c1, y2=(w==='A')?t2:c2;
+   list.forEach(rw=>{const a=px(rw.a0),b2=px(rw.a1);ext(g,a,(w==='A')?py(0)-wt*sc:py(r.d)+wt*sc,a,y);ext(g,b2,(w==='A')?py(0)-wt*sc:py(r.d)+wt*sc,b2,y);dimH(g,a,b2,y,String(rw.u.w),18)});
+   ext(g,px(0),(w==='A')?py(0)-wt*sc:py(r.d)+wt*sc,px(0),y2);
+   ext(g,px(r.w),(w==='A')?py(0)-wt*sc:py(r.d)+wt*sc,px(r.w),y2);
+   dimH(g,px(0),px(r.w),y2,String(r.w),22);
+  });
+  ['C','D'].forEach(w=>{
+   const list=segs(rows.filter(rw=>rw.wall===w));
+   if(!list.length){const xx=(w==='C')?l2:r2;dimV(g,py(0),py(r.d),xx,String(r.d),22);return}
+   const x=(w==='C')?l1:r1, x2=(w==='C')?l2:r2;
+   list.forEach(rw=>{const a=py(rw.a0),b2=py(rw.a1);ext(g,(w==='C')?px(0)-wt*sc:px(r.w)+wt*sc,a,x,a);ext(g,(w==='C')?px(0)-wt*sc:px(r.w)+wt*sc,b2,x,b2);dimV(g,a,b2,x,String(rw.u.w),18)});
+   ext(g,(w==='C')?px(0)-wt*sc:px(r.w)+wt*sc,py(0),x2,py(0));
+   ext(g,(w==='C')?px(0)-wt*sc:px(r.w)+wt*sc,py(r.d),x2,py(r.d));
+   dimV(g,py(0),py(r.d),x2,String(r.d),22);
+  });
+  // عنوان المسقط
+  g.save();g.fillStyle=INK;g.font='800 26px '+F;g.textAlign='right';g.textBaseline='top';
+  g.fillText('مسقط أفقي',X+W,Y-34);g.font='600 17px '+F;g.fillStyle=GREY;g.fillText('(كل المقاسات سم)',X+W-160,Y-32);g.restore();
+ }
+
+ /* ---------- الواجهات ---------- */
+ function drawElev(g,X,Y,W,H,wall,rows){
+  const L=(wall==='A'||wall==='B')?S.room.w:S.room.d, rh=S.room.h;
+  const padL=60,padR=12;
+  const sc=Math.min((W-padL-padR)/L,(H-126)/rh);
+  const baseY=Y+H-36;
+  const x0=X+W-padR;                       // نبدأ من اليمين (اتجاه عربي)
+  const px=a=>x0-a*sc;
+  const py=z=>baseY-z*sc;
+  const list=rows.filter(rw=>rw.wall===wall);
+  // وجه الحيطة
+  g.save();g.fillStyle='#faf8f2';g.fillRect(px(L),py(rh),L*sc,rh*sc);
+  g.strokeStyle='#c9c4b5';g.lineWidth=1;g.strokeRect(px(L),py(rh),L*sc,rh*sc);
+  g.restore();
+  // الأرضية والسقف
+  g.save();
+  g.strokeStyle='#141310';g.lineWidth=2;g.beginPath();g.moveTo(px(0),py(0));g.lineTo(px(L),py(0));g.stroke();
+  g.strokeStyle='#8b8677';g.lineWidth=1;g.setLineDash([8,6]);g.beginPath();g.moveTo(px(0),py(rh));g.lineTo(px(L),py(rh));g.stroke();g.setLineDash([]);
+  g.restore();
+  if(!list.length){
+   g.save();g.fillStyle=GREY;g.font='600 19px '+F;g.textAlign='center';g.fillText('واجهة فاضية',(px(0)+px(L))/2,py(rh/2));g.restore();
+  }
+  list.forEach(rw=>{
+   const u=rw.u,e=u.e||0;
+   const ax1=px(rw.a1),ax2=px(rw.a0);           // معكوس لأن الاتجاه من اليمين
+   const yTop=py(e+u.h),yBot=py(e);
+   const wallU=['wall','wallcorner','hood','shelf','duct','spice','rail'].indexOf(u.kind)>=0;
+   g.save();
+   g.fillStyle=wallU?'#f0ece0':'#ffffff';g.strokeStyle='#141310';g.lineWidth=1.8;
+   g.fillRect(ax1,yTop,ax2-ax1,yBot-yTop);g.strokeRect(ax1,yTop,ax2-ax1,yBot-yTop);
+   // تقسيم الضلف والأدراج
+   const dn=u.doors||0, dr=u.drawers||0;
+   g.strokeStyle='#141310';g.lineWidth=1.2;
+   if(dn>1){for(let i=1;i<dn;i++){const x=ax1+(ax2-ax1)*i/dn;g.beginPath();g.moveTo(x,yTop+2);g.lineTo(x,yBot-2);g.stroke()}}
+   if(dr>0){for(let i=1;i<=dr;i++){const y=yBot-(yBot-yTop)*i/(dr+1);g.beginPath();g.moveTo(ax1+2,y);g.lineTo(ax2-2,y);g.stroke()}}
+   // المقابض
+   if(dn&&(ax2-ax1)>26){g.fillStyle='#141310';const hx=dn>1?ax1+(ax2-ax1)/dn-7:ax2-9;g.fillRect(hx,yTop+(yBot-yTop)*0.45,4,Math.min(26,(yBot-yTop)*0.22))}
+   g.restore();
+   num(g,ax2-16,yTop+16,rw.n);
+   // اسم الجزء لو فيه مساحة
+   const nm=(u.name||'');
+   if(nm&&(ax2-ax1)>86){g.save();g.fillStyle=GREY;g.font='500 14px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText(nm,(ax1+ax2)/2,(yTop+yBot)/2);g.restore()}
+  });
+  // خط سطح العمل فوق وحدات الأرضية
+  const hasBase=list.some(rw=>['base','drawer','sink','hob','dw','micro','corner','cornerL','island'].indexOf(rw.u.kind)>=0);
+  if(hasBase){g.save();g.strokeStyle='#141310';g.lineWidth=1.4;g.beginPath();g.moveTo(px(L),py(90));g.lineTo(px(0),py(90));g.stroke();
+   g.fillStyle=GREY;g.font='600 14px '+F;g.textAlign='left';g.textBaseline='bottom';g.fillText('سطح العمل ٩٠',px(L)+2,py(90)-2);g.restore()}
+  // سلسلة الأبعاد فوق (عرض كل وحدة) + الإجمالي
+  const cy1=py(rh)-30,cy2=baseY+30;
+  segs(list).forEach(rw=>{
+   const a=px(rw.a1),b=px(rw.a0);
+   ext(g,a,py(rh),a,cy1);ext(g,b,py(rh),b,cy1);
+   dimH(g,a,b,cy1,String(rw.u.w),18);
+  });
+  dimH(g,px(L),px(0),cy2,String(L),20);
+  // سلسلة الارتفاعات على الجانب
+  const lv=[0,10,85,90,140,210,rh].filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
+  const vx=px(L)-22;
+  for(let i=0;i<lv.length-1;i++){
+   const a=lv[i],b=lv[i+1];
+   if((b-a)*sc<14)continue;
+   dimV(g,py(b),py(a),vx,String(Math.round(b-a)),17);
+  }
+  // عنوان الواجهة
+  g.save();g.fillStyle=INK;g.font='800 20px '+F;g.textAlign='right';g.textBaseline='top';
+  g.fillStyle=INK;g.font='800 15px '+F;g.textAlign='right';g.fillText(WNAME[wall],px(0),baseY+30);
+  g.font='600 13px '+F;g.fillStyle=GREY;g.textAlign='left';g.fillText('طول '+L+' · '+list.length+' وحدة',px(L),baseY+31);g.restore();
+ }
+
+ /* ---------- الجدول ---------- */
+ function drawTable(g,X,Y,W,H,rows){
+  const cols=['#','الوحدة','العرض','العمق','الارتفاع','الحيطة'];
+  const cw=[70,Math.max(240,W-70-110-110-130-210),110,110,130,210];
+  const rh=28;
+  let perCol=rows.length||1;
+  const groups=[rows.slice(0,perCol)];
+  groups.forEach((grp,gi)=>{
+   const gx=X;
+   g.save();
+   g.fillStyle=GOLD;g.fillRect(gx,Y,W,rh);
+   let cx=gx+W;
+   cols.forEach((c,i)=>{cx-=cw[i];g.fillStyle='#141310';g.font='800 18px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText(c,cx+cw[i]/2,Y+rh/2)});
+   grp.forEach((rw,ri)=>{
+    const y=Y+rh+ri*rh;
+    g.fillStyle=ri%2?'#faf8f1':'#fff';g.fillRect(gx,y,W,rh);
+    g.strokeStyle='#e6e2d6';g.lineWidth=1;g.beginPath();g.moveTo(gx,y+rh);g.lineTo(gx+W,y+rh);g.stroke();
+    const vals=[String(rw.n),(rw.u.name||''),String(rw.u.w),String(rw.u.d),String(rw.u.h),rw.wall?WNAME[rw.wall].replace('الحيطة ','').replace('ية',''):'جزيرة'];
+    let x2=gx+W;
+    vals.forEach((v,i)=>{x2-=cw[i];g.fillStyle=INK;g.font=(i===0?'800 18px ':'600 17px ')+F;g.textAlign='center';g.textBaseline='middle';g.fillText(v,x2+cw[i]/2,y+rh/2)});
+   });
+   g.restore();
+  });
+ }
+
+ /* ---------- تجميع الورقة ---------- */
+ function build(){
+  REG={};
+  const rows=index();
+  const c=document.createElement('canvas');c.width=SW;c.height=SH;
+  const g=c.getContext('2d');
+  g.fillStyle=PAPER;g.fillRect(0,0,SW,SH);
+  // شريط علوي
+  g.fillStyle=GOLD;g.fillRect(0,0,SW,8);
+  g.direction='rtl';g.textAlign='right';g.textBaseline='top';
+  g.fillStyle=INK;g.font='900 42px '+F;g.fillText('مسقط تنفيذي — مطبخ',SW-56,36);
+  g.font='700 22px '+F;g.fillStyle=GREY;
+  const r=S.room;
+  g.fillText('الغرفة '+r.w+' × '+r.d+' سم · ارتفاع '+r.h+' سم · '+S.units.length+' وحدة · كل المقاسات بالسنتيمتر',SW-56,92);
+  g.textAlign='left';g.fillStyle=INK;g.font='800 24px '+F;g.fillText('بتاع الوميتال',56,40);
+  g.font='600 19px '+F;g.fillStyle=GREY;g.fillText('01204433469 · 01155475556',56,76);
+  g.strokeStyle='#e6e2d6';g.lineWidth=1.5;g.beginPath();g.moveTo(56,130);g.lineTo(SW-56,130);g.stroke();
+
+  drawPlan(g,60,150,940,610,rows);
+  g.save();g.fillStyle=INK;g.font='800 22px '+F;g.textAlign='right';g.fillText('جدول الوحدات',SW-60,152);g.restore();
+  drawTable(g,1020,186,920,0,rows);
+
+  g.strokeStyle='#e6e2d6';g.lineWidth=1.5;g.beginPath();g.moveTo(56,776);g.lineTo(SW-56,776);g.stroke();
+  const EW=467,EH=356;
+  [['A',0],['B',1],['C',2],['D',3]].forEach(function(a){
+   drawElev(g,60+a[1]*(EW+8),790,EW,EH,a[0],rows);
+  });
+
+  // ملخص سريع
+  const baseK=['base','drawer','sink','hob','dw','micro','corner','cornerL','island'];
+  const wallK=['wall','wallcorner','hood','shelf','duct','spice','rail'];
+  const runB=S.units.filter(u=>baseK.indexOf(u.kind)>=0).reduce((a,u)=>a+u.w,0);
+  const runW=S.units.filter(u=>wallK.indexOf(u.kind)>=0).reduce((a,u)=>a+u.w,0);
+  const stone=S.units.filter(u=>baseK.indexOf(u.kind)>=0).reduce((a,u)=>a+(u.w*u.d)/10000,0);
+  const tallN=S.units.filter(u=>['tall','oven','fridge'].indexOf(u.kind)>=0).length;
+  const lines=[['عدد الوحدات',S.units.length+' وحدة'],
+   ['طول وحدات الأرضية',runB+' سم'],
+   ['طول الوحدات العلوية',runW+' سم'],
+   ['مساحة الرخام',stone.toFixed(2)+' م²'],
+   ['وحدات طويلة وأجهزة',tallN+' وحدة']];
+  let sy=596;
+  g.save();
+  g.fillStyle=GOLD;g.fillRect(1020,sy,920,28);
+  g.fillStyle=INK;g.font='800 18px '+F;g.textAlign='right';g.fillText('ملخص سريع',SW-72,sy+5);
+  lines.forEach((l,i)=>{
+   const y=sy+28+i*28;
+   g.fillStyle=i%2?'#faf8f1':'#fff';g.fillRect(1020,y,920,28);
+   g.fillStyle=GREY;g.font='600 17px '+F;g.textAlign='right';g.fillText(l[0],SW-72,y+5);
+   g.fillStyle=INK;g.font='800 17px '+F;g.textAlign='left';g.fillText(l[1],1032,y+5);
+  });
+  g.strokeStyle='#e6e2d6';g.lineWidth=1;g.strokeRect(1020,sy,920,28+lines.length*28);
+  g.restore();
+
+  // بلوك العنوان
+  const ty=SH-86;
+  g.fillStyle='#141310';g.fillRect(56,ty,SW-112,64);
+  g.save();g.direction='rtl';g.textAlign='right';g.fillStyle=GOLD;g.font='800 24px '+F;g.fillText('بتاع الوميتال — مطابخ وشبابيك ألوميتال',SW-80,ty+18);
+  g.textAlign='left';g.fillStyle='#e8e4d8';g.font='600 19px '+F;
+  const d=new Date();const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  g.fillText('تاريخ '+ds+' · مقاسات تُراجع على الطبيعة قبل التنفيذ',80,ty+20);g.restore();
+  return {canvas:c,rows:rows};
+ }
+
+ /* ---------- PDF ---------- */
+ function b64(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+ function pdf(c){
+  const jpg=b64(c.toDataURL('image/jpeg',0.92));const iw=c.width,ih=c.height;
+  const PW=1190,PH=Math.round(1190*ih/iw);const enc=new TextEncoder();const parts=[];let off=0;const xr=[];
+  const push=(x)=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);off+=u.length};
+  push('%PDF-1.4\n');
+  const obj=(n,body,stream)=>{xr[n]=off;push(n+' 0 obj\n'+body);if(stream){push('\nstream\n');push(stream);push('\nendstream')}push('\nendobj\n')};
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>');
+  obj(4,'<</Type/XObject/Subtype/Image/Width '+iw+'/Height '+ih+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>',jpg);
+  const cs='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
+  obj(5,'<</Length '+cs.length+'>>',enc.encode(cs));
+  const xo=off;let x='xref\n0 6\n0000000000 65535 f \n';
+  for(let i=1;i<=5;i++)x+=String(xr[i]).padStart(10,'0')+' 00000 n \n';
+  push(x+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+xo+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'});
+ }
+ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+
+ /* ---------- العرض ---------- */
+ function show(res){
+  const c=res.canvas;
+  const old=document.getElementById('shM');if(old)old.remove();
+  const m=document.createElement('div');m.id='shM';
+  m.style.cssText='position:fixed;inset:0;z-index:130;background:#141310ee;display:flex;flex-direction:column;padding:8px;gap:8px';
+  const bar=document.createElement('div');
+  bar.style.cssText='display:flex;gap:6px;flex-wrap:wrap;justify-content:center';
+  const wrap=document.createElement('div');wrap.style.cssText='flex:1;overflow:auto;background:#fff;border-radius:10px';
+  const im=document.createElement('img');im.src=c.toDataURL('image/png');
+  im.style.cssText='width:100%;display:block';
+  wrap.appendChild(im);
+  const mk=(t,cls,fn)=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=t;b.style.cssText='font-weight:800';b.onclick=fn;return b};
+  const png=()=>new Promise(r=>c.toBlob(b=>r(b),'image/png'));
+  const msg='أهلاً، ده مسقط المطبخ بتاعي من موقعكم:\n'+location.origin+location.pathname;
+  bar.append(
+   mk('ابعت على واتساب','y',async()=>{
+    try{
+     const pb=pdf(c);const blob=await png();
+     const files=[new File([pb],'kitchen-plan.pdf',{type:'application/pdf'}),new File([blob],'kitchen-plan.png',{type:'image/png'})];
+     if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files:files,text:msg,title:'مسقط المطبخ'});return}
+     dl(pb,'kitchen-plan.pdf');toast('اتحمل المسقط PDF — اختار واتساب وارفقه');
+     setTimeout(()=>{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg)},900);
+    }catch(e){if(e&&e.name==='AbortError')return;toast('مش قادر أجهّز الملف')}
+   }),
+   mk('حفظ PDF','',()=>dl(pdf(c),'kitchen-plan.pdf')),
+   mk('حفظ صورة','',async()=>{const b=await png();dl(b,'kitchen-plan.png')}),
+   mk('إغلاق','',()=>m.remove()));
+  m.append(bar,wrap);
+  document.body.appendChild(m);
+ }
+
+ const btn=document.createElement('button');
+ btn.className='btn sm y';btn.id='bSheet';btn.textContent='مسقط تنفيذي';btn.style.fontWeight='900';
+ const wa=document.getElementById('bWa');
+ if(wa&&wa.parentNode)wa.parentNode.insertBefore(btn,wa);
+ btn.onclick=()=>{
+  if(!S.units.length){toast('ضيف وحدات الأول عشان المسقط يطلع ببيانات');return}
+  toast('بجهّز المسقط…');
+  setTimeout(()=>{try{show(build())}catch(e){toast('حصلت مشكلة في رسم المسقط')}},30);
+ };
+ window.__sheet=build;
+ window.__planShow=show;window.__planPdf=pdf;
+})();
+
+const NEW={
+ base60:{key:'b60',name:'وحدة أرضية 60',kind:'base',w:60,d:60,h:85,e:0,rot:0,doors:2},
+ base80:{key:'b80',name:'وحدة أرضية 80',kind:'base',w:80,d:60,h:85,e:0,rot:0,doors:2},
+ dr60:{key:'dr60',name:'وحدة أدراج 60',kind:'drawer',w:60,d:60,h:85,e:0,rot:0,drawers:3},
+ sink120:{key:'sink120',name:'وحدة حوض 120',kind:'sink',w:120,d:60,h:85,e:0,rot:0,doors:2},
+ hob60:{key:'hob60',name:'وحدة بوتاجاز 60',kind:'hob',w:60,d:60,h:85,e:0,rot:0,doors:2},
+ wall60:{key:'w60',name:'علوية 60',kind:'wall',w:60,d:32,h:70,e:140,rot:0,doors:2},
+ wall80:{key:'w80',name:'علوية 80',kind:'wall',w:80,d:32,h:70,e:140,rot:0,doors:2},
+ tall60:{key:'t60',name:'دولاب طويل 60',kind:'tall',w:60,d:60,h:210,e:0,rot:0,doors:2},
+ fr70:{key:'fr70',name:'تلاجة 70',kind:'fridge',w:70,d:70,h:180,e:0,rot:0},
+ isl120:{key:'isl120',name:'جزيرة 120',kind:'island',w:120,d:70,h:85,e:0,rot:0,doors:2}
+};
+let LAST=null;
+function draw(){
+ try{
+  const r=window.__sheet();LAST=r;
+  document.getElementById('shot').src=r.canvas.toDataURL('image/png');
+  const s=document.getElementById('sel');const cur=s.value;s.innerHTML='';
+  r.rows.forEach(rw=>{const o=document.createElement('option');o.value=rw.n;o.textContent=rw.n+'. '+rw.u.name+' ('+rw.u.w+'×'+rw.u.d+')';s.appendChild(o)});
+  if(cur&&s.querySelector('option[value="'+cur+'"]'))s.value=cur;
+ }catch(e){toast('حصلت مشكلة في الرسم')}
+}
+function selUnit(){
+ const n=+document.getElementById('sel').value;if(!n||!LAST)return null;
+ const rw=LAST.rows.filter(x=>x.n===n)[0];return rw?rw.u:null;
+}
+document.getElementById('bRot').onclick=()=>{const u=selUnit();if(!u)return toast('اختار وحدة الأول');u.rot=(((u.rot||0)+90)%360);draw()};
+document.getElementById('bDel').onclick=()=>{const u=selUnit();if(!u)return toast('اختار وحدة الأول');S.units=S.units.filter(x=>x!==u);draw();toast('اتشالت')};
+document.getElementById('add').onchange=e=>{
+ const k=e.target.value;e.target.value='';if(!k)return;
+ const t=NEW[k];if(!t)return;
+ const u=JSON.parse(JSON.stringify(t));
+ u.id=(S.units.reduce((a,x)=>Math.max(a,x.id||0),0)+1);
+ const same=S.units.filter(x=>(x.rot||0)===0&&Math.abs((x.y||0)-(x.d||60)/2)<3&&(x.e||0)<100);
+ let cx=0;same.forEach(v=>{cx=Math.max(cx,(v.x||0)+(v.w||0)/2)});
+ u.x=Math.min(cx+u.w/2+1,S.room.w-u.w/2);u.y=(u.d||60)/2;u.rot=0;
+ S.units.push(u);draw();toast('اتضافت — دوّرها من تحت');
+};
+document.getElementById('bRoom').onclick=()=>{
+ const w=prompt('عرض الغرفة (سم)',S.room.w);if(!w)return;
+ const d=prompt('طول الغرفة (سم)',S.room.d);if(!d)return;
+ const h=prompt('ارتفاع السقف (سم)',S.room.h);if(!h)return;
+ S.room={w:+w||S.room.w,d:+d||S.room.d,h:+h||S.room.h};draw();
+};
+document.getElementById('bPng').onclick=()=>{const r=LAST||window.__sheet();r.canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kitchen-plan.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)},'image/png')};
+document.getElementById('bPdf').onclick=()=>{const r=LAST||window.__sheet();const b=window.__planPdf(r.canvas);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kitchen-plan.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+draw();
+setTimeout(draw,250);
+</script>
+</body>
+</html>
