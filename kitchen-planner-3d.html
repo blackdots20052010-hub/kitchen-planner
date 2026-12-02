@@ -1170,7 +1170,7 @@ function qSay(){
  const n=document.getElementById('qNow');if(n)n.textContent=txt;
  const s=document.querySelector('#selInfo span');if(s)s.textContent=u.w+' × '+u.d+' × '+u.h+' سم';
 }
-function qMove(u,dx,dy){if(!u)return;u.x+=dx*QS.step;u.y+=dy*QS.step;snapUnit(u);rebuild(u);updateSelBox();qSay()}
+function qMove(u,dx,dy){if(!u)return;u.x+=dx*QS.step;u.y+=dy*QS.step;{const _s=S.snap;S.snap=0;snapUnit(u);S.snap=_s}rebuild(u);updateSelBox();qSay()}
 function qRot(u,s){if(!u)return;u.rot=(((u.rot||0)+s*QS.deg)%360+360)%360;snapUnit(u);rebuild(u);updateSelBox();qSay()}
 function qSize(u,s){if(!u)return;const k=QS.dim;u[k]=Math.max(10,Math.min(600,(u[k]||0)+s*QS.step));snapUnit(u);rebuild(u);updateSelBox();qSay()}
 
