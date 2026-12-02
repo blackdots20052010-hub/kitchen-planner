@@ -243,6 +243,7 @@ header{contain:layout style}
   <button class="btn sm" id="bShot">صورة</button>
   <button class="btn sm" id="bShare">لينك</button>
   <button class="btn sm" id="bBom">خامات</button>
+  <button class="btn sm y" id="bWa" style="font-weight:900">ابعت واتساب</button>
   <button class="btn sm" id="bWalk">مشي جوه</button>
   <input type="file" id="fLoad" accept=".json,application/json" hidden>
  </header>
@@ -1905,6 +1906,98 @@ window.__kp={S,scene,camera,renderer,addUnit,rebuild,renderAll};
  }
  b2.onclick=()=>set(true);b3.onclick=()=>set(false);
  ['cPersp','cFront','cIn'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('click',()=>{if(on){on=false;camera.fov=fov0;camera.updateProjectionMatrix();controls.maxDistance=22;controls.enableRotate=true;b2.classList.remove('on');b3.classList.add('on')}},true)});
+})();
+
+/* send design: image + PDF + WhatsApp */
+(function(){
+ const WA='201204433469';
+ const btn=document.getElementById('bWa');if(!btn)return;
+ function css(c){return '#'+c.replace('#','')}
+ function render3d(q){
+  const rect=canvas.getBoundingClientRect();
+  const cap=(renderer.capabilities&&renderer.capabilities.maxTextureSize)||4096;
+  let W=1400,H=Math.round(1400*((rect.height||600)/(rect.width||900)));H=Math.max(700,Math.min(H,1000));
+  const r2=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  try{
+   r2.setPixelRatio(1);r2.setSize(W,H,false);
+   r2.shadowMap.enabled=!!S.shadow;r2.shadowMap.type=THREE.PCFSoftShadowMap;
+   r2.toneMapping=renderer.toneMapping;r2.toneMappingExposure=renderer.toneMappingExposure||1;r2.outputColorSpace=renderer.outputColorSpace;
+   const cam2=camera.clone();cam2.aspect=W/H;cam2.updateProjectionMatrix();
+   const hid=[];scene.traverse(o=>{if((selBox&&o===selBox)||o.isGridHelper){if(o.visible){o.visible=false;hid.push(o)}}});
+   r2.render(scene,cam2);
+   const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(r2.domElement,0,0);
+   hid.forEach(o=>o.visible=true);
+   return c;
+  }finally{try{r2.dispose();r2.forceContextLoss&&r2.forceContextLoss()}catch(e){}}
+ }
+ function compose(){
+  const v=render3d();const W=v.width,H=v.height,B=300;
+  const c=document.createElement('canvas');c.width=W;c.height=H+B;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,W,H+B);g.drawImage(v,0,0);
+  g.fillStyle='#f5c21b';g.fillRect(0,H,W,8);
+  g.direction='rtl';g.textAlign='right';g.textBaseline='top';
+  const F='"Noto Sans Arabic",system-ui,sans-serif';
+  g.fillStyle='#1c1a14';g.font='800 40px '+F;g.fillText('تصميم مطبخ بتاع الألوميتال',W-40,H+30);
+  g.font='600 28px '+F;g.fillStyle='#4a463a';
+  const r=S.room;g.fillText('مقاسات الغرفة: '+r.w+' × '+r.d+' × '+r.h+' سم',W-40,H+90);
+  const cnt={};S.units.forEach(u=>{if(u.name)cnt[u.name]=(cnt[u.name]||0)+1});
+  const names=Object.keys(cnt).map(k=>k+(cnt[k]>1?' ×'+cnt[k]:''));
+  let line='',y=H+135,rows=0;
+  for(const n of names){const t=line?line+' ، '+n:n;if(g.measureText('الوحدات: '+t).width>W-80&&rows<3){g.fillText('الوحدات: '+line,W-40,y);y+=40;rows++;line=n}else line=t}
+  if(line&&rows<4)g.fillText((rows?'':'الوحدات: ')+line,W-40,y);
+  const sw=[['الواجهات',S.def.front],['الرخامة',S.def.counter],['الأرضية',S.def.floor],['الحيطان',S.def.wall]];
+  let x=W-40;const sy=H+B-70;
+  sw.forEach(([l,h])=>{g.fillStyle=css(h||'#ccc');g.fillRect(x-44,sy,44,44);g.strokeStyle='#bbb';g.strokeRect(x-44,sy,44,44);g.fillStyle='#1c1a14';g.font='600 24px '+F;g.fillText(l+' '+css(h||'').toUpperCase(),x-56,sy+8);x-=330});
+  return c;
+ }
+ function b64(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+ function pdf(c){
+  const jpg=b64(c.toDataURL('image/jpeg',0.9));const iw=c.width,ih=c.height;
+  const PW=842,PH=Math.round(842*ih/iw);const enc=new TextEncoder();const parts=[];let off=0;const xr=[];
+  const push=(x)=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);off+=u.length};
+  push('%PDF-1.4\n');
+  const obj=(n,body,stream)=>{xr[n]=off;push(n+' 0 obj\n'+body);if(stream){push('\nstream\n');push(stream);push('\nendstream')}push('\nendobj\n')};
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>');
+  obj(4,'<</Type/XObject/Subtype/Image/Width '+iw+'/Height '+ih+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>',jpg);
+  const cs='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
+  obj(5,'<</Length '+cs.length+'>>',enc.encode(cs));
+  const xo=off;let x='xref\n0 6\n0000000000 65535 f \n';
+  for(let i=1;i<=5;i++)x+=String(xr[i]).padStart(10,'0')+' 00000 n \n';
+  push(x+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+xo+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'});
+ }
+ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+ function modal(c,pdfBlob,pngBlob){
+  const old=document.getElementById('waM');if(old)old.remove();
+  const m=document.createElement('div');m.id='waM';
+  m.style.cssText='position:fixed;inset:0;z-index:120;background:#000a;display:grid;place-items:center;padding:12px';
+  const link=location.origin+location.pathname+'#d='+packState();
+  const msg='أهلاً، ده تصميم المطبخ بتاعي من موقعكم:\n'+link;
+  const box=document.createElement('div');
+  box.style.cssText='background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:94vh;overflow:auto;padding:12px;text-align:center';
+  const im=document.createElement('img');im.src=c.toDataURL('image/jpeg',0.8);im.style.cssText='width:100%;border-radius:10px;border:1px solid #e6e2d6';
+  const mk=(t,cls,fn)=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=t;b.style.cssText='width:100%;margin-top:8px;font-weight:800';b.onclick=fn;return b};
+  const files=[new File([pdfBlob],'kitchen-design.pdf',{type:'application/pdf'}),new File([pngBlob],'kitchen-design.jpg',{type:'image/jpeg'})];
+  box.append(im,
+   mk('ابعت على واتساب (01204433469)','y',async()=>{
+    try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text:msg,title:'تصميم مطبخ'});return}}catch(e){if(e&&e.name==='AbortError')return}
+    dl(pdfBlob,'kitchen-design.pdf');toast('اتحمل الـPDF، اختار واتساب وارفقه');
+    setTimeout(()=>{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg)},900);
+   }),
+   mk('حفظ PDF','',()=>dl(pdfBlob,'kitchen-design.pdf')),
+   mk('حفظ صورة','',()=>dl(pngBlob,'kitchen-design.jpg')),
+   mk('إغلاق','',()=>m.remove()));
+  m.appendChild(box);m.addEventListener('click',e=>{if(e.target===m)m.remove()});document.body.appendChild(m);
+ }
+ btn.onclick=()=>{
+  toast('بجهّز التصميم…');
+  setTimeout(()=>{
+   try{const c=compose();const pb=pdf(c);const jb=new Blob([b64(c.toDataURL('image/jpeg',0.9))],{type:'image/jpeg'});modal(c,pb,jb)}
+   catch(e){toast('حصلت مشكلة في تجهيز الملف')}
+  },40);
+ };
 })();
 </script>
 </body>
