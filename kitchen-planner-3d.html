@@ -24,7 +24,8 @@ header h1 .g{color:var(--gd)}
 .btn.on{background:var(--y);border-color:var(--ink);color:#111}
 .btn.sm{padding:5px 9px;min-height:32px;font-size:12.5px;border-radius:9px}
 main{display:grid;grid-template-columns:266px 1fr 282px;min-height:0;min-width:0}
-aside{background:#fff;overflow:auto;padding:10px;min-height:0;-webkit-overflow-scrolling:touch}
+aside{background:#fff;min-height:0;padding:8px 10px 0;display:flex;flex-direction:column;overflow:hidden}
+aside>#libBody,aside>#propBody{overflow:auto;flex:1 1 auto;min-height:0;padding-bottom:14px;-webkit-overflow-scrolling:touch}
 #lib{border-inline-end:1px solid var(--line)}
 #props{border-inline-start:1px solid var(--line)}
 #stage{position:relative;background:linear-gradient(#f7f5ee,#efece2);min-width:0;min-height:0;overflow:hidden}
@@ -74,8 +75,7 @@ h3:first-child{margin-top:0}
 .sheet .panel{position:absolute;inset-inline:0;bottom:0;max-height:58vh;transition:transform .28s cubic-bezier(.2,.8,.2,1);background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px #00000033;display:flex;flex-direction:column;overflow:hidden}
 .sheet .head{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;border-bottom:1px solid var(--line);cursor:pointer}
 .sheet .panel.col{transform:translateY(calc(100% - 60px))}
-.sheet .head::after{content:'\2304';flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:1.5px solid #ddd8ca;background:#fff;display:grid;place-items:center;font-size:14px;line-height:1;transition:transform .28s}
-.sheet .panel.col .head::after{transform:rotate(180deg)}
+
 .sheet .head b{flex:1;font-size:15px}
 .sheet .body{overflow:auto;padding:10px 14px 18px;-webkit-overflow-scrolling:touch}
 .palTabs{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
@@ -120,13 +120,48 @@ body.mob header .btn.sm{padding:4px 6px;min-height:34px;font-size:11.5px;border-
 .desk aside{position:static;max-height:none;box-shadow:none;border-radius:0}
 
 /* panel toggles + side rail (desktop) */
-.desk aside{position:relative;padding-top:38px}
-.panBtn{position:absolute;top:6px;inset-inline-start:6px;z-index:6;width:28px;height:28px;border-radius:9px;border:1.5px solid #ddd8ca;background:#fff;display:grid;place-items:center;font-size:13px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0000000f}
-.panBtn:hover{border-color:var(--y)}
+.desk aside{position:relative}
 .desk main.nolib{grid-template-rows:2fr 1fr;grid-template-areas:"stage stage" "props props"}
 .desk main.noprops{grid-template-rows:2fr 1fr;grid-template-areas:"stage stage" "lib lib"}
 .desk main.nolib.noprops{grid-template-rows:1fr 0;grid-template-areas:"stage stage" "stage stage"}
 .desk main.nolib #lib,.desk main.noprops #props{display:none}
+
+/* panel head: fold (chevron) + close (X) */
+.phead{display:flex;align-items:center;gap:6px;flex:0 0 auto;padding:2px 0 8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.phead b{flex:1;font-size:13px;font-weight:900}
+.pbtn{flex:0 0 auto;width:32px;height:32px;border-radius:10px;border:1.5px solid #ddd8ca;background:#fff;display:grid;place-items:center;font-size:15px;line-height:1;padding:0;transition:.15s;box-shadow:0 1px 4px #0000000f;touch-action:manipulation}
+.pbtn:hover{border-color:var(--y);background:#fffbee}
+.pbtn:active{transform:scale(.94)}
+.pbtn.x{color:#b23b2e;border-color:#ecd3ce}
+.pbtn.x:hover{background:#fdf3f1;border-color:#d9a79f}
+.pbtn .ar{display:block;transition:transform .25s}
+.mini .pbtn .ar,.panel.col .pbtn .ar{transform:rotate(180deg)}
+.desk main.libmini{grid-template-areas:"stage stage" "props props"}
+.desk main.propmini{grid-template-areas:"stage stage" "lib lib"}
+.desk main.libmini.propmini{grid-template-rows:1fr 0;grid-template-areas:"stage stage" "stage stage"}
+.desk aside.mini{position:fixed;bottom:10px;height:46px;max-height:46px;width:206px;padding:0;overflow:hidden;border:1.5px solid var(--line)!important;border-radius:13px;box-shadow:0 8px 24px #00000026;background:#fff;z-index:45}
+.desk #lib.mini{inset-inline-start:10px;inset-inline-end:auto}
+.desk #props.mini{inset-inline-end:10px;inset-inline-start:auto}
+.desk aside.mini>#libBody,.desk aside.mini>#propBody{display:none}
+.desk aside.mini .phead{height:44px;margin:0;padding:0 10px;border:0;cursor:pointer}
+.rpill{position:fixed;bottom:10px;height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;box-shadow:0 6px 18px #0000001f;z-index:44;display:none}
+.desk .rpill.on{display:block}
+#pillLib{inset-inline-start:10px}
+#pillProps{inset-inline-end:10px}
+
+/* quick move / rotate / resize controls */
+.qctl{display:grid;grid-template-columns:auto 1fr;gap:8px;margin:8px 0 6px}
+.qpad{display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:4px}
+.qpad .qk:nth-child(1){grid-column:2;grid-row:1}
+.qpad .qk:nth-child(2){grid-column:1;grid-row:2}
+.qpad .qk:nth-child(3){grid-column:3;grid-row:2}
+.qpad .qk:nth-child(4){grid-column:2;grid-row:3}
+.qk{border:1.5px solid #ddd8ca;background:#fff;border-radius:11px;display:grid;place-items:center;font-size:15px;font-weight:800;line-height:1;padding:0;touch-action:none;-webkit-user-select:none;user-select:none;transition:.12s}
+.qk:active{background:var(--y);border-color:var(--ink);transform:scale(.96)}
+.qside{display:flex;flex-direction:column;gap:4px;justify-content:center}
+.qside .qr{display:flex;gap:4px}
+.qside .qk{height:40px;font-size:12.5px;padding:0 6px}
+.qlab{font-size:11.5px;color:var(--mut);font-weight:800;align-self:center}
 #rail{display:none}
 .desk #rail{position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;background:#fffffff2;border:1px solid var(--line);border-inline-start:0;border-radius:0 14px 14px 0;padding:6px;z-index:8;box-shadow:0 6px 24px #0000001f}
 #rail button{width:36px;height:34px;border-radius:9px;border:1.5px solid #ddd8ca;background:#fff;font-size:15px;line-height:1;display:grid;place-items:center;cursor:pointer}
@@ -143,10 +178,24 @@ body.mob header .btn.sm{padding:4px 6px;min-height:34px;font-size:11.5px;border-
  #hint{bottom:112px}
  header h1{font-size:14px}
 }
+@media(max-width:900px){
+ body.mob aside.mini,aside.mini{max-height:58px;height:58px;padding:0 12px;overflow:hidden}
+ aside.mini>#libBody,aside.mini>#propBody{display:none}
+ aside.mini .phead{height:56px;margin:0;border:0}
+}
 #boot{position:fixed;inset:0;background:#fff;display:grid;place-items:center;z-index:99;transition:opacity .25s}
 #boot i{display:block;width:34px;height:34px;border:4px solid #f0ece0;border-top-color:#f5c21b;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 10px}
 #boot b{font-size:13.5px;color:#6b675c}
 @keyframes spin{to{transform:rotate(360deg)}}
+body.mob main{display:flex;flex-direction:column;padding-bottom:64px}
+body.mob #stage{flex:1 1 50%;order:1;min-height:150px;height:auto}
+body.mob aside{position:static!important;order:2;flex:0 0 auto;flex:1 1 50%!important;height:auto;max-height:none;min-height:0;padding-bottom:8px;box-shadow:none;border-top:2px solid var(--y)!important;border-radius:0;overflow-y:auto}
+body.mob aside.open{display:flex}
+body.mob aside.mini{height:50px;max-height:50px}
+body.mob #cam{bottom:8px}body.mob #hint{display:none}
+#vpad{position:absolute;left:6px;bottom:50px;display:grid;grid-template-columns:repeat(4,38px);gap:4px;z-index:6}
+#vpad button{height:34px;border-radius:10px;border:1.5px solid #ddd8ca;background:#ffffffee;font-size:16px;font-weight:800;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
+#vpad button:active{background:var(--y)}
 </style>
 <script type="importmap">
 {"imports":{"three":"./three.module.js"}}
@@ -173,6 +222,8 @@ body.mob header .btn.sm{padding:4px 6px;min-height:34px;font-size:11.5px;border-
 <div id="app">
  <header>
   <h1><span class="lg">▦</span> مصمم <span class="g">المطبخ</span> 3D</h1>
+  <button class="btn sm on" id="b3d" style="font-weight:900">3D</button>
+  <button class="btn sm" id="b2d" style="font-weight:900">2D</button>
   <button class="btn sm" id="bRoom">الغرفة</button>
   <button class="btn sm" id="bUndo" title="تراجع (Ctrl+Z)">↶</button>
   <button class="btn sm" id="bRedo" title="إعادة (Ctrl+Shift+Z)">↷</button>
@@ -216,7 +267,7 @@ body.mob header .btn.sm{padding:4px 6px;min-height:34px;font-size:11.5px;border-
 <div class="sheet" id="palSheet">
  <div class="bg" data-close="1"></div>
  <div class="panel">
-  <div class="head"><b>الألوان</b><span class="hint" id="palTarget"></span><button class="btn sm" data-close="1">تم</button></div>
+  <div class="head"><b>الألوان</b><span class="hint" id="palTarget"></span><button class="pbtn" id="palMini" type="button" title="طي اللوحة" aria-label="طي اللوحة"><span class="ar">⌄</span></button><button class="pbtn x" type="button" data-close="1" title="إغلاق" aria-label="إغلاق">✕</button></div>
   <div class="body">
    <div id="nativeWrap">
     <input type="color" id="cNative" value="#ffffff">
@@ -472,7 +523,7 @@ function bar(p,mat,len,x,y,z,vert){
  return vert?box(p,mat,1.4,len,1.4,x,y,z):box(p,mat,len,1.4,1.4,x,y,z);
 }
 function counterSlab(p,mat,w,d,h,hole,ovL,ovR){
- const t=4,ov=2.5;
+ const t=4,ov=0;
  if(ovL==null)ovL=ov;if(ovR==null)ovR=ov;
  const x0=-w/2-ovL,x1=w/2+ovR;
  if(!hole){slab(p,mat,x0,x1,-d/2,d/2+ov,h-t,h);return}
@@ -685,7 +736,7 @@ function buildUnit(u){
   box(g,body,w1-0.8,h-14,d1-2,0,10+(h-14)/2,-1);
   box(g,body,w-w1-2,h-14,d-2,(w1-2)/2,10+(h-14)/2,-1);
   counterSlab(g,cMat,w1,d1,h);
-  slab(g,cMat,w1,w,-d/2,d/2+2,h-4,h);
+  slab(g,cMat,w1,w,-d/2,d/2,h-4,h);
   doorsRow(g,front,w1,(h-14),d1/2-1,10,h-4,2,matSteel(),true);
  }else if(k==='island'){
   box(g,matDark(),w-1,10,d-8,0,5,-4);
@@ -712,7 +763,7 @@ function buildUnit(u){
   // base family: base / drawer / corner / sink / hob / dw / micro
   const kick=10,t=4;
   const rs=(S.def.topAuto===0)?{minus:false,plus:false}:runSidesLocal(u);
-  const ovL=rs.minus?0:2.5,ovR=rs.plus?0:2.5;
+  const ovL=0,ovR=0;
   box(g,matDark(),w-1,kick,d-6,0,kick/2,-3);
   if(u.led!==0)box(g,matLED(u.led===2?'#dcebff':'#fff1cf'),Math.max(w-4,4),0.7,0.7,0,kick+0.5,zF-1.2);
   box(g,body,w-0.8,h-kick-t,d-2,0,kick+(h-kick-t)/2,-1);
@@ -1084,7 +1135,37 @@ function curColorOf(p){
  if(sel){if(p==='counter')return sel.ccol||S.def.counter;if(p==='aluPanel')return sel.col2||S.def.aluPanel||'#ffffff';return sel.col||S.def.front}
  return S.def[p]||'#ffffff';
 }
+/* ---------------- quick controls: move / rotate / resize ---------------- */
+const QS={dim:'w',step:5,deg:15};
+let qHold=null,qDirty=false;
+function qStop(){
+ if(!qHold)return;
+ clearInterval(qHold);qHold=null;
+ if(qDirty){qDirty=false;persist();renderProps()}
+}
+function qBind(btn,fn){
+ if(!btn)return;
+ const go=e=>{
+  if(e&&e.preventDefault)e.preventDefault();
+  if(sel&&sel.lock){toast('الوحدة متثبتة — افتح القفل الأول');return}
+  qStop();fn();qDirty=true;qHold=setInterval(fn,140);
+ };
+ btn.addEventListener('pointerdown',go);
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,qStop));
+ btn.addEventListener('contextmenu',e=>e.preventDefault());
+}
+function qSay(){
+ const u=sel;if(!u)return;
+ const txt=u.w+' × '+u.d+' × '+u.h+' سم · '+(u.rot||0)+'°';
+ const n=document.getElementById('qNow');if(n)n.textContent=txt;
+ const s=document.querySelector('#selInfo span');if(s)s.textContent=u.w+' × '+u.d+' × '+u.h+' سم';
+}
+function qMove(u,dx,dy){if(!u)return;u.x+=dx*QS.step;u.y+=dy*QS.step;snapUnit(u);rebuild(u);updateSelBox();qSay()}
+function qRot(u,s){if(!u)return;u.rot=(((u.rot||0)+s*QS.deg)%360+360)%360;snapUnit(u);rebuild(u);updateSelBox();qSay()}
+function qSize(u,s){if(!u)return;const k=QS.dim;u[k]=Math.max(10,Math.min(600,(u[k]||0)+s*QS.step));snapUnit(u);rebuild(u);updateSelBox();qSay()}
+
 function renderProps(){
+ qStop();
  const R=$('propBody');
  if(!sel){
   R.innerHTML=`<h3>الخصائص</h3>
@@ -1142,6 +1223,36 @@ function renderProps(){
  const isOpen=(u.kind==='window'||u.kind==='door');
  const c1=u.col||S.def.front,c2=u.ccol||S.def.counter;
  R.innerHTML=`<div id="selInfo"><b>${u.name}</b><span>${u.w} × ${u.d} × ${u.h} سم</span></div>
+ <h3>تحكم سريع</h3>
+ <div class="qctl">
+  <div class="qpad">
+   <button class="qk" data-qmv="0,1" title="لجوّه">↑</button>
+   <button class="qk" data-qmv="-1,0" title="شمال">←</button>
+   <button class="qk" data-qmv="1,0" title="يمين">→</button>
+   <button class="qk" data-qmv="0,-1" title="لبرّه">↓</button>
+  </div>
+  <div class="qside">
+   <div class="qr"><button class="qk" data-qrot="-1" title="دوّر شمال">↺</button><button class="qk" data-qrot="1" title="دوّر يمين">↻</button></div>
+   <div class="qr"><button class="qk" data-qsz="-1">− صغّر</button><button class="qk" data-qsz="1">+ كبّر</button></div>
+  </div>
+ </div>
+ <div class="chips">
+  <span class="qlab">المقاس</span>
+  <button data-qdim="w" class="${QS.dim==='w'?'on':''}">العرض</button>
+  <button data-qdim="d" class="${QS.dim==='d'?'on':''}">العمق</button>
+  <button data-qdim="h" class="${QS.dim==='h'?'on':''}">الارتفاع</button>
+ </div>
+ <div class="chips">
+  <span class="qlab">الخطوة</span>
+  <button data-qstep="1" class="${QS.step===1?'on':''}">١ سم</button>
+  <button data-qstep="5" class="${QS.step===5?'on':''}">٥</button>
+  <button data-qstep="10" class="${QS.step===10?'on':''}">١٠</button>
+  <span class="qlab">·</span>
+  <button data-qdeg="15" class="${QS.deg===15?'on':''}">دوران ١٥°</button>
+  <button data-qdeg="45" class="${QS.deg===45?'on':''}">٤٥°</button>
+  <button data-qdeg="90" class="${QS.deg===90?'on':''}">٩٠°</button>
+ </div>
+ <div class="hint" id="qNow">${u.w} × ${u.d} × ${u.h} سم · ${u.rot||0}°</div>
  <h3>الألوان</h3>
  <div class="swatchRow"><div class="chip" style="background:${c1}"></div><div class="meta"><b>${isOpen?'لون الإطار':(S.def.mode==='alu'?'لون البروفايل':'لون الواجهات')}</b><span>${c1}</span></div><button class="btn sm" data-pal="front">تغيير</button></div>
  ${(!isOpen&&S.def.mode==='alu')?`<div class="swatchRow"><div class="chip" style="background:${u.col2||S.def.aluPanel||'#ffffff'}"></div><div class="meta"><b>لون الفيبر</b><span>${u.col2||S.def.aluPanel||'#ffffff'}</span></div><button class="btn sm" data-pal="aluPanel">تغيير</button></div>`:''}
@@ -1174,6 +1285,12 @@ function renderProps(){
   const k=b.dataset.step;u[k]=Math.max(10,Math.min(600,(u[k]||0)+ +b.dataset.v));
   snapUnit(u);rebuild(u);updateSelBox();renderProps();persist();
  });
+ R.querySelectorAll('[data-qdim]').forEach(b=>b.onclick=()=>{QS.dim=b.dataset.qdim;renderProps()});
+ R.querySelectorAll('[data-qstep]').forEach(b=>b.onclick=()=>{QS.step=+b.dataset.qstep;renderProps()});
+ R.querySelectorAll('[data-qdeg]').forEach(b=>b.onclick=()=>{QS.deg=+b.dataset.qdeg;renderProps()});
+ R.querySelectorAll('[data-qmv]').forEach(b=>{const p=b.dataset.qmv.split(',');const dx=+p[0],dy=+p[1];qBind(b,()=>qMove(u,dx,dy))});
+ R.querySelectorAll('[data-qrot]').forEach(b=>{const s=+b.dataset.qrot;qBind(b,()=>qRot(u,s))});
+ R.querySelectorAll('[data-qsz]').forEach(b=>{const s=+b.dataset.qsz;qBind(b,()=>qSize(u,s))});
  $('pRot').onclick=()=>rotUnit(u);
  $('pDup').onclick=()=>dupUnit(u);
  if($('pLock'))$('pLock').onclick=()=>{u.lock=u.lock?0:1;persist();renderProps();toast(u.lock?'الوحدة اتثبتت':'القفل اتفتح')};
@@ -1190,7 +1307,7 @@ function openPalette(part){
  $('palTarget').textContent=(sel?sel.name:'المشروع')+' · '+partName(palPart);
  renderPalette();syncFields(curColorOf(palPart));
 }
-function closePalette(){$('palSheet').classList.remove('open')}
+function closePalette(){$('palSheet').classList.remove('open');const _p=$('palSheet').querySelector('.panel');if(_p)_p.classList.remove('col')}
 function listOf(t){return t==='fav'?FAV:(t==='ral'?RAL:(t==='wood'?WOODS:(S.custom||[])))}
 function renderPalette(){
  const tabs=[['fav','الأكثر طلباً'],['ral','RAL كامل'],['wood','خشبي وأنتيك'],['custom','ألواني']];
@@ -1456,7 +1573,7 @@ function bomRows(){
    if(u.kind==='sink')push(u,'حوض',Math.min(u.w-14,62),Math.min(u.d-16,42),1,'ستانلس','','');
    if(u.kind==='hob')push(u,'بوتاجاز',u.w-10,u.d*0.6,1,'جهاز','','');
    if(u.kind==='dw')push(u,'غسالة أطباق',u.w-4,u.d-4,1,'جهاز','','');
-   push(u,u.kind==='island'?'رخامة الجزيرة':'رخامة',u.w+5,u.d+2.5,1,stone,cm,'سمك ٤ سم');
+   push(u,u.kind==='island'?'رخامة الجزيرة':'رخامة',u.w,u.d,1,stone,cm,'سمك ٤ سم');
    if(u.kind!=='island'&&wallSide(u)&&S.def.bs!==0){
     const bh=(S.def.bsH==='full')?Math.max(24,S.room.h-(u.e||0)-u.h):(+S.def.bsH||60);
     push(u,'حائط خلفي',bh,u.w+5,1,stone,cm,'سمك ١.٥ سم');
@@ -1654,7 +1771,7 @@ window.__kp={S,scene,camera,renderer,addUnit,rebuild,renderAll};
 
 
 
-/* ---------------- layout mode + collapsible sheets ---------------- */
+/* ---------------- layout mode + panel fold/close ---------------- */
 (function(){
  function setMode(){
   const sw=(window.screen&&window.screen.width)||0;
@@ -1663,38 +1780,116 @@ window.__kp={S,scene,camera,renderer,addUnit,rebuild,renderAll};
   document.documentElement.classList.toggle('desk',iw>=1000&&(sw>=1000||fine));
  }
  setMode();addEventListener('resize',setMode);addEventListener('orientationchange',setMode);
- document.querySelectorAll('.sheet').forEach(sh=>{
-  const p=sh.querySelector('.panel'),hd=sh.querySelector('.head');
-  if(!p||!hd)return;
-  if(!hd.querySelector('.chev')){
-   const b=document.createElement('button');b.type='button';b.className='chev';b.textContent='\u2304';b.setAttribute('aria-label','طي');
-   hd.appendChild(b);
-  }
-  hd.addEventListener('click',e=>{
-   if(e.target.closest('[data-close]'))return;
-   p.classList.toggle('col');
-  });
- });
-})();
 
-/* ---------------- panel toggles + side rail ---------------- */
-(function(){
  const main=document.querySelector('main');
- if(!main)return;
- function mkBtn(panel,label){
-  const b=document.createElement('button');b.type='button';b.className='panBtn';b.title=label;b.textContent='\u00d7';
-  b.onclick=()=>{main.classList.toggle(panel==='lib'?'nolib':'noprops');};
+ const isDesk=()=>document.documentElement.classList.contains('desk');
+ const FOLD='\u2304', X='\u2715';
+
+ function phead(panel,title){
+  let h=panel.querySelector('.phead');
+  if(h)return h;
+  h=document.createElement('div');h.className='phead';
+  h.innerHTML='<b>'+title+'</b><button class="pbtn fold" type="button" title="طي اللوحة" aria-label="طي اللوحة" aria-expanded="true"><span class="ar">'+FOLD+'</span></button><button class="pbtn x" type="button" title="إغلاق" aria-label="إغلاق">'+X+'</button>';
+  panel.insertBefore(h,panel.firstChild);
+  return h;
+ }
+ function pill(id,title,panel,name){
+  let b=document.getElementById(id);
+  if(!b){
+   b=document.createElement('button');b.type='button';b.id=id;b.className='rpill';
+   document.body.appendChild(b);
+  }
+  b.textContent=title;
+  b.onclick=()=>{
+   b.classList.remove('on');panel.classList.remove('mini');
+   if(main)main.classList.remove(name==='lib'?'nolib':'noprops',name==='lib'?'libmini':'propmini');
+  };
   return b;
  }
- const lib=document.getElementById('lib'),props=document.getElementById('props');
- if(lib&&!lib.querySelector('.panBtn'))lib.appendChild(mkBtn('lib','إخفاء الوحدات'));
- if(props&&!props.querySelector('.panBtn'))props.appendChild(mkBtn('props','إخفاء الخصائص'));
- if(!document.getElementById('rail')){
+ function setMini(panel,name,on){
+  panel.classList.toggle('mini',on);
+  if(main)main.classList.toggle(name==='lib'?'libmini':'propmini',on);
+  const f=panel.querySelector('.pbtn.fold');
+  if(f)f.setAttribute('aria-expanded',on?'false':'true');
+  const p=document.getElementById(name==='lib'?'pillLib':'pillProps');
+  if(p&&on)p.classList.remove('on');
+ }
+ function wire(panel,name,title){
+  if(!panel)return;
+  const h=phead(panel,title);
+  const fold=h.querySelector('.pbtn.fold'),x=h.querySelector('.pbtn.x');
+  fold.onclick=e=>{e.stopPropagation();setMini(panel,name,!panel.classList.contains('mini'))};
+  x.onclick=e=>{
+   e.stopPropagation();
+   setMini(panel,name,false);
+   if(isDesk()){
+    if(main)main.classList.add(name==='lib'?'nolib':'noprops');
+    pill(name==='lib'?'pillLib':'pillProps',title,panel,name).classList.add('on');
+   }else if(typeof closeSheet==='function'){closeSheet()}
+  };
+  h.addEventListener('click',e=>{
+   if(e.target.closest('.pbtn'))return;
+   if(panel.classList.contains('mini'))setMini(panel,name,false);
+  });
+ }
+ wire(document.getElementById('lib'),'lib','الوحدات');
+ wire(document.getElementById('props'),'props','الخصائص');
+
+ /* the colours sheet: fold next to close */
+ const sh=document.getElementById('palSheet');
+ if(sh){
+  const p=sh.querySelector('.panel'),h=sh.querySelector('.head'),mb=document.getElementById('palMini');
+  const fold=()=>{if(p)p.classList.toggle('col')};
+  if(mb)mb.onclick=e=>{e.stopPropagation();fold()};
+  if(h)h.addEventListener('click',e=>{if(e.target.closest('.pbtn'))return;fold()});
+ }
+
+ /* side rail (desktop) */
+ if(main&&!document.getElementById('rail')){
   const r=document.createElement('div');r.id='rail';
   const acts=[['bUndo','\u21b6','تراجع'],['bRedo','\u21b7','إعادة'],['bRoom','\u25a6','الغرفة'],['bNew','\u002b','جديد'],['bSave','\u2b07','حفظ'],['bLoad','\u2b06','فتح'],['bShot','\u25a3','صورة'],['bWalk','\u21bb','مشي جوه']];
   acts.forEach(([id,ic,tt])=>{const b=document.createElement('button');b.type='button';b.textContent=ic;b.title=tt;b.onclick=()=>{const t=document.getElementById(id);if(t)t.click()};r.appendChild(b)});
   const st=document.getElementById('stage');if(st)st.appendChild(r);
  }
+})();
+
+/* on-screen view pad: orbit / pan / zoom, hold to repeat */
+(function(){
+ const st=document.getElementById('stage');if(!st)return;
+ const V=document.createElement('div');V.id='vpad';
+ const sp=new THREE.Spherical(),off=new THREE.Vector3(),rt=new THREE.Vector3(),up=new THREE.Vector3();
+ function orb(a,p){off.copy(camera.position).sub(controls.target);sp.setFromVector3(off);sp.theta+=a;sp.phi=Math.max(0.12,Math.min(controls.maxPolarAngle,sp.phi+p));off.setFromSpherical(sp);camera.position.copy(controls.target).add(off);camera.lookAt(controls.target)}
+ function zm(f){off.copy(camera.position).sub(controls.target);const d=Math.max(controls.minDistance,Math.min(controls.maxDistance,off.length()*f));off.setLength(d);camera.position.copy(controls.target).add(off)}
+ function pan(x,y){camera.updateMatrixWorld();rt.setFromMatrixColumn(camera.matrixWorld,0);up.set(0,1,0);const d=camera.position.distanceTo(controls.target)*0.03;const m=rt.multiplyScalar(x*d).add(up.multiplyScalar(y*d));camera.position.add(m);controls.target.add(m)}
+ const B=[['⟲',()=>orb(.06,0)],['⟳',()=>orb(-.06,0)],['▲',()=>orb(0,-.05)],['▼',()=>orb(0,.05)],
+  ['◀',()=>pan(-1,0)],['▶',()=>pan(1,0)],['⬆',()=>pan(0,1)],['⬇',()=>pan(0,-1)],
+  ['＋',()=>zm(.93)],['－',()=>zm(1.07)]];
+ B.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;let iv=0;
+  const go=e=>{e.preventDefault();e.stopPropagation();f();controls.update();clearInterval(iv);iv=setInterval(()=>{f();controls.update()},60)};
+  const no=()=>clearInterval(iv);
+  b.addEventListener('pointerdown',go);['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,no));
+  V.appendChild(b)});
+ st.appendChild(V);
+ if(document.body.classList.contains('mob'))setTimeout(()=>{try{openSheet('lib')}catch(e){}},500);
+})();
+
+/* 2D plan mode inside the same page: near-orthographic top-down, rotation locked */
+(function(){
+ const b2=document.getElementById('b2d'),b3=document.getElementById('b3d');if(!b2||!b3)return;
+ let fov0=camera.fov,on=false;
+ const T=Math.tan(7.5*Math.PI/180);
+ function set(v){
+  if(v===on)return;on=v;
+  if(v){fov0=camera.fov;setCam('top');
+   const k=Math.tan(fov0*Math.PI/360)/T;const o=camera.position.clone().sub(controls.target).multiplyScalar(k);
+   camera.fov=15;camera.updateProjectionMatrix();controls.maxDistance=90;controls.enableRotate=false;
+   camera.position.copy(controls.target).add(o);controls.update();
+  }else{camera.fov=fov0;camera.updateProjectionMatrix();controls.maxDistance=22;controls.enableRotate=true;setCam('persp')}
+  b2.classList.toggle('on',v);b3.classList.toggle('on',!v);
+  const vp=document.getElementById('vpad');
+ }
+ b2.onclick=()=>set(true);b3.onclick=()=>set(false);
+ ['cPersp','cFront','cIn'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('click',()=>{if(on){on=false;camera.fov=fov0;camera.updateProjectionMatrix();controls.maxDistance=22;controls.enableRotate=true;b2.classList.remove('on');b3.classList.add('on')}},true)});
 })();
 </script>
 </body>
