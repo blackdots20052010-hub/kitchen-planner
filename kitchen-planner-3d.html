@@ -196,6 +196,15 @@ body.mob #cam{bottom:8px}body.mob #hint{display:none}
 #vpad{position:absolute;left:6px;bottom:50px;display:grid;grid-template-columns:repeat(4,38px);gap:4px;z-index:6}
 #vpad button{height:34px;border-radius:10px;border:1.5px solid #ddd8ca;background:#ffffffee;font-size:16px;font-weight:800;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
 #vpad button:active{background:var(--y)}
+html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+html,body{height:100vh;height:100svh}
+#app{height:100vh;height:100svh;max-width:100vw;overflow:hidden}
+#stage{contain:layout paint;overscroll-behavior:none}
+aside{overscroll-behavior:contain;touch-action:pan-y}
+#bar{max-width:100%}
+body.mob header{flex:0 0 auto;flex-wrap:wrap;overflow:visible;justify-content:flex-start;row-gap:4px}
+body.mob header .btn.sm{flex:0 0 auto}
+header{contain:layout style}
 </style>
 <script type="importmap">
 {"imports":{"three":"./three.module.js"}}
@@ -1710,11 +1719,16 @@ $('cPersp').onclick=()=>setCam('persp');$('cTop').onclick=()=>setCam('top');
 $('cFront').onclick=()=>setCam('front');$('cIn').onclick=()=>setCam('in');
 
 /* ---------------- resize / loop ---------------- */
-function resize(){
+let _rw=0,_rh=0,_rq=0;
+function resize(){if(_rq)return;_rq=requestAnimationFrame(()=>{_rq=0;resize2()})}
+function resize2(){
  const p=canvas.parentElement,r=p.getBoundingClientRect();
- const w=Math.max(1,r.width),h=Math.max(1,r.height);
+ const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));
+ if(Math.abs(w-_rw)<2&&Math.abs(h-_rh)<2)return;
+ _rw=w;_rh=h;
  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
  if(lastCam&&!walk.on&&Math.abs((camera.aspect||1.6)-lastAspect)>0.12)setCam(lastCam);
+ renderer.render(scene,camera);
 }
 new ResizeObserver(resize).observe(document.getElementById('stage'));
 addEventListener('resize',resize);
