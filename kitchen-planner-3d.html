@@ -1373,7 +1373,7 @@ $('palSearch').oninput=()=>renderPalette();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closePalette());
 
 /* ---------------- persistence ---------------- */
-function persist(){try{localStorage.setItem('kp3d_v2',JSON.stringify(S))}catch(e){} histPush()}
+function persist(){try{localStorage.setItem('kp3d_v3',JSON.stringify(S))}catch(e){} histPush()}
 
 /* ---------------- undo / redo ---------------- */
 const HIST={a:[],i:-1};
@@ -1393,7 +1393,7 @@ function histLoad(k){
  sel=null;if(typeof drag!=='undefined')drag=null;
  try{_mc.clear()}catch(e){}
  buildRoom();renderAll();renderProps();updateSelBox();
- try{localStorage.setItem('kp3d_v2',JSON.stringify(S))}catch(e){}
+ try{localStorage.setItem('kp3d_v3',JSON.stringify(S))}catch(e){}
  syncHistBtns();
 }
 function undo(){if(HIST.i<=0){toast('مفيش خطوة ترجعها');return}HIST.i--;histLoad(HIST.a[HIST.i]);toast('تراجع')}
@@ -1401,7 +1401,7 @@ function redo(){if(HIST.i>=HIST.a.length-1){toast('مفيش خطوة تعيده�
 function syncHistBtns(){const a=$('bUndo'),b=$('bRedo');if(a)a.disabled=HIST.i<=0;if(b)b.disabled=HIST.i>=HIST.a.length-1}
 function restore(){
  try{
-  const raw=localStorage.getItem('kp3d_v2');if(!raw)return false;
+  const raw=localStorage.getItem('kp3d_v3');if(!raw)return false;
   const o=JSON.parse(raw);
   if(!o||!o.room)return false;
   Object.assign(S,o);S.custom=o.custom||[];S.nid=o.nid||1;
@@ -1416,19 +1416,19 @@ function demo(){
    doors:it.doors,drawers:it.drawers,rows:it.rows,glass:it.glass||0,rot:rot||0,x:x,y:y,wood:0};
   Object.assign(u,extra||{});S.units.push(u);return u;
  };
- put('b80',55,31,0);
- put('sink120',155,31,0,{ccol:'#3A3D40'});
- put('hob60',245,31,0);
- put('dr60',305,31,0);
- put('tall40',355,31,0);
- put('w80',55,17,0,{e:145});
- put('w60',125,17,0,{e:145,glass:1});
- put('hood',245,26,0);
- put('w40',305,17,0,{e:145});
- put('ws2',310,4.5,0,{e:95,w:110,h:125,col:'#3A3E42'});
+ put('oven',30,31,0);
+ put('dr60',90,31,0);
+ put('sink120',180,31,0);
+ put('hob60',270,31,0);
+ put('dr80',340,31,0);
+ put('w60',90,17,0,{e:145});
+ put('hood',270,26,0,{e:150});
+ put('w80',340,17,0,{e:145});
+ put('ws2',180,4.5,0,{e:95,w:110,h:125,col:'#3A3E42'});
+ put('spice',270,9,0);
  put('d1',4.5,215,90,{col:'#3A3E42'});
- put('fr90',345,255,0,{col:'#9EA3A8'});
- put('isl',150,215,0,{ccol:'#2E2E2E'});
+ put('fr90',342.5,245,270,{col:'#9EA3A8'});
+ put('isl',190,190,0,{ccol:'#2E2E2E'});
 }
 
 /* ---------------- sheets / mobile ---------------- */
@@ -1924,7 +1924,8 @@ window.__kp={S,scene,camera,renderer,addUnit,rebuild,renderAll};
    r2.toneMapping=renderer.toneMapping;r2.toneMappingExposure=renderer.toneMappingExposure||1;r2.outputColorSpace=renderer.outputColorSpace;
    const cam2=camera.clone();cam2.aspect=W/H;cam2.updateProjectionMatrix();
    const hid=[];scene.traverse(o=>{if((selBox&&o===selBox)||o.isGridHelper){if(o.visible){o.visible=false;hid.push(o)}}});
-   r2.render(scene,cam2);
+   const wv=warnG.visible;warnG.visible=false;
+   r2.render(scene,cam2);warnG.visible=wv;
    const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(r2.domElement,0,0);
    hid.forEach(o=>o.visible=true);
    return c;
