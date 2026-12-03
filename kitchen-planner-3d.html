@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مصمم المطبخ 3D | بتاع الألوميتال</title>
+<title>مصمم المطابخ 3D | بتاع الوميتال</title>
 <meta name="theme-color" content="#ffffff">
 <style>
 :root{--y:#f5c21b;--ink:#1c1a14;--mut:#6b675c;--line:#e6e2d6}
@@ -22,8 +22,18 @@ button.y{background:var(--y);border-color:var(--y)}
 #pane-design{position:relative;flex:1 1 auto;display:flex;flex-direction:column;padding:6px;gap:6px;max-width:1100px;margin:0 auto;width:100%;min-height:0}
 #d{width:100%;flex:1 1 52vh;min-height:46vh;background:#fff;border:1px solid var(--line);border-radius:10px;display:block;touch-action:none;cursor:grab}
 #hint2{font-size:11.5px;color:var(--mut);flex:0 0 auto}
+#upanel{flex:0 0 auto;background:#fffdf6;border:1.5px solid #ecd98f;border-radius:12px;padding:6px 9px;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#upanel .urow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px}
+#upanel .urow>b{font-weight:900;font-size:12.5px}
+#upanel select{flex:1 1 120px;min-width:90px;padding:5px 6px;border:1.5px solid #ddd8ca;border-radius:9px;font:inherit;font-size:12px;background:#fff}
+#upanel .uchips{display:flex;gap:4px;flex-wrap:wrap}
+#upanel .uchips button{min-height:30px;padding:3px 9px;font-size:11.5px;border-radius:8px;font-weight:700}
+#upanel .uchips button.on{background:var(--y);border-color:var(--y);color:#111}
+#upanel #udn{min-width:18px;text-align:center;font-weight:900}
+#upanel .uy{background:var(--y);border-color:var(--y);color:#111;font-weight:900}
+#upanel #ucol{font-weight:700}
 #c3{width:100%;flex:1 1 52vh;min-height:46vh;background:#f5f3ea;border:1px solid var(--line);border-radius:10px;display:block;touch-action:none}
-#vbar{position:absolute;top:14px;inset-inline-start:16px;z-index:6;display:flex;gap:3px;background:#ffffffe6;border:1px solid var(--line);border-radius:11px;padding:3px;box-shadow:0 3px 12px #0000000f}
+#vbar{position:static;align-self:flex-start;z-index:6;display:flex;gap:3px;background:#ffffffe6;border:1px solid var(--line);border-radius:11px;padding:3px;box-shadow:0 3px 12px #0000000f}
 #vbar button{min-height:30px;padding:4px 11px;font-size:12px;border-radius:8px;border:1px solid transparent;background:transparent;font-weight:800;color:var(--mut)}
 #vbar button.on{background:var(--y);border-color:var(--y);color:#111}
 #pal{flex:0 1 auto;max-height:26vh;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
@@ -44,7 +54,7 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
 </head>
 <body>
 <header>
- <h1><span>▦</span> مسقط المطبخ <b style="color:#b78f00">2D</b></h1>
+ <h1><span>▦</span> مصمم المطابخ <b style="color:#b78f00">3D</b></h1>
  <button class="y" id="bWa" style="font-weight:900">واتساب</button>
  <button id="b3dgo">3D</button>
 </header>
@@ -54,7 +64,20 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
  <button data-t="sheet">المسقط التنفيذي</button>
 </div>
 <div id="pane-design">
- <div id="vbar"><button data-v="front">واجهة</button><button data-v="iso">منظور</button><button class="on" data-v="3d">3D</button></div>
+ <div id="upanel">
+  <div class="urow"><b>شكل الوحدة</b><select id="usel"></select></div>
+  <div class="urow"><span>الضلفة</span><div class="uchips" id="uds">
+    <button data-ds="plain">سادة</button><button data-ds="frame">إطار</button><button data-ds="glass">زجاج</button><button data-ds="louver">مشرشر</button>
+  </div></div>
+  <div class="urow"><span>المقبض</span><div class="uchips" id="uhd">
+    <button data-hd="bar">بار</button><button data-hd="hidden">مخفي</button><button data-hd="cup">كوب</button>
+  </div></div>
+  <div class="urow"><span>الأدراج</span><div class="uchips">
+    <button id="udm">−</button><b id="udn">0</b><button id="udp">+</button>
+  </div></div>
+  <div class="urow"><button id="ucopy" class="uy">نسخ الشكل لكل الوحدات</button><button id="ucol">لون الوحدة</button></div>
+</div>
+<div id="vbar"><button data-v="front">واجهة</button><button data-v="iso">منظور</button><button class="on" data-v="3d">3D</button></div>
  <canvas id="d"></canvas>
  <canvas id="c3" hidden></canvas>
  <div id="pal"></div>
@@ -67,7 +90,7 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
  </div>
 </div>
 <div id="pane-sheet" hidden>
- <div id="wrap"><img id="shot" alt="مسقط المطبخ"></div>
+ <div id="wrap"><img id="shot" alt="مسقط المطبخ" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
  <div id="note">المسقط التنفيذي بيتولد من التصميم الحالي: مسقط أفقي بالأبعاد، ٤ واجهات، وجدول وحدات. اطبعه أو ابعته واتساب.</div>
 </div>
 <div id="more" hidden>
@@ -741,7 +764,7 @@ function drawFrontView(g){
  g.fillStyle=fg;g.fillRect(0,0,L,22);
 
  /* وحدة سفلية واحدة */
- const doorFace=(x1,x2,z1,z2,col,n,handleTop)=>{
+ const doorFace=(x1,x2,z1,z2,col,n,handleTop,u)=>{
   const w=x2-x1,h=z2-z1;if(w<=0||h<=0)return;
   g.fillStyle=col;g.fillRect(x1,-z2,w,h);
   const gr=g.createLinearGradient(x1,0,x2,0);
@@ -750,9 +773,30 @@ function drawFrontView(g){
   const n2=Math.max(1,n||1),gw=w/n2;
   for(let i=0;i<n2;i++){
    const px=x1+i*gw, pad=Math.min(3.2,gw*.08);
-   g.fillStyle=shade(col,1.02);g.fillRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
-   g.strokeStyle=shade(col,.82);g.lineWidth=.55;
-   g.strokeRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+   const ds=(u&&u.dstyle)||'plain';
+   if(ds==='glass'){
+    const gg=g.createLinearGradient(px+pad,0,px+gw-pad,0);
+    gg.addColorStop(0,'#cfe3ea');gg.addColorStop(.45,'#eaf4f7');gg.addColorStop(1,'#bfd8e2');
+    g.fillStyle=gg;g.fillRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+    g.strokeStyle=shade(col,.86);g.lineWidth=1.2;g.strokeRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+    g.fillStyle='#ffffff55';g.beginPath();g.moveTo(px+pad+2,-z2+pad+2);g.lineTo(px+gw-pad-6,-z2+pad+2);g.lineTo(px+pad+2,-z2+h*.45);g.closePath();g.fill();
+   }else if(ds==='frame'){
+    g.fillStyle=shade(col,1.04);g.fillRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+    const fb=Math.min(5,Math.min(gw,h)*.16);
+    g.strokeStyle=shade(col,.86);g.lineWidth=fb;g.strokeRect(px+pad+fb/2,-z2+pad+fb/2,gw-pad*2-fb,h-pad*2-fb);
+    g.fillStyle=shade(col,.97);g.fillRect(px+pad+fb,-z2+pad+fb,gw-pad*2-fb*2,h-pad*2-fb*2);
+    g.strokeStyle=shade(col,1.14);g.lineWidth=.5;g.strokeRect(px+pad+fb,-z2+pad+fb,gw-pad*2-fb*2,h-pad*2-fb*2);
+   }else if(ds==='louver'){
+    g.fillStyle=shade(col,1.02);g.fillRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+    g.strokeStyle=shade(col,.8);g.lineWidth=.7;
+    const step=Math.max(3,(h-pad*2)/9);
+    for(let zz=-z2+pad+step;zz<-z2+h-pad;zz+=step){g.beginPath();g.moveTo(px+pad+1.2,zz);g.lineTo(px+gw-pad-1.2,zz);g.stroke()}
+    g.strokeStyle=shade(col,.88);g.lineWidth=.8;g.strokeRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+   }else{
+    g.fillStyle=shade(col,1.02);g.fillRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+    g.strokeStyle=shade(col,.82);g.lineWidth=.55;
+    g.strokeRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+   }
    g.strokeStyle=shade(col,1.18);g.lineWidth=.5;
    g.beginPath();g.moveTo(px+pad+.4,-z2+pad+.4);g.lineTo(px+gw-pad-.4,-z2+pad+.4);g.stroke();
    g.strokeStyle=shade(col,.84);g.lineWidth=.45;
@@ -761,8 +805,15 @@ function drawFrontView(g){
     const hx=(i%2===0)?px+gw-pad-2.6:px+pad+.4;
     const hh=Math.min(11,h*.22);
     const hy=handleTop?(-z2+pad+2.5):(-z1-pad-2.5-hh);
-    g.fillStyle='#2b2b2b';rr(g,hx,hy,2.2,hh,1.1);g.fill();
-    g.fillStyle='#ffffff35';g.fillRect(hx+.5,hy+.6,.7,hh-1.2);
+    const ht=(u&&u.handle)||'bar';
+    if(ht==='hidden'){
+     g.fillStyle='#00000026';g.fillRect(px+pad+1,(handleTop?-z2+pad:h<0?0:-z1-pad)-.8,gw-pad*2-2,1.6);
+    }else if(ht==='cup'){
+     g.fillStyle='#2b2b2b';rr(g,(i%2===0)?px+gw-pad-9:px+pad+2,(handleTop?-z2+pad+2:-z1-pad-9),7,4.5,2);g.fill();
+    }else{
+     g.fillStyle='#2b2b2b';rr(g,hx,hy,2.2,hh,1.1);g.fill();
+     g.fillStyle='#ffffff35';g.fillRect(hx+.5,hy+.6,.7,hh-1.2);
+    }
    }
   }
  };
@@ -790,7 +841,7 @@ function drawFrontView(g){
    g.strokeStyle='#8f9294';g.lineWidth=.7;g.strokeRect(x1+1.5,-zz[1]+1.5,x2-x1-3,zz[1]-zz[0]-3);
   }else{
    if(+u.drawers>0&&!(+u.doors>0))drawerFace(x1,x2,zz[0],zz[1],col,+u.drawers);
-   else doorFace(x1,x2,zz[0],zz[1],col,+(u.doors||1),true);
+   else doorFace(x1,x2,zz[0],zz[1],col,+(u.doors||1),true,u);
   }
   g.fillStyle='#00000026';g.fillRect(x1-.5,-zz[1],1,zz[1]-zz[0]);
  });
@@ -843,7 +894,7 @@ function drawFrontView(g){
    g.fillStyle=shade(col,.9);g.fillRect(x1,-zz[1],x2-x1,zz[1]-zz[0]);
    g.fillStyle='#00000018';for(let z=zz[0];z<zz[1];z+=Math.max(22,(zz[1]-zz[0])/3))g.fillRect(x1,-z-1.6,x2-x1,1.6);
   }else{
-   doorFace(x1,x2,zz[0],zz[1],col,+(u.doors||1),false);
+   doorFace(x1,x2,zz[0],zz[1],col,+(u.doors||1),false,u);
   }
  });
  /* الوحدات الطويلة */
@@ -857,8 +908,8 @@ function drawFrontView(g){
    g.fillStyle='#00000022';g.fillRect((x1+x2)/2-1,-zz[1]+2,2,zz[1]-zz[0]-4);
    g.fillStyle='#2b2b2b';rr(g,(x1+x2)/2+4,-zz[1]+zz[1]*0+((zz[1]-zz[0])*.55),2.4,26,1.2);g.fill();
   }else{
-   doorFace(x1,x2,zz[0],zz[0]+(zz[1]-zz[0])*.52,col,1,false);
-   doorFace(x1,x2,zz[0]+(zz[1]-zz[0])*.52+1,zz[1],col,1,true);
+   doorFace(x1,x2,zz[0],zz[0]+(zz[1]-zz[0])*.52,col,1,false,u);
+   doorFace(x1,x2,zz[0]+(zz[1]-zz[0])*.52+1,zz[1],col,1,true,u);
   }
  });
  /* سقف/ظل علوي + خط الأرض */
@@ -1005,7 +1056,29 @@ function drawDesign(){
 }
 
 /* ---------- ٣) عرض مجسم 3D (three.js) — نفس المشروع ونفس الوحدات ---------- */
-let T3 = null, R3 = null, loopOn = false;
+let T3 = null, loopOn = false;
+function hex2(n) { return '#' + n.toString(16).padStart(2, '0'); }
+function shadeHex(hex, k) {
+ let h = String(hex || '#cccccc').replace('#', '');
+ if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+ let r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16);
+ if (!isFinite(r)) { r = 204; g = 204; b = 204; }
+ const f = v => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)));
+ return '#' + [f(r), f(g), f(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+function tileTexture(THREE) {
+ const c = document.createElement('canvas'); c.width = c.height = 256;
+ const x = c.getContext('2d');
+ x.fillStyle = '#f4f3ee'; x.fillRect(0, 0, 256, 256);
+ x.fillStyle = '#fbfaf6'; x.fillRect(2, 2, 122, 122); x.fillRect(132, 132, 122, 122);
+ x.fillStyle = '#f7f6f1'; x.fillRect(132, 2, 122, 122); x.fillRect(2, 132, 122, 122);
+ x.strokeStyle = '#e2ded1'; x.lineWidth = 3; x.strokeRect(0, 0, 128, 128); x.strokeRect(128, 0, 128, 128);
+ x.strokeRect(0, 128, 128, 128); x.strokeRect(128, 128, 128, 128);
+ const t = new THREE.CanvasTexture(c);
+ t.wrapS = t.wrapT = THREE.RepeatWrapping;
+ t.colorSpace = THREE.SRGBColorSpace;
+ return t;
+}
 async function ensure3D() {
  if (T3) return T3;
  let THREE;
@@ -1014,22 +1087,29 @@ async function ensure3D() {
  const cv = document.getElementById('c3');
  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+ renderer.shadowMap.enabled = true;
+ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+ renderer.toneMapping = THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure = 1.18;
  const scene = new THREE.Scene();
- scene.background = new THREE.Color('#f5f3ea');
- const cam = new THREE.PerspectiveCamera(42, 1, 0.05, 200);
- const hemi = new THREE.HemisphereLight(0xffffff, 0xcfc7b2, 1.05); scene.add(hemi);
- const dir = new THREE.DirectionalLight(0xffffff, 1.5); dir.position.set(2.2, 4.2, 3.0); scene.add(dir);
- const dir2 = new THREE.DirectionalLight(0xfff2d8, 0.45); dir2.position.set(-3, 2.4, -1.6); scene.add(dir2);
+ scene.background = new THREE.Color('#eeece3');
+ const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+ scene.add(new THREE.HemisphereLight(0xffffff, 0xc9c2ae, 1.35));
+ const key = new THREE.DirectionalLight(0xfff6e6, 2.5);
+ key.position.set(4.5, 6.5, 5.0);
+ key.castShadow = true;
+ key.shadow.mapSize.set(2048, 2048);
+ key.shadow.camera.near = 0.5; key.shadow.camera.far = 30;
+ key.shadow.camera.left = -9; key.shadow.camera.right = 9;
+ key.shadow.camera.top = 9; key.shadow.camera.bottom = -9;
+ key.shadow.bias = -0.0006;
+ scene.add(key);
+ const fill = new THREE.DirectionalLight(0xeaf1ff, 0.55); fill.position.set(-5, 3.2, -2.5); scene.add(fill);
  const grp = new THREE.Group(); scene.add(grp);
- /* أوربت بسيط: سحب للدوران، عجلة/قرص للزوم */
- const orb = { th: -0.9, ph: 1.02, r: 8, tgt: new THREE.Vector3() };
+ const orb = { th: -0.72, ph: 1.05, r: 8, tgt: new THREE.Vector3() };
  const apply = () => {
   const sp = Math.max(0.12, Math.min(Math.PI / 2 - 0.02, orb.ph));
-  cam.position.set(
-   orb.tgt.x + orb.r * Math.sin(sp) * Math.sin(orb.th),
-   orb.tgt.y + orb.r * Math.cos(sp),
-   orb.tgt.z + orb.r * Math.sin(sp) * Math.cos(orb.th)
-  );
+  cam.position.set(orb.tgt.x + orb.r * Math.sin(sp) * Math.sin(orb.th), orb.tgt.y + orb.r * Math.cos(sp), orb.tgt.z + orb.r * Math.sin(sp) * Math.cos(orb.th));
   cam.lookAt(orb.tgt);
  };
  let drag = null;
@@ -1043,53 +1123,173 @@ async function ensure3D() {
  });
  const up = () => { drag = null };
  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
- cv.addEventListener('wheel', e => {
-  e.preventDefault();
-  orb.r = Math.max(1.2, Math.min(40, orb.r * (e.deltaY < 0 ? 0.92 : 1.08)));
-  apply(); render3D();
- }, { passive: false });
- T3 = { THREE, renderer, scene, cam, grp, orb, apply };
+ cv.addEventListener('wheel', e => { e.preventDefault(); orb.r = Math.max(1.2, Math.min(40, orb.r * (e.deltaY < 0 ? 0.92 : 1.08))); apply(); render3D(); }, { passive: false });
+ T3 = { THREE, renderer, scene, cam, grp, orb, apply, tileTex: tileTexture(THREE) };
  return T3;
 }
-function mat3(col, metal) {
+function mat3(col, o) {
  const THREE = T3.THREE;
+ o = o || {};
  return new THREE.MeshStandardMaterial({
   color: new THREE.Color(col || '#eeeeee'),
-  roughness: metal ? 0.3 : 0.62,
-  metalness: metal ? 0.72 : 0.06
+  roughness: o.rough == null ? 0.55 : o.rough,
+  metalness: o.metal == null ? 0.04 : o.metal,
+  map: o.map || null
  });
 }
+function box3(THREE, w, h, d, mat) { return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); }
+/* وحدة مطبخ من أجزاء: جسم + ضلف + مقابض + أدراج + بليسنت */
+function unitGroup(THREE, u, wCm, dCm, hCm, eCm) {
+ const M = 0.01;
+ const w = wCm * M, d = dCm * M, h = hCm * M, e = eCm * M;
+ const g = new THREE.Group();
+ const front = uCol(u);
+ const body = shadeHex(front, 0.93);
+ const metal = uMetal(u);
+ const isBase = uIs(u, BASKINDS), isWall = uIs(u, WALLKINDS), isTall = uIs(u, TALLKINDS);
+ const dstyle = (u.dstyle || 'plain');
+ const glassMat = new T3.THREE.MeshStandardMaterial({ color: new THREE.Color('#cfe3ea'), roughness: 0.08, metalness: 0.0, transparent: true, opacity: 0.55 });
+ const frontMat = metal ? mat3(shadeHex(front, 1.0), { metal: 0.85, rough: 0.28 }) : mat3(front, { rough: 0.5 });
+ const handleKind = (u.handle || 'bar');
+ const bodyMat = metal ? mat3('#c9ccce', { metal: 0.8, rough: 0.3 }) : mat3(body, { rough: 0.62 });
+ const handleMat = mat3('#2f2f2f', { metal: 0.85, rough: 0.3 });
+
+ if (u.kind === 'hood') {
+  const hoodMat = mat3('#c9ccce', { metal: 0.9, rough: 0.25 });
+  const chin = box3(THREE, w, 0.10 * M * 10, d * 0.9, hoodMat); chin.position.set(0, e + h - 0.06, 0); g.add(chin);
+  const bodyH = Math.max(0.06, h - 0.12);
+  const bod = box3(THREE, w * 0.55, bodyH, d * 0.6, hoodMat); bod.position.set(0, e + h - 0.12 - bodyH / 2, -0.02); g.add(bod);
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+ }
+ /* الجسم */
+ const carc = box3(THREE, Math.max(0.02, w - 0.004), Math.max(0.02, h - 0.002), Math.max(0.02, d - 0.02), bodyMat);
+ carc.position.set(0, h / 2, -0.01);
+ g.add(carc);
+ /* ظهر */
+ const back = box3(THREE, Math.max(0.02, w - 0.02), Math.max(0.02, h - 0.02), 0.008, mat3(shadeHex(body, 0.9), { rough: 0.8 }));
+ back.position.set(0, h / 2, -d / 2 + 0.006); g.add(back);
+ /* بليسنت */
+ if (isBase) {
+  const pl = box3(THREE, Math.max(0.02, w - 0.02), 0.10, Math.max(0.02, d - 0.08), mat3('#3a3a36', { rough: 0.85 }));
+  pl.position.set(0, 0.05, -0.04); g.add(pl);
+ }
+ /* الواجهة: ضلف أو أدراج */
+ const fz = d / 2 + 0.009;
+ const nDoors = +(u.doors || 0), nDr = +(u.drawers || 0);
+ const frontH = isBase ? h - 0.12 : h - 0.006;
+ const frontY0 = isBase ? 0.11 : 0.003;
+ if (!metal) {
+  const gapBack = box3(THREE, Math.max(0.02, w - 0.004), Math.max(0.02, frontH), 0.004, mat3('#2a2a28', { rough: 0.9 }));
+  gapBack.position.set(0, frontY0 + frontH / 2, fz - 0.008); g.add(gapBack);
+  if (nDr > 0 && nDoors === 0) {
+   const gap = 0.004, dh = (frontH - gap * (nDr + 1)) / nDr;
+   for (let i = 0; i < nDr; i++) {
+    const p = box3(THREE, Math.max(0.02, w - 0.008), dh, 0.018, frontMat);
+    p.position.set(0, frontY0 + gap + i * (dh + gap) + dh / 2, fz); g.add(p);
+    if ((u.handle || 'bar') !== 'hidden') {
+     const hd = box3(THREE, Math.min(0.18, w * 0.55), 0.014, 0.028, handleMat);
+     hd.position.set(0, p.position.y + dh * 0.28, fz + 0.023); g.add(hd);
+    }
+   }
+  } else {
+   const nd = Math.max(1, nDoors || 1);
+   const gap = 0.004, dw = (w - gap * (nd + 1)) / nd;
+   for (let i = 0; i < nd; i++) {
+    const p = box3(THREE, Math.max(0.02, dw), Math.max(0.02, frontH), 0.018, dstyle === 'glass' ? glassMat : frontMat);
+    const x = -w / 2 + gap + i * (dw + gap) + dw / 2;
+    p.position.set(x, frontY0 + frontH / 2, fz); g.add(p);
+    if (dstyle === 'frame') {
+     const fb = Math.min(0.06, dw * 0.18);
+     const f1 = box3(THREE, Math.max(0.02, dw - fb * 2), Math.max(0.02, frontH - fb * 2), 0.008, mat3(shadeHex(front, 0.97), { rough: 0.45 }));
+     f1.position.set(x, frontY0 + frontH / 2, fz + 0.011); g.add(f1);
+    } else if (dstyle === 'louver') {
+     const nSlat = Math.max(4, Math.round(frontH / 0.09));
+     for (let k = 1; k < nSlat; k++) {
+      const sl = box3(THREE, Math.max(0.02, dw - 0.012), 0.006, 0.012, mat3(shadeHex(front, 0.86), { rough: 0.6 }));
+      sl.position.set(x, frontY0 + (frontH * k / nSlat), fz + 0.012); g.add(sl);
+     }
+    }
+    /* المقبض حسب اختيار العميل */
+    if (handleKind !== 'hidden') {
+     const hx = (nd === 1) ? x + dw / 2 - 0.03 : (i % 2 === 0 ? x + dw / 2 - 0.025 : x - dw / 2 + 0.025);
+     const hy = isBase ? (frontY0 + frontH - 0.09) : (frontY0 + 0.09);
+     if (handleKind === 'cup') {
+      const cp = box3(THREE, 0.07, 0.025, 0.02, handleMat);
+      cp.position.set(hx, hy + 0.04, fz + 0.02); g.add(cp);
+     } else {
+      const hd = box3(THREE, 0.016, 0.11, 0.03, handleMat);
+      hd.position.set(hx, hy, fz + 0.024); g.add(hd);
+     }
+    }
+   }
+  }
+ }
+ g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+ return g;
+}
 function build3D() {
- const { THREE, grp } = T3;
+ const { THREE, grp, tileTex } = T3;
  const M = 0.01;
  while (grp.children.length) { const c = grp.children.pop(); if (c.geometry) c.geometry.dispose(); }
  const r = S.room;
  const W = r.w * M, D = r.d * M, Hh = (r.h || 270) * M;
- const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat3('#e9e3d3', false));
- floor.rotation.x = -Math.PI / 2; floor.position.set(W / 2, 0, D / 2); grp.add(floor);
- const wallMat = mat3('#f8f6ef', false);
+ /* أرضية */
+ const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat3('#e6dfcd', { rough: 0.75 }));
+ floor.rotation.x = -Math.PI / 2; floor.position.set(W / 2, 0, D / 2); floor.receiveShadow = true; grp.add(floor);
+ /* حيطة خلفية + جانبية */
+ const wallMat = mat3('#f6f3ea', { rough: 0.92 });
  const w1 = new THREE.Mesh(new THREE.PlaneGeometry(W, Hh), wallMat);
- w1.position.set(W / 2, Hh / 2, 0.001); grp.add(w1);
+ w1.position.set(W / 2, Hh / 2, 0.002); w1.receiveShadow = true; grp.add(w1);
  const w2 = new THREE.Mesh(new THREE.PlaneGeometry(D, Hh), wallMat);
- w2.rotation.y = Math.PI / 2; w2.position.set(0.001, Hh / 2, D / 2); grp.add(w2);
+ w2.rotation.y = Math.PI / 2; w2.position.set(0.002, Hh / 2, D / 2); w2.receiveShadow = true; grp.add(w2);
+ /* بلاط الظهر */
+ const tileMat = mat3('#ffffff', { rough: 0.35, map: tileTex });
+ const addSplash = (cx, cz, len, rotY) => {
+  const hgt = Math.max(0.2, Math.min(Hh, 1.5) - 0.9);
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(len, hgt), tileMat);
+  p.rotation.y = rotY; p.position.set(cx, 0.9 + hgt / 2, cz); p.receiveShadow = true; grp.add(p);
+ };
+ /* الوحدات */
  S.units.forEach(u => {
   const b = wallBox(u), zz = uZ(u);
-  const w = (b.x2 - b.x1) * M, d = (b.y2 - b.y1) * M, h = (zz[1] - zz[0]) * M;
-  if (w <= 0 || d <= 0 || h <= 0) return;
-  const metal = uMetal(u) && uIs(u, ['fridge', 'oven', 'hob', 'hood', 'dw', 'micro']);
-  const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat3(uCol(u), metal));
-  box.position.set((b.x1 + b.x2) / 2 * M, zz[0] * M + h / 2, (b.y1 + b.y2) / 2 * M);
-  grp.add(box);
+  const wCm = b.x2 - b.x1, dCm = b.y2 - b.y1;
+  const wall = wallPick(u);
+  const g = unitGroup(THREE, u, wCm, dCm, zz[1] - zz[0], zz[0]);
+  const cx = (b.x1 + b.x2) / 2 * M, cz = (b.y1 + b.y2) / 2 * M;
+  let rotY = 0;
+  if (wall === 'B') rotY = Math.PI;
+  else if (wall === 'C') rotY = Math.PI / 2;
+  else if (wall === 'D') rotY = -Math.PI / 2;
+  g.position.set(cx, 0, cz);
+  g.rotation.y = rotY;
+  grp.add(g);
+  /* سطح العمل ٣ سم بارز */
   if (uIs(u, BASKINDS)) {
-   const top = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.04, d + 0.03), mat3(S.def.counter || '#2E2E2E', false));
-   top.position.set((b.x1 + b.x2) / 2 * M, zz[1] * M + 0.02, (b.y1 + b.y2) / 2 * M);
-   grp.add(top);
+   const ct = box3(THREE, wCm * M + 0.002, 0.03, dCm * M + 0.035, mat3(S.def.counter || '#2E2E2E', { rough: 0.22, metal: 0.05 }));
+   ct.position.set(cx, zz[1] * M + 0.015, cz + 0.008);
+   ct.castShadow = true; ct.receiveShadow = true; grp.add(ct);
+   if (u.kind === 'sink') {
+    const bowl = box3(THREE, wCm * M * 0.72, 0.014, dCm * M * 0.6, mat3('#b9bec1', { metal: 0.9, rough: 0.22 }));
+    bowl.position.set(cx, zz[1] * M + 0.031, cz + 0.004); grp.add(bowl);
+   }
+   if (u.kind === 'hob') {
+    const hob = box3(THREE, wCm * M * 0.8, 0.008, dCm * M * 0.7, mat3('#1b1b1b', { rough: 0.15, metal: 0.2 }));
+    hob.position.set(cx, zz[1] * M + 0.034, cz + 0.004); grp.add(hob);
+   }
   }
-  if (!metal) {
-   const hm = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.11, 0.02), mat3('#2b2b2b', true));
-   hm.position.set((b.x2 - 0.05) * M, (uIs(u, BASKINDS) ? zz[1] - 11 : zz[0] + 11) * M, (b.y2 + 0.6) * M);
-   grp.add(hm);
-  }
+ });
+ /* بلاط ظهر على الحيطة اللي فيها وحدات سفلية */
+ ['A', 'B', 'C', 'D'].forEach(w => {
+  const rows = rowsOn(w);
+  if (!rows.length) return;
+  const base = rows.filter(rw => uIs(rw.u, BASKINDS));
+  if (!base.length) return;
+  const a0 = Math.min.apply(null, base.map(rw => rw.a0)), a1 = Math.max.apply(null, base.map(rw => rw.a1));
+  const len = (a1 - a0) * M, mid = (a0 + a1) / 2 * M;
+  const hgt = Math.max(0.25, Math.min(Hh - 0.9, 0.65));
+  if (w === 'A') { const p = new THREE.Mesh(new THREE.PlaneGeometry(len, hgt), tileMat); p.position.set(mid, 0.9 + hgt / 2, 0.006); p.receiveShadow = true; grp.add(p); }
+  if (w === 'C') { const p = new THREE.Mesh(new THREE.PlaneGeometry(len, hgt), tileMat); p.rotation.y = Math.PI / 2; p.position.set(0.006, 0.9 + hgt / 2, mid); p.receiveShadow = true; grp.add(p); }
  });
 }
 function frame3D() {
@@ -1100,22 +1300,42 @@ function frame3D() {
  cam.aspect = W / Math.max(1, H); cam.updateProjectionMatrix();
  const r = S.room, M = 0.01;
  const Wm = r.w * M, Dm = r.d * M, Hm = (r.h || 270) * M;
- orb.tgt.set(Wm / 2, Hm * 0.42, Dm / 2);
- orb.r = Math.max(Wm, Dm) * 1.5 + 1.2;
- if (cam.aspect < 1) orb.r *= Math.min(1.85, 1 / cam.aspect);
- orb.th = -0.72; orb.ph = 1.05;
+ const cnt2 = { A:0, B:0, C:0, D:0 };
+ S.units.forEach(u => { const w = wallPick(u); if (w) cnt2[w]++; });
+ let mw2 = 'A';
+ Object.keys(cnt2).forEach(k => { if (cnt2[k] > cnt2[mw2]) mw2 = k; });
+ const rows = rowsOn(mw2);
+ let cx = Wm / 2, cz = Dm / 2, span = Math.max(Wm, Dm);
+ if (rows.length) {
+  const a0 = Math.min.apply(null, rows.map(x => x.a0)), a1 = Math.max.apply(null, rows.map(x => x.a1));
+  const mid = (a0 + a1) / 2 * M;
+  if (mw2 === 'A') { cx = mid; cz = 0.2; }
+  else if (mw2 === 'B') { cx = mid; cz = Dm - 0.2; }
+  else if (mw2 === 'C') { cx = 0.2; cz = mid; }
+  else { cx = Wm - 0.2; cz = mid; }
+  span = (a1 - a0) * M;
+ }
+ orb.tgt.set(cx, Hm * 0.40, cz);
+ orb.r = Math.max(Wm, Dm, span * 1.35) * 1.30 + 1.4;
+ if (cam.aspect < 1) orb.r *= Math.min(1.8, 1 / cam.aspect);
+ /* الكاميرا قصاد الحيطة اللي فيها أكبر شغل، بزاوية ٣/٤ */
+ const cnt = { A:0, B:0, C:0, D:0 };
+ S.units.forEach(u => { const w = wallPick(u); if (w) cnt[w]++; });
+ let mw = 'A';
+ Object.keys(cnt).forEach(k => { if (cnt[k] > cnt[mw]) mw = k; });
+ const angOf = { A:0, C:Math.PI / 2, B:Math.PI, D:-Math.PI / 2 };
+ orb.th = (angOf[mw] || 0) + 0.62;
+ orb.ph = 1.0;
  T3.apply();
 }
-function render3D() {
- if (!T3) return;
- T3.renderer.render(T3.scene, T3.cam);
-}
+function render3D() { if (T3) T3.renderer.render(T3.scene, T3.cam); }
 function show3D() {
  const cv3 = document.getElementById('c3'), cvd = document.getElementById('d');
  cv3.hidden = false; cvd.hidden = true;
  ensure3D().then(() => {
   build3D(); frame3D(); render3D();
   window.__kp3 = true;
+  window.__kp3api = { build: build3D, frame: frame3D, render: render3D, orb: T3.orb };
  }).catch(() => {
   cv3.hidden = true; cvd.hidden = false;
   V.mode = 'front'; fitView(); drawDesign();
@@ -1131,6 +1351,36 @@ function hide3D() {
 }
 window.addEventListener('resize', () => { if (V.mode === '3d' && T3) { frame3D(); render3D(); } });
 
+/* ---------- لوحة شكل الوحدة ---------- */
+let USEL = 0;
+function uList() { return S.units; }
+function curU() { const l = uList(); if (!l.length) return null; if (USEL >= l.length) USEL = 0; return l[USEL]; }
+function paintPanel() {
+ const sel = document.getElementById('usel'); if (!sel) return;
+ const l = uList();
+ if (!l.length) { sel.innerHTML = '<option>مفيش وحدات</option>'; return; }
+ const cur = curU();
+ sel.innerHTML = l.map((u, i) => '<option value="' + i + '"' + (i === USEL ? ' selected' : '') + '>' + (i + 1) + '. ' + (u.name || u.kind) + ' ' + u.w + '×' + u.d + '</option>').join('');
+ const ds = (cur && cur.dstyle) || 'plain';
+ const hd = (cur && cur.handle) || 'bar';
+ document.querySelectorAll('#uds button').forEach(b => b.classList.toggle('on', b.dataset.ds === ds));
+ document.querySelectorAll('#uhd button').forEach(b => b.classList.toggle('on', b.dataset.hd === hd));
+ const n = document.getElementById('udn'); if (n) n.textContent = String((cur && +cur.drawers) || 0);
+}
+function refresh() { paintPanel(); saveSoon(); if (V.mode === '3d') { if (T3) { build3D(); render3D(); } } else { fitView(); drawDesign(); } }
+document.getElementById('usel').onchange = e => { USEL = +e.target.value || 0; paintPanel(); };
+document.querySelectorAll('#uds button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.dstyle = b.dataset.ds; refresh(); });
+document.querySelectorAll('#uhd button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.handle = b.dataset.hd; refresh(); });
+document.getElementById('udp').onclick = () => { const u = curU(); if (!u) return; u.drawers = Math.min(6, (+u.drawers || 0) + 1); u.doors = 0; refresh(); };
+document.getElementById('udm').onclick = () => { const u = curU(); if (!u) return; u.drawers = Math.max(0, (+u.drawers || 0) - 1); if (!u.drawers && !u.doors) u.doors = 1; refresh(); };
+document.getElementById('ucol').onclick = () => { tab('colors'); toast('اختار اللون، وبعدها ارجع للتصميم'); };
+document.getElementById('ucopy').onclick = () => {
+ const u = curU(); if (!u) return toast('اختار وحدة الأول');
+ const sh = { dstyle: u.dstyle || 'plain', handle: u.handle || 'bar', drawers: +u.drawers || 0, doors: +u.doors || 0 };
+ S.units.forEach(x => { x.dstyle = sh.dstyle; x.handle = sh.handle; if (x.kind === u.kind || (uIs(x, BASKINDS) && uIs(u, BASKINDS))) { x.drawers = sh.drawers; x.doors = sh.doors; } });
+ refresh(); toast('اتنسخ لكل الوحدات');
+};
+paintPanel();
 /* زوم وتحريك بالإصبع + عجلة الماوس + دبل تاتش */
 (function(){
  const cv=document.getElementById('d');if(!cv)return;
