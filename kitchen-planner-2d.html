@@ -85,6 +85,11 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
 </div>
 <div id="pane-colors" hidden>
  <div style="padding:8px;max-width:1100px;margin:0 auto;width:100%">
+  <div id="ubar" hidden style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fffdf6;border:1.5px solid #ecd98f;border-radius:12px;padding:8px 10px;margin-bottom:8px">
+   <b id="ubtxt" style="font-size:12.5px"></b>
+   <button id="uall" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">لكل الوحدات</button>
+   <button id="ucopycol" class="uy" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">نسخ اللون لكل الوحدات</button>
+  </div>
   <input id="cq" placeholder="دور على كود RAL أو اسم اللون…" style="width:100%;padding:9px;border:1.5px solid #ddd8ca;border-radius:10px;font:inherit;margin-bottom:8px">
   <div id="cg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px"></div>
  </div>
@@ -1373,7 +1378,9 @@ document.querySelectorAll('#uds button').forEach(b => b.onclick = () => { const 
 document.querySelectorAll('#uhd button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.handle = b.dataset.hd; refresh(); });
 document.getElementById('udp').onclick = () => { const u = curU(); if (!u) return; u.drawers = Math.min(6, (+u.drawers || 0) + 1); u.doors = 0; refresh(); };
 document.getElementById('udm').onclick = () => { const u = curU(); if (!u) return; u.drawers = Math.max(0, (+u.drawers || 0) - 1); if (!u.drawers && !u.doors) u.doors = 1; refresh(); };
-document.getElementById('ucol').onclick = () => { tab('colors'); toast('اختار اللون، وبعدها ارجع للتصميم'); };
+document.getElementById('ucol').onclick = () => { const u=curU(); if(!u)return toast('اختار وحدة الأول'); window.UTARGET=true; paintUbar(); tab('colors'); toast('اختار لون الوحدة '+(S.units.indexOf(u)+1)); };
+document.getElementById('uall').onclick = () => { window.UTARGET=false; paintUbar(); toast('اللون بقى لكل الوحدات'); };
+document.getElementById('ucopycol').onclick = () => { const u=curU(); if(!u)return toast('اختار وحدة الأول'); const cc=uCol(u), code=u.color_code||''; S.units.forEach(x=>{x.col=cc; if(code)x.color_code=code;}); refresh(); toast('اللون اتنسخ لكل الوحدات'); };
 document.getElementById('ucopy').onclick = () => {
  const u = curU(); if (!u) return toast('اختار وحدة الأول');
  const sh = { dstyle: u.dstyle || 'plain', handle: u.handle || 'bar', drawers: +u.drawers || 0, doors: +u.doors || 0 };
@@ -1437,6 +1444,8 @@ function addItem(it){
  if(!u.col)u.col=S.def.front;
  S.units.push(u);drawDesign();toast('اتضافت: '+u.n);
 }
+window.UTARGET=false;
+function paintUbar(){const b=document.getElementById('ubar');if(!b)return;b.hidden=!window.UTARGET;const u=(typeof curU==='function')?curU():null;const t=document.getElementById('ubtxt');if(t)t.textContent=(window.UTARGET&&u)?('بتلوّن الوحدة '+(S.units.indexOf(u)+1)+' — '+(u.name||u.kind||'')):'';}
 function buildColours(q){
  const g=document.getElementById('cg');if(!g)return;
  const s=(q||'').toLowerCase();
@@ -1446,7 +1455,7 @@ function buildColours(q){
   d.style.cssText='border:1.5px solid #e6e2d6;border-radius:9px;padding:4px;background:#fff;font-size:10px;line-height:1.2';
   d.innerHTML='<div style="height:30px;border-radius:6px;background:'+c.hex+';border:1px solid #0001"></div><div style="margin-top:3px;font-weight:700">'+c.code.replace('RAL ','')+'</div>';
   d.title=c.name+' — '+c.hex;
-  d.onclick=()=>{S.def.front=c.hex;drawDesign();toast('الواجهات: '+c.code+' '+c.name)};
+  d.onclick=()=>{if(window.UTARGET){const u=(typeof curU==='function')?curU():null;if(u){u.col=c.hex;u.color_code=c.code;refresh();paintUbar();toast('الوحدة '+(S.units.indexOf(u)+1)+': '+c.code+' '+c.name);return;}}S.def.front=c.hex;drawDesign();toast('الواجهات: '+c.code+' '+c.name)};
   g.appendChild(d);
  });
 }
