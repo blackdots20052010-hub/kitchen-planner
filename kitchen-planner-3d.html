@@ -229,6 +229,8 @@ body.nogl #vpad button:nth-child(-n+4){display:none}
 <script>
 (function(){
  var slow=document.getElementById('bootSlow'),msg=document.getElementById('bootMsg');
+ try{var _cv=document.createElement('canvas');var _gl=_cv.getContext('webgl2')||_cv.getContext('webgl')||_cv.getContext('experimental-webgl');
+  if(!_gl){var _n=document.getElementById('nogl');if(_n){_n.hidden=false;_n.style.display='grid'}return}}catch(e){}
  var to2d=function(why){
   if(window.__kp)return;
   try{location.replace('kitchen-planner-2d.html?from=3d'+(why?'&why='+why:''))}catch(e){}
@@ -242,6 +244,14 @@ body.nogl #vpad button:nth-child(-n+4){display:none}
  window.addEventListener('error',function(e){if(msg&&!window.__kp){msg.textContent='حصل خطأ في التحميل — بنفتح 2D…';setTimeout(function(){to2d('err')},400);}});
 })();
 </script>
+<div id="nogl" hidden style="position:fixed;inset:0;z-index:120;background:#fff;display:none;place-items:center;padding:24px">
+ <div style="max-width:320px;text-align:center">
+  <div style="font-size:34px;margin-bottom:8px">🖥️</div>
+  <b style="display:block;font-size:16px;margin-bottom:6px">جهازك مش بيدعم العرض 3D</b>
+  <p style="font-size:13px;color:#6b675c;line-height:1.7;margin:0 0 14px">المتصفح على الجهاز ده مش قادر يرسم المشهد ثلاثي الأبعاد. تقدر تكمل شغل على نسخة 2D — نفس الوحدات ونفس الألوان ونفس المسقط.</p>
+  <a href="kitchen-planner-2d.html" style="display:inline-block;background:#f5c21b;color:#1c1a14;text-decoration:none;font-weight:900;padding:11px 20px;border-radius:12px;font-size:14px">افتح المصمم 2D</a>
+ </div>
+</div>
 <div id="app">
  <header>
   <h1><span class="lg">▦</span> مصمم <span class="g">المطبخ</span> 3D</h1>
@@ -2452,6 +2462,17 @@ if(S.quality)$('tQuality').classList.add('on');
 if($('tDims')){$('tDims').textContent='مقاسات '+(S.dims?'✔':'✖');if(S.dims)$('tDims').classList.add('on')}
 histPush();
 window.__kp={S,scene,camera,renderer,addUnit,rebuild,renderAll};
+setTimeout(function(){try{resize()}catch(e){}},350);
+setTimeout(function(){
+ try{
+  var calls=(renderer&&renderer.info&&renderer.info.render)?renderer.info.render.calls:-1;
+  if(!window.__kp||calls<=0){
+   var n=document.getElementById('nogl');if(n){n.hidden=false;n.style.display='grid'}
+  }
+ }catch(e){
+  var n2=document.getElementById('nogl');if(n2){n2.hidden=false;n2.style.display='grid'}
+ }
+},1800);
 
 
 
