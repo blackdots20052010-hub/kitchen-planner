@@ -77,6 +77,7 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
  </select>
  <button id="bPdf">PDF</button>
  <button id="bPng">صورة</button>
+ <button id="bJson">JSON</button>
  <button class="y" id="bGen">طلّع المسقط</button>
 </div>
 <div id="toast"><b></b></div>
@@ -702,6 +703,64 @@ function tab(n){
 document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
  if(d)drawDesign();else if(n==='sheet'&&!document.getElementById('shot').src)draw();
 }
+
+/* ---------------- JSON export: نفس شكل اللي طلبه العميل ---------------- */
+const KIND_AR={base:'سفلية',drawer:'سفلية أدراج',corner:'ركنة',cornerL:'ركنة L',sink:'سفلية حوض',hob:'سفلية بوتاجاز',dw:'سفلية غسالة',micro:'سفلية ميكروويف',wall:'علوية',wallcorner:'علوية ركنة',tall:'تسليح',oven:'تسليح فرن',fridge:'تسليح تلاجة',island:'جزيرة',shelf:'رفوف',spice:'توابل',rail:'سكة',duct:'مدخنة',hood:'شفاط',window:'شباك',door:'باب'};
+function colName(hex){
+ const h=(hex||'').toUpperCase();if(!h)return '';
+ const NAMED={'#F2EDE2':'أبيض كريمي','#FFFFFF':'أبيض','#2E2E2E':'أسود مطفي','#A5A8A6':'ألومنيوم فضي'};
+ const all=[].concat(typeof FAV!=='undefined'?FAV:[],typeof RAL!=='undefined'?RAL:[]);
+ const f=all.find(c=>(c.hex||'').toUpperCase()===h);
+ return f?f.name:(NAMED[h]||h);
+}
+function unitPieces(u){
+ const P=[],add=(part,l,n)=>{const L=Math.round((+l||0)*10);if(L>0)P.push({profile:part,code:'',length_mm:L,qty:Math.max(1,Math.round(n||1))})};
+ const lower=['base','drawer','corner','cornerL','sink','hob','dw','micro','island'];
+ const upper=['wall','wallcorner','tall','oven','fridge'];
+ if(lower.indexOf(u.kind)>=0){
+  const kick=10,H=(u.h||85)-kick-4;
+  add('جنب',H,2);add('قاعدة وسقف',(u.w||60)-0.8,2);add('ظهر',(u.w||60)-0.8,1);add('قايمة',(u.w||60)-1,1);
+  const dn=u.drawers?0:(u.doors||2);
+  if(dn)add('ضلفة',H-1,dn);
+  const dr=u.drawers||0;
+  if(dr)add('وش درج',H/dr-0.5,dr);
+  if(u.kind==='sink')add('حوض',Math.min((u.w||60)-14,62),1);
+  if(u.kind==='hob')add('بوتاجاز',(u.w||60)-10,1);
+  if(u.kind==='dw')add('غسالة أطباق',(u.w||60)-4,1);
+  add(u.kind==='island'?'رخامة الجزيرة':'رخامة',(u.w||60),1);
+ }else if(upper.indexOf(u.kind)>=0){
+  const H=(u.h||70)-(u.kind==='wall'?1:10);
+  add('جنب',H,2);add('قاعدة وسقف',(u.w||60)-0.8,2);add('ظهر',(u.w||60)-0.8,1);add('رف',(u.w||60)-2,Math.max(1,u.rows||1));
+  const dn=u.drawers?0:(u.doors||2);
+  if(dn)add('ضلفة',H-1,dn);
+  if(u.kind==='oven')add('فرن',(u.w||60)-6,1);
+  if(u.kind==='fridge')add('تلاجة',(u.w||60)-2,1);
+ }else if(u.kind==='shelf'||u.kind==='spice'||u.kind==='rail'||u.kind==='duct'||u.kind==='hood'){
+  add('لوح',(u.w||60),1);
+  if(u.kind==='shelf')add('حامل',(u.h||30)-3,2);
+  if(u.kind==='duct')add('مدخنة',(u.h||60),1);
+ }else if(u.kind==='window'||u.kind==='door'){
+  const W=u.w||90,H=u.h||200;
+  add('حلق',H,2);add('حلق',W,2);
+  add('ضلفة',H-4,1);add('زجاج',H-10,1);
+ }
+ return P;
+}
+function projectJSON(){
+ const units=S.units.map(u=>({unit:u.name||('وحدة '+u.id),type:KIND_AR[u.kind]||u.kind,color:colName(u.col||S.def.front),pieces:unitPieces(u)}));
+ return {project:(S.name||'مطبخ-1'),units:units};
+}
+window.__projectJSON=projectJSON;
+document.getElementById('bJson').onclick=()=>{
+ try{
+  const o=projectJSON();
+  const b=new Blob([JSON.stringify(o,null,1)],{type:'application/json;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(o.project||'project')+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast('اتصدّر: '+o.units.length+' وحدة — '+o.units.reduce((s,x)=>s+x.pieces.length,0)+' قطعة');
+ }catch(e){alert('مشكلة في التصدير: '+e.message)}
+};
+
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 document.getElementById('bGen').onclick=()=>{toast('بجهّز المسقط…');setTimeout(()=>{draw();tab('sheet')},30)};
 window.addEventListener('resize',()=>{if(!document.getElementById('pane-design').hidden)drawDesign()});
