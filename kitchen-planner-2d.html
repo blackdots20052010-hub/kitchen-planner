@@ -76,6 +76,7 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
   <div class="urow"><span>المقبض</span><div class="uchips" id="uhd">
     <button data-hd="bar">بار</button><button data-hd="hidden">مخفي</button><button data-hd="cup">كوب</button>
   </div></div>
+  <div class="urow"><span>الترتيب</span><div class="uchips" id="umx"><button data-mx="doors">ضلف</button><button data-mx="drawers">أدراج</button><button data-mx="top">درج فوق</button><button data-mx="bottom">درج تحت</button></div></div>
   <div class="urow"><span>الضلف</span><div class="uchips">
     <button id="udom">−</button><b id="udon">0</b><button id="udop">+</button>
   </div></div>
@@ -859,7 +860,12 @@ function drawFrontView(g){
    g.fillStyle=mg;g.fillRect(x1+1.5,-zz[1]+1.5,x2-x1-3,zz[1]-zz[0]-3);
    g.strokeStyle='#8f9294';g.lineWidth=.7;g.strokeRect(x1+1.5,-zz[1]+1.5,x2-x1-3,zz[1]-zz[0]-3);
   }else{
-   if(+u.drawers>0&&!(+u.doors>0))drawerFace(x1,x2,zz[0],zz[1],col,+u.drawers);
+   const mx=(u&&u.mix)||'';
+   if(mx==='top'||mx==='bottom'){
+    const z1=zz[0],z2=zz[1],dh=Math.min((z2-z1)*0.32,22);
+    if(mx==='top'){doorFace(x1,x2,z1,z2-dh,col,+(u.doors||1),true,u);drawerFace(x1,x2,z2-dh,z2,col,1);}
+    else{doorFace(x1,x2,z1+dh,z2,col,+(u.doors||1),true,u);drawerFace(x1,x2,z1,z1+dh,col,1);}
+   }else if(+u.drawers>0&&!(+u.doors>0))drawerFace(x1,x2,zz[0],zz[1],col,+u.drawers);
    else doorFace(x1,x2,zz[0],zz[1],col,+(u.doors||1),true,u);
   }
   g.fillStyle='#00000026';g.fillRect(x1-.5,-zz[1],1,zz[1]-zz[0]);
@@ -1205,7 +1211,21 @@ function unitGroup(THREE, u, wCm, dCm, hCm, eCm) {
  if (!metal) {
   const gapBack = box3(THREE, Math.max(0.02, w - 0.004), Math.max(0.02, frontH), 0.004, mat3('#2a2a28', { rough: 0.9 }));
   gapBack.position.set(0, frontY0 + frontH / 2, fz - 0.008); g.add(gapBack);
-  if (nDr > 0 && nDoors === 0) {
+  const mix = String(u.mix || '');
+  let doorY0 = frontY0, doorH = frontH;
+  if (mix === 'top' || mix === 'bottom') {
+   const bandH = Math.min(frontH * 0.32, 0.22);
+   doorH = Math.max(0.05, frontH - bandH - 0.004);
+   doorY0 = mix === 'top' ? frontY0 : frontY0 + bandH + 0.004;
+   const bandY0 = mix === 'top' ? frontY0 + doorH + 0.004 : frontY0;
+   const dp = box3(THREE, Math.max(0.02, w - 0.008), Math.max(0.02, bandH), 0.018, frontMat);
+   dp.position.set(0, bandY0 + bandH / 2, fz); g.add(dp);
+   if ((u.handle || 'bar') !== 'hidden') {
+    const bhd = box3(THREE, Math.min(0.18, w * 0.55), 0.014, 0.028, handleMat);
+    bhd.position.set(0, bandY0 + bandH * 0.62, fz + 0.023); g.add(bhd);
+   }
+  }
+  if (nDr > 0 && nDoors === 0 && !mix) {
    const gap = 0.004, dh = (frontH - gap * (nDr + 1)) / nDr;
    for (let i = 0; i < nDr; i++) {
     const p = box3(THREE, Math.max(0.02, w - 0.008), dh, 0.018, frontMat);
@@ -1219,24 +1239,24 @@ function unitGroup(THREE, u, wCm, dCm, hCm, eCm) {
    const nd = Math.max(1, nDoors || 1);
    const gap = 0.004, dw = (w - gap * (nd + 1)) / nd;
    for (let i = 0; i < nd; i++) {
-    const p = box3(THREE, Math.max(0.02, dw), Math.max(0.02, frontH), 0.018, dstyle === 'glass' ? glassMat : frontMat);
+    const p = box3(THREE, Math.max(0.02, dw), Math.max(0.02, doorH), 0.018, dstyle === 'glass' ? glassMat : frontMat);
     const x = -w / 2 + gap + i * (dw + gap) + dw / 2;
-    p.position.set(x, frontY0 + frontH / 2, fz); g.add(p);
+    p.position.set(x, doorY0 + doorH / 2, fz); g.add(p);
     if (dstyle === 'frame') {
      const fb = Math.min(0.06, dw * 0.18);
-     const f1 = box3(THREE, Math.max(0.02, dw - fb * 2), Math.max(0.02, frontH - fb * 2), 0.008, mat3(shadeHex(front, 0.97), { rough: 0.45 }));
-     f1.position.set(x, frontY0 + frontH / 2, fz + 0.011); g.add(f1);
+     const f1 = box3(THREE, Math.max(0.02, dw - fb * 2), Math.max(0.02, doorH - fb * 2), 0.008, mat3(shadeHex(front, 0.97), { rough: 0.45 }));
+     f1.position.set(x, doorY0 + doorH / 2, fz + 0.011); g.add(f1);
     } else if (dstyle === 'louver') {
-     const nSlat = Math.max(4, Math.round(frontH / 0.09));
+     const nSlat = Math.max(4, Math.round(doorH / 0.09));
      for (let k = 1; k < nSlat; k++) {
       const sl = box3(THREE, Math.max(0.02, dw - 0.012), 0.006, 0.012, mat3(shadeHex(front, 0.86), { rough: 0.6 }));
-      sl.position.set(x, frontY0 + (frontH * k / nSlat), fz + 0.012); g.add(sl);
+      sl.position.set(x, doorY0 + (doorH * k / nSlat), fz + 0.012); g.add(sl);
      }
     }
     /* المقبض حسب اختيار العميل */
     if (handleKind !== 'hidden') {
      const hx = (nd === 1) ? x + dw / 2 - 0.03 : (i % 2 === 0 ? x + dw / 2 - 0.025 : x - dw / 2 + 0.025);
-     const hy = isBase ? (frontY0 + frontH - 0.09) : (frontY0 + 0.09);
+     const hy = isBase ? (doorY0 + doorH - 0.09) : (doorY0 + 0.09);
      if (handleKind === 'cup') {
       const cp = box3(THREE, 0.07, 0.025, 0.02, handleMat);
       cp.position.set(hx, hy + 0.04, fz + 0.02); g.add(cp);
@@ -1392,12 +1412,19 @@ function paintPanel() {
  document.querySelectorAll('#ums button').forEach(b => b.classList.toggle('on', b.dataset.ms === ms));
  const n = document.getElementById('udn'); if (n) n.textContent = String((cur && +cur.drawers) || 0);
  const nd = document.getElementById('udon'); if (nd) nd.textContent = String((cur && +cur.doors) || 0);
+ const mxNow = (cur && cur.mix) || (cur && +cur.drawers > 0 && !(+cur.doors) ? 'drawers' : 'doors');
+ document.querySelectorAll('#umx button').forEach(b => b.classList.toggle('on', b.dataset.mx === mxNow));
 }
 function refresh() { paintPanel(); saveSoon(); if (V.mode === '3d') { if (T3) { build3D(); render3D(); } } else { fitView(); drawDesign(); } }
 document.getElementById('usel').onchange = e => { USEL = +e.target.value || 0; paintPanel(); };
 document.querySelectorAll('#uds button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.dstyle = b.dataset.ds; refresh(); });
 document.querySelectorAll('#uhd button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.handle = b.dataset.hd; refresh(); });
 document.querySelectorAll('#ums button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.material = b.dataset.ms; refresh(); toast('الخامة: ' + b.dataset.ms); });
+document.querySelectorAll('#umx button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; const k = b.dataset.mx;
+ if (k === 'doors') { u.mix = ''; u.drawers = 0; u.doors = Math.max(1, +u.doors || 2); }
+ else if (k === 'drawers') { u.mix = ''; u.doors = 0; u.drawers = Math.max(1, +u.drawers || 3); }
+ else { u.mix = k; u.doors = Math.max(1, +u.doors || 2); u.drawers = 0; }
+ refresh(); toast('الترتيب: ' + b.textContent.trim()); });
 document.getElementById('udop').onclick = () => { const u = curU(); if (!u) return; u.doors = Math.min(4, (+u.doors || 1) + 1); u.drawers = 0; refresh(); };
 document.getElementById('udom').onclick = () => { const u = curU(); if (!u) return; u.doors = Math.max(1, (+u.doors || 2) - 1); refresh(); };
 document.getElementById('udp').onclick = () => { const u = curU(); if (!u) return; u.drawers = Math.min(6, (+u.drawers || 0) + 1); u.doors = 0; refresh(); };
@@ -1547,10 +1574,11 @@ function unitPieces(u){
  if(lower.indexOf(u.kind)>=0){
   const kick=10,H=(u.h||85)-kick-4,D=u.d||60;
   add('جنب',H,2,D-2,mat);add('قاعدة وسقف',(u.w||60)-0.8,2,D-2,mat);add('ظهر',(u.w||60)-0.8,1,D-2,'MDF');add('قايمة',(u.w||60)-1,1,kick,'ألومنيوم');
+  const mixC=String(u.mix||''), bandC=mixC?Math.min(H*0.32,22):0;
   const dn=u.drawers?0:(u.doors||2);
-  if(dn)add('ضلفة',H-1,dn,((u.w||60)-0.8-0.5*(dn-1))/dn,mat);
-  const dr=u.drawers||0;
-  if(dr)add('وش درج',H/dr-0.5,dr,(u.w||60)-1,mat);
+  if(dn)add('ضلفة',H-1-bandC,dn,((u.w||60)-0.8-0.5*(dn-1))/dn,mat);
+  const dr=mixC?1:(u.drawers||0);
+  if(dr)add('وش درج',(mixC?bandC:H/dr)-0.5,dr,(u.w||60)-1,mat);
   if(u.kind==='sink')add('حوض',Math.min((u.w||60)-14,62),1,Math.min((u.d||60)-16,42),'ستانلس');
   if(u.kind==='hob')add('بوتاجاز',(u.w||60)-10,1,(u.d||60)*0.6,'جهاز');
   if(u.kind==='dw')add('غسالة أطباق',(u.w||60)-4,1,(u.d||60)-4,'جهاز');
@@ -1559,8 +1587,10 @@ function unitPieces(u){
   const H=(u.h||70)-(u.kind==='wall'?1:10),D=u.d||32;
   add('جنب',H,2,D-2,mat);add('قاعدة وسقف',(u.w||60)-0.8,2,D-2,mat);add('ظهر',(u.w||60)-0.8,1,D-2,'MDF');
   add('رف',(u.w||60)-2,Math.max(1,u.rows||1),D*0.9,mat);
+  const mixU=String(u.mix||''), bandU=mixU?Math.min(H*0.32,22):0;
   const dn=u.drawers?0:(u.doors||2);
-  if(dn)add('ضلفة',H-1,dn,((u.w||60)-0.8-0.5*(dn-1))/dn,mat);
+  if(dn)add('ضلفة',H-1-bandU,dn,((u.w||60)-0.8-0.5*(dn-1))/dn,mat);
+  if(mixU)add('وش درج',bandU-0.5,1,(u.w||60)-1,mat);
   if(u.kind==='oven')add('فرن',(u.w||60)-6,1,56,'جهاز');
   if(u.kind==='fridge')add('تلاجة',(u.w||60)-2,1,(u.d||60)-2,'جهاز');
  }else if(u.kind==='shelf'||u.kind==='spice'||u.kind==='rail'||u.kind==='duct'||u.kind==='hood'){
@@ -1706,4 +1736,4 @@ fitView();drawDesign();
 tab('design');
 </script>
 </body>
-</html>
+ </html>
