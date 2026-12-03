@@ -8,6 +8,7 @@
 <style>
 :root{--y:#f5c21b;--ink:#1c1a14;--mut:#6b675c;--line:#e6e2d6}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:#f7f5ee;color:var(--ink);font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 header{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9;flex-wrap:wrap}
@@ -39,11 +40,19 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
 </header>
 <div id="tabs">
  <button class="on" data-t="design">التصميم</button>
+ <button data-t="colors">الألوان والخامات</button>
  <button data-t="sheet">المسقط التنفيذي</button>
 </div>
 <div id="pane-design">
  <canvas id="d"></canvas>
+ <div id="pal"></div>
  <div id="hint2">ضيف الوحدات من الشريط اللي تحت، دوّرها أو احذفها. لما تخلص دوس «طلّع المسقط».</div>
+</div>
+<div id="pane-colors" hidden>
+ <div style="padding:8px;max-width:1100px;margin:0 auto;width:100%">
+  <input id="cq" placeholder="دور على كود RAL أو اسم اللون…" style="width:100%;padding:9px;border:1.5px solid #ddd8ca;border-radius:10px;font:inherit;margin-bottom:8px">
+  <div id="cg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px"></div>
+ </div>
 </div>
 <div id="pane-sheet" hidden>
  <div id="wrap"><img id="shot" alt="مسقط المطبخ"></div>
@@ -72,6 +81,84 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
 </div>
 <div id="toast"><b></b></div>
 <script>
+const LIB=[
+ {g:'وحدات أرضية',items:[
+  {k:'b40',n:'وحدة أرضية 40',kind:'base',w:40,d:60,h:85,doors:1},
+  {k:'b60',n:'وحدة أرضية 60',kind:'base',w:60,d:60,h:85,doors:1},
+  {k:'b80',n:'وحدة أرضية 80',kind:'base',w:80,d:60,h:85,doors:2},
+  {k:'b100',n:'وحدة أرضية 100',kind:'base',w:100,d:60,h:85,doors:2},
+  {k:'dr60',n:'وحدة أدراج 60',kind:'drawer',w:60,d:60,h:85,drawers:3},
+  {k:'dr80',n:'وحدة أدراج 80',kind:'drawer',w:80,d:60,h:85,drawers:3},
+  {k:'dr90',n:'أدراج 4 × 90',kind:'drawer',w:90,d:60,h:85,drawers:4},
+  {k:'cor',n:'ركنة أرضية',kind:'corner',w:90,d:90,h:85,doors:2},
+  {k:'corL',n:'ركنة L',kind:'cornerL',w:100,d:100,h:85,doors:2},
+  {k:'sink80',n:'وحدة حوض 80',kind:'sink',w:80,d:60,h:85,doors:2},
+  {k:'sink120',n:'وحدة حوض 120',kind:'sink',w:120,d:60,h:85,doors:2},
+  {k:'hob60',n:'وحدة بوتاجاز 60',kind:'hob',w:60,d:60,h:85,drawers:1,doors:1},
+  {k:'hob90',n:'وحدة بوتاجاز 90',kind:'hob',w:90,d:60,h:85,drawers:1,doors:2},
+  {k:'dw60',n:'غسالة أطباق 60',kind:'dw',w:60,d:60,h:85},
+  {k:'mic60',n:'وحدة ميكروويف 60',kind:'micro',w:60,d:60,h:85},
+  {k:'fill',n:'سد فراغ (فيلر)',kind:'filler',w:10,d:60,h:85}]},
+ {g:'وحدات علوية',items:[
+  {k:'w30',n:'علوية 30',kind:'wall',w:30,d:32,h:70,e:140,doors:1},
+  {k:'w40',n:'علوية 40',kind:'wall',w:40,d:32,h:70,e:140,doors:1},
+  {k:'w60',n:'علوية 60',kind:'wall',w:60,d:32,h:70,e:140,doors:2},
+  {k:'w80',n:'علوية 80',kind:'wall',w:80,d:32,h:70,e:140,doors:2},
+  {k:'wglass',n:'علوية زجاج 60',kind:'wall',w:60,d:32,h:70,e:140,doors:2,glass:1},
+  {k:'wlift',n:'علوية فتح لفوق 60',kind:'wall',w:60,d:34,h:45,e:150,doors:1},
+  {k:'wcor',n:'علوية ركنة',kind:'wallcorner',w:60,d:60,h:70,e:140,doors:2},
+  {k:'hood',n:'شفاط 60',kind:'hood',w:60,d:50,h:20,e:150}]},
+ {g:'وحدات طويلة وأجهزة',items:[
+  {k:'tall40',n:'دولاب طويل 40',kind:'tall',w:40,d:60,h:210,doors:1,rows:2},
+  {k:'tall60',n:'دولاب طويل 60',kind:'tall',w:60,d:60,h:210,doors:2,rows:2},
+  {k:'oven',n:'دولاب فرن 60',kind:'oven',w:60,d:60,h:210},
+  {k:'fr70',n:'تلاجة 70',kind:'fridge',w:70,d:70,h:180},
+  {k:'fr90',n:'تلاجة جانبين 90',kind:'fridge',w:90,d:75,h:180},
+  {k:'isl',n:'جزيرة 120',kind:'island',w:120,d:70,h:90,doors:2},
+  {k:'isl2',n:'جزيرة 180',kind:'island',w:180,d:90,h:90,doors:4}]},
+ {g:'إكسسوارات',items:[
+  {k:'shl60',n:'رف مفتوح 60',kind:'shelf',w:60,d:30,h:5,e:150},
+  {k:'shl80',n:'رف مفتوح 80',kind:'shelf',w:80,d:30,h:5,e:150},
+  {k:'shl100',n:'رف مفتوح 100',kind:'shelf',w:100,d:30,h:5,e:150},
+  {k:'duct',n:'مدخنة شفاط',kind:'duct',w:30,d:26,h:70,e:170},
+  {k:'spice',n:'رف توابل',kind:'spice',w:40,d:16,h:30,e:120},
+  {k:'rail90',n:'سكة تعليق 90',kind:'rail',w:90,d:12,h:6,e:130},
+  {k:'rail60',n:'سكة تعليق 60',kind:'rail',w:60,d:12,h:6,e:130}]},
+ {g:'شبابيك ألوميتال',items:[
+  {k:'ws2',n:'سحاب ضلفتين',kind:'window',style:'slide2',w:120,d:9,h:120,e:90},
+  {k:'ws3',n:'سحاب 3 ضلف',kind:'window',style:'slide3',w:180,d:9,h:120,e:90},
+  {k:'wc1',n:'مفصلي ضلفة',kind:'window',style:'cas1',w:60,d:9,h:120,e:90},
+  {k:'wc2',n:'مفصلي ضلفتين',kind:'window',style:'cas2',w:120,d:9,h:120,e:90},
+  {k:'wfx',n:'ثابت (فيكس)',kind:'window',style:'fixed',w:120,d:9,h:120,e:90},
+  {k:'wtilt',n:'قلب علوي',kind:'window',style:'tilt',w:60,d:9,h:60,e:160},
+  {k:'wbal',n:'باب شرفة سحاب',kind:'window',style:'balcony',w:180,d:9,h:220,e:0},
+  {k:'wmesh',n:'شباك بسلك',kind:'window',style:'mesh',w:120,d:9,h:120,e:90},
+  {k:'wsmall',n:'شباك حمام 60×60',kind:'window',style:'small',w:60,d:9,h:60,e:150}]},
+ {g:'أبواب ألوميتال',items:[
+  {k:'d1',n:'باب فردي',kind:'door',style:'single',w:90,d:9,h:210,e:0},
+  {k:'d2',n:'باب مزدوج',kind:'door',style:'double',w:160,d:9,h:210,e:0},
+  {k:'dslide',n:'باب سحاب',kind:'door',style:'slide',w:120,d:9,h:210,e:0},
+  {k:'dmesh',n:'باب بسلك',kind:'door',style:'mesh',w:100,d:9,h:210,e:0},
+  {k:'dglass',n:'باب زجاج',kind:'door',style:'glass',w:90,d:9,h:210,e:0},
+  {k:'dbath',n:'باب حمام',kind:'door',style:'bath',w:70,d:9,h:200,e:0}]}
+];
+const FAV=[
+ {code:'RAL 9016',name:'أبيض مرور',hex:'#F1F1EA'},
+ {code:'RAL 9006',name:'ألومنيوم فضي',hex:'#A5A8A6'},
+ {code:'RAL 9007',name:'رمادي ألومنيوم',hex:'#8F8F8C'},
+ {code:'RAL 7016',name:'رمادي أنثراسيت',hex:'#383E42'},
+ {code:'RAL 7021',name:'رمادي غامق',hex:'#2F3234'},
+ {code:'RAL 7035',name:'رمادي فاتح',hex:'#C5C7C4'},
+ {code:'RAL 9005',name:'أسود عميق',hex:'#0E0E10'},
+ {code:'RAL 8017',name:'بني شوكولاتة',hex:'#442F29'},
+ {code:'RAL 1015',name:'عاجي فاتح',hex:'#E6D2B5'},
+ {code:'RAL 1013',name:'أبيض صدفي',hex:'#E3D9C6'},
+ {code:'RAL 1035',name:'بيج بيرلا',hex:'#908370'},
+ {code:'RAL 3003',name:'أحمر ياقوتي',hex:'#9B111E'},
+ {code:'RAL 5010',name:'أزرق جنتيانا',hex:'#004F7C'},
+ {code:'RAL 6005',name:'أخضر طحلبي',hex:'#114232'}
+];
+const RAL=[{"code": "RAL 1000", "name": "Green beige", "hex": "#CDBA88"}, {"code": "RAL 1001", "name": "Beige", "hex": "#D0B084"}, {"code": "RAL 1002", "name": "Sand yellow", "hex": "#D2AA6D"}, {"code": "RAL 1003", "name": "Signal yellow", "hex": "#F9A800"}, {"code": "RAL 1004", "name": "Golden yellow", "hex": "#E49E00"}, {"code": "RAL 1005", "name": "Honey yellow", "hex": "#CB8E00"}, {"code": "RAL 1006", "name": "Maize yellow", "hex": "#E29000"}, {"code": "RAL 1007", "name": "Daffodil yellow", "hex": "#E88C00"}, {"code": "RAL 1011", "name": "Brown beige", "hex": "#AF804F"}, {"code": "RAL 1012", "name": "Lemon yellow", "hex": "#DDAF27"}, {"code": "RAL 1013", "name": "Oyster white", "hex": "#E3D9C6"}, {"code": "RAL 1014", "name": "Ivory", "hex": "#DDC49A"}, {"code": "RAL 1015", "name": "Light ivory", "hex": "#E6D2B5"}, {"code": "RAL 1016", "name": "Sulfur yellow", "hex": "#F1DD38"}, {"code": "RAL 1017", "name": "Saffron yellow", "hex": "#F6A950"}, {"code": "RAL 1018", "name": "Zinc yellow", "hex": "#FACA30"}, {"code": "RAL 1019", "name": "Grey beige", "hex": "#A48F7A"}, {"code": "RAL 1020", "name": "Olive yellow", "hex": "#A08F65"}, {"code": "RAL 1021", "name": "Colza yellow", "hex": "#F6B600"}, {"code": "RAL 1023", "name": "Traffic yellow", "hex": "#F7B500"}, {"code": "RAL 1024", "name": "Ochre yellow", "hex": "#BA8F4C"}, {"code": "RAL 1026", "name": "Luminous yellow", "hex": "#FFFF00"}, {"code": "RAL 1027", "name": "Curry", "hex": "#A77F0E"}, {"code": "RAL 1028", "name": "Melon yellow", "hex": "#FF9B00"}, {"code": "RAL 1032", "name": "Broom yellow", "hex": "#E2A300"}, {"code": "RAL 1033", "name": "Dahlia yellow", "hex": "#F99A1C"}, {"code": "RAL 1034", "name": "Pastel yellow", "hex": "#EB9C52"}, {"code": "RAL 1035", "name": "Pearl beige", "hex": "#908370"}, {"code": "RAL 1036", "name": "Pearl gold", "hex": "#80643F"}, {"code": "RAL 1037", "name": "Sun yellow", "hex": "#F09200"}, {"code": "RAL 2000", "name": "Yellow orange", "hex": "#D56F00"}, {"code": "RAL 2001", "name": "Red orange", "hex": "#B6481C"}, {"code": "RAL 2002", "name": "Vermilion", "hex": "#BC3823"}, {"code": "RAL 2003", "name": "Pastel orange", "hex": "#F17829"}, {"code": "RAL 2004", "name": "Pure orange", "hex": "#DE5306"}, {"code": "RAL 2005", "name": "Luminous orange", "hex": "#FF4B11"}, {"code": "RAL 2007", "name": "Luminous bright orange", "hex": "#FFB700"}, {"code": "RAL 2008", "name": "Bright red orange", "hex": "#E86B22"}, {"code": "RAL 2009", "name": "Traffic orange", "hex": "#DA530A"}, {"code": "RAL 2010", "name": "Signal orange", "hex": "#CC5D29"}, {"code": "RAL 2011", "name": "Deep orange", "hex": "#DD6E0F"}, {"code": "RAL 2012", "name": "Salmon orange", "hex": "#D1654E"}, {"code": "RAL 2013", "name": "Pearl orange", "hex": "#8F3E26"}, {"code": "RAL 2017", "name": "RAL orange", "hex": "#FA4402"}, {"code": "RAL 3000", "name": "Flame red", "hex": "#A42821"}, {"code": "RAL 3001", "name": "Signal red", "hex": "#982323"}, {"code": "RAL 3002", "name": "Carmine red", "hex": "#982222"}, {"code": "RAL 3003", "name": "Ruby red", "hex": "#841922"}, {"code": "RAL 3004", "name": "Purple red", "hex": "#691B23"}, {"code": "RAL 3005", "name": "Wine red", "hex": "#58181F"}, {"code": "RAL 3007", "name": "Black red", "hex": "#3D2022"}, {"code": "RAL 3009", "name": "Oxide red", "hex": "#663029"}, {"code": "RAL 3011", "name": "Brown red", "hex": "#772424"}, {"code": "RAL 3012", "name": "Beige red", "hex": "#C2856D"}, {"code": "RAL 3013", "name": "Tomato red", "hex": "#952E25"}, {"code": "RAL 3014", "name": "Antique pink", "hex": "#C97375"}, {"code": "RAL 3015", "name": "Light pink", "hex": "#D7A0A6"}, {"code": "RAL 3016", "name": "Coral red", "hex": "#A43C30"}, {"code": "RAL 3017", "name": "Rose", "hex": "#C8545D"}, {"code": "RAL 3018", "name": "Strawberry red", "hex": "#C43E4A"}, {"code": "RAL 3020", "name": "Traffic red", "hex": "#B81D13"}, {"code": "RAL 3022", "name": "Salmon pink", "hex": "#CC6955"}, {"code": "RAL 3024", "name": "Luminous red", "hex": "#FF2A24"}, {"code": "RAL 3026", "name": "Luminous bright red", "hex": "#FF2620"}, {"code": "RAL 3027", "name": "Raspberry red", "hex": "#A9263D"}, {"code": "RAL 3028", "name": "Pure red", "hex": "#C92B26"}, {"code": "RAL 3031", "name": "Orient red", "hex": "#A43338"}, {"code": "RAL 3032", "name": "Pearl ruby red", "hex": "#6E1C24"}, {"code": "RAL 3033", "name": "Pearl pink", "hex": "#A2392E"}, {"code": "RAL 4001", "name": "Red lilac", "hex": "#836083"}, {"code": "RAL 4002", "name": "Red violet", "hex": "#8C3C4B"}, {"code": "RAL 4003", "name": "Heather violet", "hex": "#C4608C"}, {"code": "RAL 4004", "name": "Claret violet", "hex": "#641D39"}, {"code": "RAL 4005", "name": "Blue lilac", "hex": "#7B679A"}, {"code": "RAL 4006", "name": "Traffic purple", "hex": "#913073"}, {"code": "RAL 4007", "name": "Purple violet", "hex": "#47243C"}, {"code": "RAL 4008", "name": "Signal violet", "hex": "#874B83"}, {"code": "RAL 4009", "name": "Pastel violet", "hex": "#9D8592"}, {"code": "RAL 4010", "name": "Telemagenta", "hex": "#BB3E77"}, {"code": "RAL 4011", "name": "Pearl violet", "hex": "#716287"}, {"code": "RAL 4012", "name": "Pearl blackberry", "hex": "#6D6B7F"}, {"code": "RAL 5000", "name": "Violet blue", "hex": "#384E6F"}, {"code": "RAL 5001", "name": "Green blue", "hex": "#1D4C64"}, {"code": "RAL 5002", "name": "Ultramarine blue", "hex": "#00387A"}, {"code": "RAL 5003", "name": "Sapphire blue", "hex": "#263855"}, {"code": "RAL 5004", "name": "Black blue", "hex": "#1A1E28"}, {"code": "RAL 5005", "name": "Signal blue", "hex": "#005187"}, {"code": "RAL 5007", "name": "Brilliant blue", "hex": "#426A8C"}, {"code": "RAL 5008", "name": "Grey blue", "hex": "#2D3A44"}, {"code": "RAL 5009", "name": "Azure blue", "hex": "#2D5E78"}, {"code": "RAL 5010", "name": "Gentian blue", "hex": "#004E7C"}, {"code": "RAL 5011", "name": "Steel blue", "hex": "#1E2B3D"}, {"code": "RAL 5012", "name": "Light blue", "hex": "#2E88B6"}, {"code": "RAL 5013", "name": "Cobalt blue", "hex": "#223053"}, {"code": "RAL 5014", "name": "Pigeon blue", "hex": "#687C96"}, {"code": "RAL 5015", "name": "Sky blue", "hex": "#0B7BB0"}, {"code": "RAL 5017", "name": "Traffic blue", "hex": "#005A8C"}, {"code": "RAL 5018", "name": "Turquoise blue", "hex": "#1B8B8C"}, {"code": "RAL 5019", "name": "Capri blue", "hex": "#0F5D84"}, {"code": "RAL 5020", "name": "Ocean blue", "hex": "#00414B"}, {"code": "RAL 5021", "name": "Water blue", "hex": "#007577"}, {"code": "RAL 5022", "name": "Night blue", "hex": "#2B2C5A"}, {"code": "RAL 5023", "name": "Distant blue", "hex": "#4A688D"}, {"code": "RAL 5024", "name": "Pastel blue", "hex": "#6792AC"}, {"code": "RAL 5025", "name": "Pearl gentian blue", "hex": "#2C697C"}, {"code": "RAL 5026", "name": "Pearl night blue", "hex": "#1B2F52"}, {"code": "RAL 6000", "name": "Patina green", "hex": "#3B7460"}, {"code": "RAL 6001", "name": "Emerald green", "hex": "#316834"}, {"code": "RAL 6002", "name": "Leaf green", "hex": "#2D5A27"}, {"code": "RAL 6003", "name": "Olive green", "hex": "#4E533B"}, {"code": "RAL 6004", "name": "Blue green", "hex": "#084442"}, {"code": "RAL 6005", "name": "Moss green", "hex": "#114232"}, {"code": "RAL 6006", "name": "Grey olive", "hex": "#3B392E"}, {"code": "RAL 6007", "name": "Bottle green", "hex": "#2A3222"}, {"code": "RAL 6008", "name": "Brown green", "hex": "#36342A"}, {"code": "RAL 6009", "name": "Fir green", "hex": "#27362A"}, {"code": "RAL 6010", "name": "Grass green", "hex": "#486F38"}, {"code": "RAL 6011", "name": "Reseda green", "hex": "#697D58"}, {"code": "RAL 6012", "name": "Black green", "hex": "#303D3A"}, {"code": "RAL 6013", "name": "Reed green", "hex": "#7A765A"}, {"code": "RAL 6014", "name": "Yellow olive", "hex": "#464135"}, {"code": "RAL 6015", "name": "Black olive", "hex": "#3C3D36"}, {"code": "RAL 6016", "name": "Turquoise green", "hex": "#006A4C"}, {"code": "RAL 6017", "name": "May green", "hex": "#53803F"}, {"code": "RAL 6018", "name": "Yellow green", "hex": "#599A39"}, {"code": "RAL 6019", "name": "Pastel green", "hex": "#B7CEAC"}, {"code": "RAL 6020", "name": "Chrome green", "hex": "#36422F"}, {"code": "RAL 6021", "name": "Pale green", "hex": "#879A77"}, {"code": "RAL 6022", "name": "Olive drab", "hex": "#393327"}, {"code": "RAL 6024", "name": "Traffic green", "hex": "#008450"}, {"code": "RAL 6025", "name": "Fern green", "hex": "#5A6E3B"}, {"code": "RAL 6026", "name": "Opal green", "hex": "#005F4E"}, {"code": "RAL 6027", "name": "Light green", "hex": "#80BAB5"}, {"code": "RAL 6028", "name": "Pine green", "hex": "#305442"}, {"code": "RAL 6029", "name": "Mint green", "hex": "#00703C"}, {"code": "RAL 6032", "name": "Signal green", "hex": "#1C8051"}, {"code": "RAL 6033", "name": "Mint turquoise", "hex": "#48877F"}, {"code": "RAL 6034", "name": "Pastel turquoise", "hex": "#7CADAC"}, {"code": "RAL 6035", "name": "Pearl green", "hex": "#134D24"}, {"code": "RAL 6036", "name": "Pearl opal green", "hex": "#07584B"}, {"code": "RAL 6037", "name": "Pure green", "hex": "#008C27"}, {"code": "RAL 6038", "name": "Luminous green", "hex": "#00B612"}, {"code": "RAL 7000", "name": "Squirrel grey", "hex": "#7B888E"}, {"code": "RAL 7001", "name": "Silver grey", "hex": "#8E969D"}, {"code": "RAL 7002", "name": "Olive grey", "hex": "#7F7863"}, {"code": "RAL 7003", "name": "Moss grey", "hex": "#787769"}, {"code": "RAL 7004", "name": "Signal grey", "hex": "#9B9B9B"}, {"code": "RAL 7005", "name": "Mouse grey", "hex": "#6B6E6B"}, {"code": "RAL 7006", "name": "Beige grey", "hex": "#756A5E"}, {"code": "RAL 7008", "name": "Khaki grey", "hex": "#725F3C"}, {"code": "RAL 7009", "name": "Green grey", "hex": "#5C6058"}, {"code": "RAL 7010", "name": "Tarpaulin grey", "hex": "#585C56"}, {"code": "RAL 7011", "name": "Iron grey", "hex": "#53595D"}, {"code": "RAL 7012", "name": "Basalt grey", "hex": "#585D5E"}, {"code": "RAL 7013", "name": "Brown grey", "hex": "#565044"}, {"code": "RAL 7015", "name": "Slate grey", "hex": "#505359"}, {"code": "RAL 7016", "name": "Anthracite grey", "hex": "#383E42"}, {"code": "RAL 7021", "name": "Black grey", "hex": "#303234"}, {"code": "RAL 7022", "name": "Umbra grey", "hex": "#4C4A44"}, {"code": "RAL 7023", "name": "Concrete grey", "hex": "#7F8076"}, {"code": "RAL 7024", "name": "Graphite grey", "hex": "#46494F"}, {"code": "RAL 7026", "name": "Granite grey", "hex": "#384345"}, {"code": "RAL 7030", "name": "Stone grey", "hex": "#918E85"}, {"code": "RAL 7031", "name": "Blue grey", "hex": "#5D686D"}, {"code": "RAL 7032", "name": "Pebble grey", "hex": "#B4B0A1"}, {"code": "RAL 7033", "name": "Cement grey", "hex": "#7E8274"}, {"code": "RAL 7034", "name": "Yellow grey", "hex": "#90886F"}, {"code": "RAL 7035", "name": "Light grey", "hex": "#C5C7C4"}, {"code": "RAL 7036", "name": "Platinum grey", "hex": "#979392"}, {"code": "RAL 7037", "name": "Dusty grey", "hex": "#7A7B7A"}, {"code": "RAL 7038", "name": "Agate grey", "hex": "#AFB1A9"}, {"code": "RAL 7039", "name": "Quartz grey", "hex": "#6A665E"}, {"code": "RAL 7040", "name": "Window grey", "hex": "#989EA1"}, {"code": "RAL 7042", "name": "Traffic grey A", "hex": "#8E9291"}, {"code": "RAL 7043", "name": "Traffic grey B", "hex": "#4F5250"}, {"code": "RAL 7044", "name": "Silk grey", "hex": "#B6B3A8"}, {"code": "RAL 7045", "name": "Telegrey 1", "hex": "#8E9295"}, {"code": "RAL 7046", "name": "Telegrey 2", "hex": "#7F868A"}, {"code": "RAL 7047", "name": "Telegrey 4", "hex": "#C8C8C7"}, {"code": "RAL 7048", "name": "Pearl mouse grey", "hex": "#807B73"}, {"code": "RAL 8000", "name": "Green brown", "hex": "#866A3E"}, {"code": "RAL 8001", "name": "Ochre brown", "hex": "#99632B"}, {"code": "RAL 8002", "name": "Signal brown", "hex": "#774D3E"}, {"code": "RAL 8003", "name": "Clay brown", "hex": "#7C4B27"}, {"code": "RAL 8004", "name": "Copper brown", "hex": "#8A4931"}, {"code": "RAL 8007", "name": "Fawn brown", "hex": "#6D462B"}, {"code": "RAL 8008", "name": "Olive brown", "hex": "#6F4A25"}, {"code": "RAL 8011", "name": "Nut brown", "hex": "#583827"}, {"code": "RAL 8012", "name": "Red brown", "hex": "#64332B"}, {"code": "RAL 8014", "name": "Sepia brown", "hex": "#483526"}, {"code": "RAL 8015", "name": "Chestnut brown", "hex": "#5D2F27"}, {"code": "RAL 8016", "name": "Mahogany brown", "hex": "#4B2B20"}, {"code": "RAL 8017", "name": "Chocolate brown", "hex": "#432F29"}, {"code": "RAL 8019", "name": "Grey brown", "hex": "#3D3635"}, {"code": "RAL 8022", "name": "Black brown", "hex": "#1A1719"}, {"code": "RAL 8023", "name": "Orange brown", "hex": "#A05729"}, {"code": "RAL 8024", "name": "Beige brown", "hex": "#765038"}, {"code": "RAL 8025", "name": "Pale brown", "hex": "#735847"}, {"code": "RAL 8028", "name": "Terra brown", "hex": "#4F3A2A"}, {"code": "RAL 8029", "name": "Pearl copper", "hex": "#7D4031"}, {"code": "RAL 9001", "name": "Cream", "hex": "#E9E0D2"}, {"code": "RAL 9002", "name": "Grey white", "hex": "#D7D5CB"}, {"code": "RAL 9003", "name": "Signal white", "hex": "#ECECE7"}, {"code": "RAL 9004", "name": "Signal black", "hex": "#2B2B2C"}, {"code": "RAL 9005", "name": "Jet black", "hex": "#0E0E10"}, {"code": "RAL 9006", "name": "White aluminium", "hex": "#A1A1A0"}, {"code": "RAL 9007", "name": "Grey aluminium", "hex": "#878581"}, {"code": "RAL 9010", "name": "Pure white", "hex": "#F1ECE1"}, {"code": "RAL 9011", "name": "Graphite black", "hex": "#27292B"}, {"code": "RAL 9012", "name": "Cleanroom white", "hex": "#FFFDE6"}, {"code": "RAL 9016", "name": "Traffic white", "hex": "#F1F0EA"}, {"code": "RAL 9017", "name": "Traffic black", "hex": "#2A292A"}, {"code": "RAL 9018", "name": "Papyrus white", "hex": "#C8CBC4"}, {"code": "RAL 9022", "name": "Pearl light grey", "hex": "#858583"}, {"code": "RAL 9023", "name": "Pearl dark grey", "hex": "#797B7A"}];
 const SEED={"room":{"w":380,"d":320,"h":265},"units":[{"id":1,"key":"oven","name":"دولاب فرن 60","kind":"oven","style":"","w":60,"d":60,"h":210,"e":0,"glass":0,"rot":0,"x":30,"y":31,"wood":0},{"id":2,"key":"dr60","name":"وحدة أدراج 60","kind":"drawer","style":"","w":60,"d":60,"h":85,"e":0,"drawers":3,"glass":0,"rot":0,"x":90,"y":31,"wood":0},{"id":3,"key":"sink120","name":"وحدة حوض 120","kind":"sink","style":"","w":120,"d":60,"h":85,"e":0,"doors":2,"glass":0,"rot":0,"x":180,"y":31,"wood":0},{"id":4,"key":"hob60","name":"وحدة بوتاجاز 60","kind":"hob","style":"","w":60,"d":60,"h":85,"e":0,"doors":1,"drawers":1,"glass":0,"rot":0,"x":270,"y":31,"wood":0},{"id":5,"key":"dr80","name":"وحدة أدراج 80","kind":"drawer","style":"","w":80,"d":60,"h":85,"e":0,"drawers":3,"glass":0,"rot":0,"x":340,"y":31,"wood":0},{"id":6,"key":"w60","name":"علوية 60","kind":"wall","style":"","w":60,"d":32,"h":70,"e":145,"doors":2,"glass":0,"rot":0,"x":90,"y":17,"wood":0},{"id":7,"key":"hood","name":"شفاط 60","kind":"hood","style":"","w":60,"d":50,"h":20,"e":150,"glass":0,"rot":0,"x":270,"y":26,"wood":0},{"id":8,"key":"w80","name":"علوية 80","kind":"wall","style":"","w":80,"d":32,"h":70,"e":145,"doors":2,"glass":0,"rot":0,"x":340,"y":17,"wood":0},{"id":9,"key":"ws2","name":"سحاب ضلفتين","kind":"window","style":"slide2","w":110,"d":9,"h":125,"e":95,"glass":0,"rot":0,"x":180,"y":4.5,"wood":0,"col":"#3A3E42"},{"id":10,"key":"spice","name":"رف توابل","kind":"spice","style":"","w":40,"d":16,"h":30,"e":120,"glass":0,"rot":0,"x":270,"y":9,"wood":0},{"id":11,"key":"d1","name":"باب فردي","kind":"door","style":"single","w":90,"d":9,"h":210,"e":0,"glass":0,"rot":90,"x":4.5,"y":215,"wood":0,"col":"#3A3E42"},{"id":12,"key":"fr90","name":"تلاجة جانبين 90","kind":"fridge","style":"","w":90,"d":75,"h":180,"e":0,"glass":0,"rot":270,"x":342.5,"y":245,"wood":0,"col":"#9EA3A8"},{"id":13,"key":"isl","name":"جزيرة 120","kind":"island","style":"","w":120,"d":70,"h":90,"e":0,"doors":2,"glass":0,"rot":0,"x":190,"y":190,"wood":0,"ccol":"#2E2E2E"}],"nid":14,"def":{"front":"#F2EDE2","counter":"#2E2E2E","floor":"#E9E4D8","wall":"#F6F4EE","frame":"#A5A8A6","mode":"mdf","aluPanel":"#FFFFFF","tex":"marble","glassHex":"#DFF0F7","glassKind":"clear","ledOn":1,"spots":1,"cove":1,"pendants":0,"daylight":1,"bright":1},"snap":true,"shadow":true,"grid":true,"quality":false,"dims":0};
 const S=JSON.parse(JSON.stringify(SEED));
 S.def=S.def||{};S.def.front=S.def.front||'#F2EDE2';S.def.counter=S.def.counter||'#2E2E2E';
@@ -557,17 +644,71 @@ function drawDesign(){
  g.fillStyle='#1c1a14';g.font='700 11px "Noto Sans Arabic",Tahoma,sans-serif';g.textAlign='center';g.textBaseline='top';
  g.fillText('الغرفة '+r.w+' × '+r.d+' سم',W/2,py(r.d)+6);
 }
+ function buildPal(){
+ const box=document.getElementById('pal');if(!box)return;
+ box.innerHTML='';
+ LIB.forEach(g=>{
+  const h=document.createElement('div');
+  h.style.cssText='font-size:12px;font-weight:800;color:#6b675c;margin:8px 0 4px';
+  h.textContent=g.g;box.appendChild(h);
+  const row=document.createElement('div');
+  row.style.cssText='display:flex;flex-wrap:wrap;gap:5px';
+  g.items.forEach(it=>{
+   const b2=document.createElement('button');
+   b2.textContent=it.n;b2.style.cssText='font-size:12px;padding:6px 8px;min-height:32px;border-radius:9px';
+   b2.onclick=()=>addItem(it);
+   row.appendChild(b2);
+  });
+  box.appendChild(row);
+ });
+}
+function addItem(it){
+ const u=JSON.parse(JSON.stringify(it));
+ u.id=(S.units.reduce((a,x)=>Math.max(a,x.id||0),0)+1);
+ const wallU=['wall','wallcorner','hood','shelf','duct','spice','rail'];
+ const tallU=['tall','oven','fridge'];
+ if(wallU.indexOf(u.kind)>=0){u.y=(u.d||32)/2;u.rot=0;u.e=(u.e!=null?u.e:140)}
+ else if(tallU.indexOf(u.kind)>=0){u.y=(u.d||60)/2;u.rot=0;u.e=0}
+ else if(u.kind==='island'){u.x=S.room.w/2;u.y=S.room.d/2;u.rot=0;u.e=0}
+ else{u.y=(u.d||60)/2;u.rot=0;u.e=0}
+ if(!u.x){
+  const same=S.units.filter(x=>(x.rot||0)===0&&Math.abs((x.y||0)-(u.y||0))<4);
+  let cx=0;same.forEach(v=>{cx=Math.max(cx,(v.x||0)+(v.w||0)/2)});
+  u.x=Math.min(cx+u.w/2+1,S.room.w-u.w/2);
+ }
+ if(!u.col)u.col=S.def.front;
+ S.units.push(u);drawDesign();toast('اتضافت: '+u.n);
+}
+function buildColours(q){
+ const g=document.getElementById('cg');if(!g)return;
+ const s=(q||'').toLowerCase();
+ g.innerHTML='';
+ RAL.filter(c=>(!s||(c.code||'').toLowerCase().indexOf(s)>-1||(c.name||'').indexOf(s)>-1)).slice(0,300).forEach(c=>{
+  const d=document.createElement('button');
+  d.style.cssText='border:1.5px solid #e6e2d6;border-radius:9px;padding:4px;background:#fff;font-size:10px;line-height:1.2';
+  d.innerHTML='<div style="height:30px;border-radius:6px;background:'+c.hex+';border:1px solid #0001"></div><div style="margin-top:3px;font-weight:700">'+c.code.replace('RAL ','')+'</div>';
+  d.title=c.name+' — '+c.hex;
+  d.onclick=()=>{S.def.front=c.hex;drawDesign();toast('الواجهات: '+c.code+' '+c.name)};
+  g.appendChild(d);
+ });
+}
 function tab(n){
  const d=n==='design';
  document.getElementById('pane-design').hidden=!d;
- document.getElementById('pane-sheet').hidden=d;
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
- if(d)drawDesign();else if(!document.getElementById('shot').src)draw();
+ document.getElementById('pane-colors').hidden=(n!=='colors');
+ document.getElementById('pane-sheet').hidden=(n!=='sheet');
+ const bar=document.getElementById('bar'),note=document.getElementById('note');
+ if(bar)bar.hidden=!d; if(note)note.hidden=!d;
+document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
+ if(d)drawDesign();else if(n==='sheet'&&!document.getElementById('shot').src)draw();
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 document.getElementById('bGen').onclick=()=>{toast('بجهّز المسقط…');setTimeout(()=>{draw();tab('sheet')},30)};
 window.addEventListener('resize',()=>{if(!document.getElementById('pane-design').hidden)drawDesign()});
+document.getElementById('cq').oninput=e=>buildColours(e.target.value);
+buildPal();buildColours('');
 drawDesign();
+tab('design');
 </script>
 </body>
 </html>
