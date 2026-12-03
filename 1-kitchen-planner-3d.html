@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مصمم المطابخ 3D | بتاع الوميتال</title>
 <meta name="theme-color" content="#ffffff">
@@ -85,8 +86,45 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
  #palX{display:none}
 }
 #upanel .ustep{display:flex;align-items:center;gap:3px;white-space:nowrap}
+#upanel .ugrip{display:none}
+#unudge{position:absolute;z-index:9;display:none;gap:4px;background:#141310e6;border-radius:12px;padding:4px;box-shadow:0 4px 14px #0004}
+#unudge button{min-height:38px;min-width:38px;padding:0 8px;border-radius:9px;background:#fff;border:none;font-size:15px;font-weight:900;color:#141310}
+#unudge.on{display:flex}
+@media(max-width:640px){
+ #pane-design #upanel{position:fixed;inset:auto 0 66px 0;z-index:85;max-height:46vh;overflow-y:auto;border-radius:20px 20px 0 0;
+  background:#fffdf6;border:1px solid #ecd98f;box-shadow:0 -12px 34px #0003;padding:8px 12px 18px;margin:0;
+  transform:translateY(115%);transition:transform .22s ease;display:block}
+ #pane-design #upanel.open{transform:none}
+ #upanel .ugrip{display:block;width:46px;height:5px;border-radius:3px;background:#d9d2c0;margin:2px auto 8px}
+ #bar{padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+ #bar button{min-height:52px;font-size:13px;padding:6px 6px;border-radius:14px;font-weight:900}
+ #bar #bGen,#bar #bMore{display:none}
+ #bar #bAdd{flex:1 1 auto;font-size:15px}
+ #pal{display:flex;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;gap:6px;padding-bottom:4px}
+ #pal .pit{flex:0 0 132px;min-height:56px}
+ #unudge{position:static;inset:auto;transform:none;display:none;justify-content:center;background:#141310;border-radius:12px;padding:4px;margin:0 0 8px;box-shadow:none}
+ #unudge.on{display:flex}
+ #tools{gap:3px;padding:4px 4px}
+ #tools button{font-size:10.5px;padding:2px 5px;gap:3px;min-height:36px}
+}
 #upanel .ustep b{min-width:34px;text-align:center;font-weight:900;font-size:12px}
 #upanel .ustep button{min-height:30px;padding:2px 8px;border-radius:8px;font-size:13px}
+
+#tools{display:flex;gap:4px;padding:4px 6px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
+#tools button{flex:0 0 auto;min-height:38px;padding:3px 7px;font-size:11px;border-radius:10px;font-weight:800;display:flex;align-items:center;gap:4px}
+#tools button.on{background:var(--y);border-color:var(--y)}
+#treewrap{position:fixed;inset:auto 0 0 0;z-index:86;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px #0003;display:none;flex-direction:column;max-height:60vh;padding:8px 10px 14px;border-top:3px solid var(--y)}
+#treewrap.open{display:flex}
+#treeTop{display:flex;align-items:center;gap:8px;padding-bottom:6px}
+#treeTop b{flex:1;font-size:13.5px;font-weight:900}
+#tree{overflow-y:auto;min-height:0}
+#tree .trow{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:10px;border:1.5px solid #eee7d6;margin-bottom:5px;background:#fffdf6;font-size:12.5px}
+#tree .trow.sel{border-color:var(--y);background:#fff8dd}
+#tree .tnum{flex:0 0 26px;height:26px;border-radius:8px;background:var(--y);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px}
+#tree .tname{flex:1 1 auto;font-weight:800;text-align:start}
+#tree .tsz{flex:0 0 auto;color:var(--mut);font-size:11px;font-weight:700}
+@media(min-width:900px){#treewrap{inset:auto 8px 62px auto;width:308px;border-radius:12px;display:flex;max-height:46vh;border:1px solid var(--line)}#treeTop button{display:none}}
+#upanel input[type=number]{width:64px;padding:5px 6px;border:1.5px solid #ddd8ca;border-radius:8px;font:inherit;font-size:12.5px;font-weight:800;text-align:center;background:#fff}
 </style>
 </head>
 <body>
@@ -101,9 +139,19 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
  <button data-t="sheet">المسقط التنفيذي</button>
  <button data-t="work">ورقة الورشة</button>
 </div>
+<div id="tools">
+ <button data-tool="sel" class="on">☝ اختيار</button>
+ <button data-tool="add">＋ وحدة</button>
+ <button data-tool="door">🚪 باب</button>
+ <button data-tool="win">🪟 شباك</button>
+ <button data-tool="rot">↻ تدوير</button>
+ <button data-tool="del">🗑 حذف</button>
+ <button data-tool="tree">☰ القايمة</button>
+</div>
 <div id="pane-design">
  <div id="upanel">
-  <div class="urow"><b>شكل الوحدة</b><select id="usel"></select><button id="utog" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">تفاصيل الوحدة ▾</button><button id="uadd" class="uy" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">+ ضيف وحدة</button><button id="umvL" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">◀ حرّك</button><button id="umvR" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">حرّك ▶</button></div>
+  <div class="ugrip"></div>
+  <div class="urow"><b>شكل الوحدة</b><select id="usel"></select><button id="utog" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">تفاصيل الوحدة ▾</button><button id="uadd" class="uy" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">+ ضيف وحدة</button><button id="ux" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">×</button><button id="umvL" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">◀ حرّك</button><button id="umvR" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">حرّك ▶</button></div>
   <div id="ubody">
   <div class="urow"><span>الضلفة</span><div class="uchips" id="uds">
     <button data-ds="plain">سادة</button><button data-ds="frame">إطار</button><button data-ds="glass">زجاج</button><button data-ds="louver">مشرشر</button>
@@ -118,10 +166,11 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
   <div class="urow"><span>الأدراج</span><div class="uchips">
     <button id="udm">−</button><b id="udn">0</b><button id="udp">+</button>
   </div></div>
-  <div class="urow"><b>المقاس</b>
-    <span class="ustep">عرض <button id="uwm">−</button><b id="uwv">60</b><button id="uwp">+</button></span>
-    <span class="ustep">ارتفاع <button id="uhm">−</button><b id="uhv">85</b><button id="uhp">+</button></span>
-    <span class="ustep">عمق <button id="udm2">−</button><b id="udv">60</b><button id="udp2">+</button></span>
+  <div class="urow"><b>المقاس (مم)</b>
+    <span class="ustep">عرض <button id="uwm">−</button><input id="uwv" type="number" inputmode="numeric" step="5"><button id="uwp">+</button></span>
+    <span class="ustep">ارتفاع <button id="uhm">−</button><input id="uhv" type="number" inputmode="numeric" step="5"><button id="uhp">+</button></span>
+    <span class="ustep">عمق <button id="udm2">−</button><input id="udv" type="number" inputmode="numeric" step="5"><button id="udp2">+</button></span>
+    <span class="ustep">من أول الحيطة <input id="upos" type="number" inputmode="numeric" step="10"><button id="uposg">روح</button></span>
   </div>
   <div class="urow"><b>الخامة</b><div class="uchips" id="ums"><button data-ms="MDF">خشب</button><button data-ms="ألومنيوم">ألومنيوم</button><button data-ms="ستانلس">ستانلس</button><button data-ms="لامع">لامع</button></div></div>
   <div class="urow"><button id="ucopy" class="uy">نسخ الشكل لكل الوحدات</button><button id="ucol">لون الوحدة</button></div>
@@ -130,6 +179,8 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
 <div id="vbar"><button class="on" data-v="plan">مسقط</button><button data-v="front">واجهة</button><button data-v="3d">3D</button></div>
  <canvas id="d"></canvas>
  <canvas id="c3" hidden></canvas>
+ <div id="unudge"><button data-nd="prev" title="الحيطة السابقة">▲</button><button data-nd="-1">◀</button><button data-nd="1">▶</button><button data-nd="next" title="الحيطة التالية">▼</button></div>
+ <div id="treewrap"><div id="treeTop"><b>وحدات المشروع</b><button id="treeX">إغلاق</button></div><div id="tree"></div></div>
  <div id="palwrap">
   <div id="palTop"><b>المكتبة</b><input id="palq" placeholder="دور على وحدة…"><button id="palX">إغلاق</button></div>
   <div id="palchips"></div>
@@ -171,11 +222,11 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
  <button id="bFit">ظبط الشاشة</button>
 </div>
 <div id="bar">
- <button class="y" id="bAdd" style="font-weight:900">+ وحدة</button>
+ <button class="y" id="bAdd" style="font-weight:900">＋ وحدة</button>
  <select id="sel" title="الوحدة المختارة"></select>
- <button id="bDup">نسخ</button>
- <button id="bDel">حذف</button>
- <button id="bRot">دوّر</button>
+ <button id="bDup">⧉ نسخ</button>
+ <button id="bDel">🗑 حذف</button>
+ <button id="bRot">↻ دوّر</button>
  <button id="bGen" style="white-space:nowrap;flex:0 0 auto">المسقط</button>
  <button id="bMore" style="font-weight:900">⋯</button>
 </div>
@@ -1158,6 +1209,7 @@ function drawDesign(){
  const cap=V.mode==='plan'?('مسقط من فوق · '+S.room.w+'×'+S.room.d+' سم'):(V.mode==='front'?('واجهة المطبخ · طول '+((_mw==='A'||_mw==='B')?S.room.w:S.room.d)+' سم'):('منظور المطبخ · '+S.room.w+'×'+S.room.d+' سم'));
  g.fillText(cap,14,H-10);
  g.restore();
+ placeNudge();
  if(!S.units.length){
   g.save();g.direction='rtl';g.textAlign='center';g.fillStyle='#8a857a';
   g.font='600 13px "Noto Sans Arabic",Tahoma,sans-serif';
@@ -1196,8 +1248,9 @@ async function ensure3D() {
  catch (e) { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); }
  const cv = document.getElementById('c3');
  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
- renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
- renderer.shadowMap.enabled = true;
+ const SMALL = (window.innerWidth < 640);
+ renderer.setPixelRatio(Math.min(SMALL ? 1.6 : 2, window.devicePixelRatio || 1));
+ renderer.shadowMap.enabled = !SMALL;
  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
  renderer.toneMapping = THREE.ACESFilmicToneMapping;
  renderer.toneMappingExposure = 1.02;
@@ -1213,7 +1266,7 @@ async function ensure3D() {
  const key = new THREE.DirectionalLight(0xfff4e2, 3.6);
  key.position.set(5.2, 6.8, 2.2);
  key.castShadow = true;
- key.shadow.mapSize.set(2048, 2048);
+ key.shadow.mapSize.set(SMALL ? 1024 : 2048, SMALL ? 1024 : 2048);
  key.shadow.camera.near = 0.5; key.shadow.camera.far = 30;
  key.shadow.camera.left = -9; key.shadow.camera.right = 9;
  key.shadow.camera.top = 9; key.shadow.camera.bottom = -9;
@@ -1609,9 +1662,12 @@ function paintPanel() {
  const mxNow = (cur && cur.mix) || (cur && +cur.drawers > 0 && !(+cur.doors) ? 'drawers' : 'doors');
  document.querySelectorAll('#umx button').forEach(b => b.classList.toggle('on', b.dataset.mx === mxNow));
  const wv=document.getElementById('uwv'),hv=document.getElementById('uhv'),dv=document.getElementById('udv');
- if(wv)wv.textContent=cur?String(Math.round(cur.w)):'—';
- if(hv)hv.textContent=cur?String(Math.round(cur.h)):'—';
- if(dv)dv.textContent=cur?String(Math.round(cur.d)):'—';
+ const mm=v=>String(Math.round((+v||0)*10));
+ if(wv)wv.value=cur?mm(cur.w):'';
+ if(hv)hv.value=cur?mm(cur.h):'';
+ if(dv)dv.value=cur?mm(cur.d):'';
+ const pv=document.getElementById('upos');
+ if(pv){const hz=cur?((cur.rot%180)===0):true;pv.value=cur?mm(hz?cur.x:cur.y):''}
  paintBarSel();
 }
 function refresh() { paintPanel(); saveSoon(); if (V.mode === '3d') { if (T3) { build3D(); render3D(); } } else { fitView(); drawDesign(); } }
@@ -1662,9 +1718,9 @@ function snapAlong(u,w,along){
  const r=S.room,L=(w==='A'||w==='B')?r.w:r.d;
  const hz=(rotForWall(w)%180===0);
  const halfW=(hz?u.w:u.d)/2;
- let best=null,bd=7;
+ let best=null,bd=9;
  rowsOn(w).forEach(rw=>{ if(rw.u===u)return; [rw.a0-halfW,rw.a1+halfW].forEach(c=>{const dd=Math.abs(c-along);if(dd<bd){bd=dd;best=c}}) });
- const a=(best!=null)?best:Math.round(along);
+ const a=(best!=null)?best:Math.round(along/5)*5;
  return Math.max(halfW,Math.min(L-halfW,a));
 }
 function hitPlanUnit(x,y){
@@ -1701,6 +1757,7 @@ function selectUnitObj(u,openPanel){
  const i=S.units.indexOf(u); if(i<0)return;
  USEL=i; paintPanel(); paintBarSel();
  if(openPanel!==false){
+  closePal();openSheet();
   const bd=document.getElementById('ubody'),tg=document.getElementById('utog');
   if(bd){bd.hidden=false;bd.setAttribute('data-min','0');if(tg)tg.textContent='تفاصيل الوحدة ▴';if(typeof fitView==='function'){fitView();drawDesign()}}
  }
@@ -1745,7 +1802,7 @@ function paintBarSel(){
   if(st.kind==='pan'){
    const dx=e.clientX-st.c0.x,dy=e.clientY-st.c0.y;
    if(Math.abs(dx)+Math.abs(dy)>3)st.moved=true;
-   V.ox=st.o.x+dx;V.oy=st.o.y+dy;drawDesign();
+   V.ox=st.o.x+dx;V.oy=st.o.y+dy;drawSoon();
    if(e.cancelable)e.preventDefault();return;
   }
   const p=toRoom(e.clientX,e.clientY),u=st.u;
@@ -1763,7 +1820,7 @@ function paintBarSel(){
    if(wallAxisSign()==='x')u.x=st.u0.x-dx; else u.y=st.u0.y-dx;
    clampUnit(u);
   }
-  drawDesign();saveSoon();
+  drawSoon();saveSoon();
   if(e.cancelable)e.preventDefault();
  },{passive:false});
  const end=e=>{
@@ -1775,6 +1832,7 @@ function paintBarSel(){
     const n=Date.now();
     if(n-lastTap<330){setMode('3d');lastTap=0}else{lastTap=n}
    }
+   if(was.kind==='pan'&&!was.moved){deselect()}
    paintBarSel();
   }
   if(pts.size===0)st=null;
@@ -1846,7 +1904,7 @@ function addItem(it,at){
   const halfW=(hz?(u.w||60):(u.d||60))/2;
   let along;
   if(at){along=(w==='A'||w==='B')?at.x:at.y}
-  else{const rows=rowsOn(w);let end=0;rows.forEach(rw=>{end=Math.max(end,rw.a1)});along=end+halfW+0.5}
+  else{const rows=rowsOn(w);let end=0;rows.forEach(rw=>{end=Math.max(end,rw.a1)});along=rows.length?Math.min(L-halfW,Math.max(halfW,L/2)):halfW+0.5}
   placeOnWall(u,w,Math.max(halfW,Math.min(L-halfW,along)));
   u.e=null;
   if(['wall','wallcorner'].indexOf(u.kind)>=0)u.e=(it.e!=null?it.e:140);
@@ -2125,6 +2183,8 @@ window.addEventListener('resize',()=>{if(!document.getElementById('pane-design')
 document.getElementById('cq').oninput=e=>buildColours(e.target.value);
 
 /* ================= مسقط من فوق: تحرير بالإصبع + مقاسات ================= */
+let _rafDraw=0;
+function drawSoon(){ if(_rafDraw) return; _rafDraw=requestAnimationFrame(()=>{_rafDraw=0; drawDesign();}); }
 function setMode(m){
  V.mode=m;
  document.querySelectorAll('#vbar button').forEach(x=>x.classList.toggle('on',x.dataset.v===m));
@@ -2348,7 +2408,7 @@ function limOf(u){
 }
 function stepDim(u,key,dir){
  const lim=limOf(u)[key]||[10,300];
- let v=Math.round((+u[key]||60)/5)*5+dir*5;
+ let v=Math.round(((+u[key]||60)+dir*0.5)*10)/10;
  v=Math.max(lim[0],Math.min(lim[1],v));
  u[key]=v;
  if(u.kind==='island'){}
@@ -2362,11 +2422,106 @@ function stepDim(u,key,dir){
  if(b)b.onclick=()=>{const u=curU();if(u)stepDim(u,key,1)};
 });
 document.getElementById('bAdd').addEventListener('pointerdown',e=>e.stopPropagation());
+
+/* ================= لوحة من تحت + أسهم تحريك ================= */
+function openSheet(){const p=document.getElementById('upanel');if(p&&window.matchMedia('(max-width:640px)').matches)p.classList.add('open')}
+function closeSheet(){const p=document.getElementById('upanel');if(p)p.classList.remove('open')}
+function deselect(){USEL=-1;paintPanel();paintBarSel();drawDesign()}
+(function(){
+ const x=document.getElementById('ux'); if(x)x.onclick=()=>{closeSheet();deselect()};
+ const g=document.querySelector('#upanel .ugrip');
+ if(g)g.onclick=()=>closeSheet();
+})();
+function placeNudge(){
+ const box=document.getElementById('unudge'); if(!box)return;
+ const u=(typeof curU==='function')?curU():null, cv=document.getElementById('d');
+ if(!u||V.mode!=='plan'||document.getElementById('pane-design').hidden||document.getElementById('pane-design').offsetParent===null){box.classList.remove('on');return}
+ const b=wallBox(u), r=cv.getBoundingClientRect();
+ const x=r.left+V.ox+((b.x1+b.x2)/2)*V.s, y=r.top+V.oy+b.y2*V.s+26;
+ box.classList.add('on');
+ box.style.left=Math.round(Math.max(6,Math.min(window.innerWidth-172,x-82)))+'px';
+ box.style.top=Math.round(Math.max(6,Math.min(window.innerHeight-60,y)))+'px';
+}
+document.querySelectorAll('#unudge button').forEach(b=>b.onclick=()=>{
+ const u=curU(); if(!u)return;
+ const k=b.dataset.nd;
+ if(k==='prev'||k==='next'){
+  const order=['A','C','B','D'], w=wallOfRot(u.rot), i=order.indexOf(w);
+  const nw=order[(i+(k==='next'?1:3))%4];
+  const L=(nw==='A'||nw==='B')?S.room.w:S.room.d;
+  const halfW=(rotForWall(nw)%180===0?u.w:u.d)/2;
+  placeOnWall(u,nw,Math.max(halfW,Math.min(L-halfW,L/2)));
+ }else{
+  const w=wallOfRot(u.rot), hz=(u.rot%180)===0;
+  placeOnWall(u,w,(hz?u.x:u.y)+(+k));
+ }
+ paintPanel();drawDesign();saveSoon();
+});
+window.addEventListener('scroll',()=>placeNudge(),{passive:true});
+
+/* ================= شريط الأدوات + شجرة الوحدات + خانات المقاس ================= */
+function openTree(){const w=document.getElementById('treewrap');if(!w)return;closePal();buildTree();w.classList.add('open')}
+function closeTree(){const w=document.getElementById('treewrap');if(w)w.classList.remove('open')}
+function buildTree(){
+ const box=document.getElementById('tree');if(!box)return;
+ box.innerHTML='';
+ if(!S.units.length){box.innerHTML='<div style="padding:14px;text-align:center;color:#6b675c;font-size:12px">مفيش وحدات — اضغط «＋ وحدة»</div>';return}
+ S.units.forEach((u,i)=>{
+  const r=document.createElement('div');r.className='trow'+(i===USEL?' sel':'');
+  r.innerHTML='<span class="tnum">'+(i+1)+'</span><span class="tname">'+(u.name||u.kind)+'</span><span class="tsz">'+Math.round(u.w*10)+'×'+Math.round(u.h*10)+'</span>';
+  r.onclick=()=>{selectUnitObj(u);closeTree();drawDesign();try{document.getElementById('d').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}};
+  box.appendChild(r);
+ });
+}
+(function(){
+ const tx=document.getElementById('treeX');if(tx)tx.onclick=closeTree;
+ const bar=document.getElementById('tools');if(!bar)return;
+ bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.tool;
+  if(k!=='sel'){bar.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');setTimeout(()=>{b.classList.remove('on');const s2=bar.querySelector('[data-tool="sel"]');if(s2)s2.classList.add('on')},500)}
+  if(k==='sel')deselect();
+  else if(k==='add')openPal();
+  else if(k==='door'){const it=LIB.reduce((a,g)=>a.concat(g.items),[]).find(i=>i.k==='d1');if(it)addItem(it)}
+  else if(k==='win'){const it=LIB.reduce((a,g)=>a.concat(g.items),[]).find(i=>i.k==='ws2');if(it)addItem(it)}
+  else if(k==='rot')document.getElementById('bRot').click();
+  else if(k==='del')document.getElementById('bDel').click();
+  else if(k==='tree')openTree();
+ });
+})();
+function bindNum(id,key){
+ const el=document.getElementById(id);if(!el)return;
+ el.onchange=()=>{
+  const u=curU();if(!u)return;
+  const lim=limOf(u)[key]||[20,300];
+  let v=Math.round((+el.value||0)/10);
+  v=Math.max(lim[0],Math.min(lim[1],v));
+  u[key]=v;
+  if(u.kind!=='island'){const w=wallOfRot(u.rot);placeOnWall(u,w,(u.rot%180)===0?u.x:u.y)}
+  paintPanel();fitView();drawDesign();saveSoon();
+ };
+}
+bindNum('uwv','w');bindNum('uhv','h');bindNum('udv','d');
+(function(){
+ const el=document.getElementById('upos');if(!el)return;
+ const go=()=>{const u=curU();if(!u)return;const w=wallOfRot(u.rot);placeOnWall(u,w,(+el.value||0)/10);paintPanel();drawDesign();saveSoon()};
+ el.onchange=go;
+ const g=document.getElementById('uposg');if(g)g.onclick=go;
+})();
 palChips();paintBarSel();
+window.__perf={n:0,sum:0,max:0,last:0,reset(){this.n=0;this.sum=0;this.max=0;this.last=0}};
+(function(){const f=drawDesign;drawDesign=function(){const t0=performance.now();const r=f.apply(null,arguments);const dt=performance.now()-t0;const p=window.__perf;p.n++;p.sum+=dt;p.last=dt;if(dt>p.max)p.max=dt;return r}})();
 
 buildPal();palChips();buildColours('');
 fitView();drawDesign();
 tab('design');
 </script>
+<script>
+(function(){
+ try{ if(matchMedia('(max-width:640px)').matches){var p=document.getElementById('upanel'),u=document.getElementById('unudge');if(p&&u&&u.parentNode!==p)p.insertBefore(u,p.firstChild);} }catch(e){}
+ var s=document.getElementById('sel');
+ if(s)s.addEventListener('change',function(){try{openSheet()}catch(e){}});
+})();
+</script>
+<style>@media(max-width:640px){#tools{overflow-x:auto;gap:2px;padding:4px 3px}#tools button{font-size:10px;padding:2px 4px;gap:2px;min-height:34px;border-radius:9px}#tools button>*:not(:first-child){display:none}}</style>
 </body>
 </html>
