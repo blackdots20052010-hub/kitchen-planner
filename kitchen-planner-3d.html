@@ -75,6 +75,7 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
   <div class="urow"><span>الأدراج</span><div class="uchips">
     <button id="udm">−</button><b id="udn">0</b><button id="udp">+</button>
   </div></div>
+  <div class="urow"><b>الخامة</b><div class="uchips" id="ums"><button data-ms="MDF">خشب</button><button data-ms="ألومنيوم">ألومنيوم</button><button data-ms="ستانلس">ستانلس</button><button data-ms="لامع">لامع</button></div></div>
   <div class="urow"><button id="ucopy" class="uy">نسخ الشكل لكل الوحدات</button><button id="ucol">لون الوحدة</button></div>
 </div>
 <div id="vbar"><button data-v="front">واجهة</button><button data-v="iso">منظور</button><button class="on" data-v="3d">3D</button></div>
@@ -1154,9 +1155,13 @@ function unitGroup(THREE, u, wCm, dCm, hCm, eCm) {
  const isBase = uIs(u, BASKINDS), isWall = uIs(u, WALLKINDS), isTall = uIs(u, TALLKINDS);
  const dstyle = (u.dstyle || 'plain');
  const glassMat = new T3.THREE.MeshStandardMaterial({ color: new THREE.Color('#cfe3ea'), roughness: 0.08, metalness: 0.0, transparent: true, opacity: 0.55 });
- const frontMat = metal ? mat3(shadeHex(front, 1.0), { metal: 0.85, rough: 0.28 }) : mat3(front, { rough: 0.5 });
+ const mraw = String(u.material || '');
+ const glossyM = /لامع|أكريليك|acrylic/i.test(mraw);
+ const aluM = /ألومنيوم|الومنيوم|aluminium|aluminum/i.test(mraw);
+ const fOpt = aluM ? { metal: 0.6, rough: 0.34 } : glossyM ? { metal: 0.15, rough: 0.16 } : { rough: 0.5 };
+ const frontMat = metal ? mat3(shadeHex(front, 1.0), { metal: 0.85, rough: 0.28 }) : mat3(glossyM ? shadeHex(front, 1.02) : front, fOpt);
  const handleKind = (u.handle || 'bar');
- const bodyMat = metal ? mat3('#c9ccce', { metal: 0.8, rough: 0.3 }) : mat3(body, { rough: 0.62 });
+ const bodyMat = metal ? mat3('#c9ccce', { metal: 0.8, rough: 0.3 }) : mat3(body, { rough: glossyM ? 0.35 : 0.62 });
  const handleMat = mat3('#2f2f2f', { metal: 0.85, rough: 0.3 });
 
  if (u.kind === 'hood') {
@@ -1370,12 +1375,15 @@ function paintPanel() {
  const hd = (cur && cur.handle) || 'bar';
  document.querySelectorAll('#uds button').forEach(b => b.classList.toggle('on', b.dataset.ds === ds));
  document.querySelectorAll('#uhd button').forEach(b => b.classList.toggle('on', b.dataset.hd === hd));
+ const ms = (cur && cur.material) || '';
+ document.querySelectorAll('#ums button').forEach(b => b.classList.toggle('on', b.dataset.ms === ms));
  const n = document.getElementById('udn'); if (n) n.textContent = String((cur && +cur.drawers) || 0);
 }
 function refresh() { paintPanel(); saveSoon(); if (V.mode === '3d') { if (T3) { build3D(); render3D(); } } else { fitView(); drawDesign(); } }
 document.getElementById('usel').onchange = e => { USEL = +e.target.value || 0; paintPanel(); };
 document.querySelectorAll('#uds button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.dstyle = b.dataset.ds; refresh(); });
 document.querySelectorAll('#uhd button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.handle = b.dataset.hd; refresh(); });
+document.querySelectorAll('#ums button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.material = b.dataset.ms; refresh(); toast('الخامة: ' + b.dataset.ms); });
 document.getElementById('udp').onclick = () => { const u = curU(); if (!u) return; u.drawers = Math.min(6, (+u.drawers || 0) + 1); u.doors = 0; refresh(); };
 document.getElementById('udm').onclick = () => { const u = curU(); if (!u) return; u.drawers = Math.max(0, (+u.drawers || 0) - 1); if (!u.drawers && !u.doors) u.doors = 1; refresh(); };
 document.getElementById('ucol').onclick = () => { const u=curU(); if(!u)return toast('اختار وحدة الأول'); window.UTARGET=true; paintUbar(); tab('colors'); toast('اختار لون الوحدة '+(S.units.indexOf(u)+1)); };
@@ -1515,7 +1523,7 @@ function colCode(hex){
 function unitPieces(u){
  const P=[],add=(part,l,n,w,m)=>{const L=Math.round((+l||0)*10);if(L>0)P.push({profile:part,code:'',length_mm:L,width_mm:Math.round((+w||0)*10),qty:Math.max(1,Math.round(n||1)),material:matNorm(m)})};
  const alu=(S.def&&S.def.mode==='alu');
- const mat=alu?'ألومنيوم':'MDF';
+ const mat=(u&&u.material)?matNorm(u.material):(alu?'ألومنيوم':'MDF');
  const lower=['base','drawer','corner','cornerL','sink','hob','dw','micro','island'];
  const upper=['wall','wallcorner','tall','oven','fridge'];
  if(lower.indexOf(u.kind)>=0){
@@ -1551,6 +1559,7 @@ function unitPieces(u){
 function projectJSON(){
  const units=S.units.map(u=>({unit:u.name||('وحدة '+u.id),type:KIND_AR[u.kind]||u.kind,
   color:colName(u.col||S.def.front),color_code:colCode(u.col||S.def.front),
+  material:(u.material||((S.def&&S.def.mode==='alu')?'ألومنيوم':'MDF')),
   unit_w_mm:Math.round((+u.w||0)*10),unit_d_mm:Math.round((+u.d||0)*10),unit_h_mm:Math.round((+u.h||0)*10),
   pieces:unitPieces(u)}));
  return {project:(S.name||'مطبخ-1'),units:units};
