@@ -62,6 +62,7 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
  <button class="on" data-t="design">التصميم</button>
  <button data-t="colors">الألوان والخامات</button>
  <button data-t="sheet">المسقط التنفيذي</button>
+ <button data-t="work">ورقة الورشة</button>
 </div>
 <div id="pane-design">
  <div id="upanel">
@@ -101,6 +102,11 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
 <div id="pane-sheet" hidden>
  <div id="wrap"><img id="shot" alt="مسقط المطبخ" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
  <div id="note">المسقط التنفيذي بيتولد من التصميم الحالي: مسقط أفقي بالأبعاد، ٤ واجهات، وجدول وحدات. اطبعه أو ابعته واتساب.</div>
+</div>
+<div id="pane-work" hidden>
+ <div id="wwrap"><img id="wshot" alt="ورقة الورشة" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+ <div id="wnote">قائمة القطع من بيانات المشروع: كل قطعة بطولها وعرضها وعددها وخامتها، وعدد بارات 6 م المطلوبة لكل خامة مع نسبة الهوالك (قص 3 مم).</div>
+ <div style="display:flex;gap:8px;justify-content:center;padding:8px"><button id="wGen" class="uy" style="min-height:40px;padding:6px 16px;border-radius:10px">تحديث ورقة الورشة</button><button id="wPng" style="min-height:40px;padding:6px 16px;border-radius:10px">تنزيل صورة</button><button id="wPdf" style="min-height:40px;padding:6px 16px;border-radius:10px">تنزيل PDF</button></div>
 </div>
 <div id="more" hidden>
  <button id="bRoom">الغرفة</button>
@@ -1479,10 +1485,11 @@ function tab(n){
  document.getElementById('pane-design').hidden=!d;
  document.getElementById('pane-colors').hidden=(n!=='colors');
  document.getElementById('pane-sheet').hidden=(n!=='sheet');
+ document.getElementById('pane-work').hidden=(n!=='work');
  const bar=document.getElementById('bar'),note=document.getElementById('note');
  if(bar)bar.hidden=!d; if(note)note.hidden=!d;
 document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
- if(d)drawDesign();else if(n==='sheet'&&!document.getElementById('shot').src)draw();
+ if(d)drawDesign();else if(n==='sheet'&&!document.getElementById('shot').src)draw();else if(n==='work')drawWork();
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 document.querySelectorAll('#vbar button').forEach(b=>b.onclick=()=>{
@@ -1497,10 +1504,11 @@ function tab(n){
  document.getElementById('pane-design').hidden=!d;
  document.getElementById('pane-colors').hidden=(n!=='colors');
  document.getElementById('pane-sheet').hidden=(n!=='sheet');
+ document.getElementById('pane-work').hidden=(n!=='work');
  const bar=document.getElementById('bar'),note=document.getElementById('note');
  if(bar)bar.hidden=!d; if(note)note.hidden=!d;
 document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
- if(d)drawDesign();else if(n==='sheet'&&!document.getElementById('shot').src)draw();
+ if(d)drawDesign();else if(n==='sheet'&&!document.getElementById('shot').src)draw();else if(n==='work')drawWork();
 }
 
 /* ---------------- JSON export: نفس شكل اللي طلبه العميل ---------------- */
@@ -1563,6 +1571,90 @@ function unitPieces(u){
  }
  return P;
 }
+
+/* ---------------- ورقة الورشة: قائمة القطع + بارات 6 م + هوالك ---------------- */
+function workRows(){
+ const rows=[];
+ S.units.forEach((u,i)=>{
+  unitPieces(u).forEach(p=>rows.push({n:i+1,name:String(u.name||u.kind||''),part:String(p.profile||''),len:+p.length_mm||0,wid:+p.width_mm||0,qty:Math.max(1,+p.qty||1),mat:String(p.material||'MDF')}));
+ });
+ return rows;
+}
+function barsFor(list,barLen,kerf){
+ const items=[];
+ list.forEach(o=>{for(let k=0;k<(+o.qty||1);k++)items.push(+o.len||0)});
+ items.sort((a,b)=>b-a);
+ const bars=[];
+ items.forEach(L=>{
+  let placed=false;
+  for(let i=0;i<bars.length;i++){const b=bars[i];const need=(b.used?kerf:0)+L;if(b.used+need<=barLen){b.used+=need;b.n++;placed=true;break}}
+  if(!placed)bars.push({used:L,n:1});
+ });
+ return bars;
+}
+function drawWork(){
+ const c=document.createElement('canvas');c.width=2000;c.height=1250;
+ const g=c.getContext('2d');
+ const F='"Noto Sans Arabic",Tahoma,Arial,sans-serif';
+ const INK='#141310',GREY='#6b675c',GOLD='#f5c21b';
+ g.fillStyle='#fff';g.fillRect(0,0,2000,1250);
+ g.fillStyle=GOLD;g.fillRect(0,0,2000,8);
+ g.direction='rtl';g.textAlign='right';g.textBaseline='top';
+ g.fillStyle=INK;g.font='900 42px '+F;g.fillText('ورقة ورشة — قائمة القطع',1944,34);
+ const rows=workRows();
+ const totalQ=rows.reduce((a,r)=>a+r.qty,0);
+ g.font='700 20px '+F;g.fillStyle=GREY;
+ g.fillText('مطبخ '+S.room.w+'×'+S.room.d+' سم · '+S.units.length+' وحدة · '+totalQ+' قطعة · كل المقاسات بالمليمتر · قص 3 مم',1944,88);
+ g.textAlign='left';g.fillStyle=INK;g.font='800 22px '+F;g.fillText('بتاع الوميتال',56,38);
+ g.font='600 17px '+F;g.fillStyle=GREY;g.fillText('01204433469 · 01155475556',56,70);
+ g.strokeStyle='#e6e2d6';g.lineWidth=1.5;g.beginPath();g.moveTo(56,122);g.lineTo(1944,122);g.stroke();
+ const cols=3,gap=16,cw=(1888-(cols-1)*gap)/cols,top=138,rowH=24,perCol=38;
+ for(let ci=0;ci<cols;ci++){
+  const x=1944-ci*(cw+gap)-cw;
+  const chunk=rows.slice(ci*perCol,(ci+1)*perCol);
+  g.fillStyle=GOLD;g.fillRect(x,top,cw,26);
+  const heads=['#','الوحدة','القطعة','الطول','العرض','العدد','الخامة'];
+  const ws=[32,Math.max(110,cw-32-130-62-62-52-78),130,62,62,52,78];
+  let cx=x+cw;
+  heads.forEach((h,i)=>{cx-=ws[i];g.fillStyle='#141310';g.font='800 15px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText(h,cx+ws[i]/2,top+13)});
+  chunk.forEach((r,ri)=>{
+   const y=top+26+ri*rowH;
+   g.fillStyle=ri%2?'#faf8f1':'#fff';g.fillRect(x,y,cw,rowH);
+   const vals=[String(r.n),r.name,r.part,String(r.len),String(r.wid),String(r.qty),r.mat];
+   let x2=x+cw;
+   vals.forEach((v,i)=>{x2-=ws[i];g.fillStyle='#141310';g.font=(i===0?'800 14px ':'600 14px ')+F;g.textAlign='center';g.textBaseline='middle';
+    let t=String(v);
+    if(g.measureText(t).width>ws[i]-6){while(t.length>1&&g.measureText(t+'…').width>ws[i]-6)t=t.slice(0,-1);t=t+'…'}
+    g.fillText(t,x2+ws[i]/2,y+rowH/2)});
+  });
+  if(!chunk.length&&ci===0){g.fillStyle=GREY;g.font='600 16px '+F;g.textAlign='center';g.fillText('مفيش قطع',x+cw/2,top+40)}
+ }
+ const byMat={};
+ rows.forEach(r=>{const m=r.mat||'MDF';byMat[m]=byMat[m]||{len:0,qty:0};byMat[m].len+=r.len*r.qty;byMat[m].qty+=r.qty});
+ const lines=Object.keys(byMat).map(m=>{
+  const bars=barsFor(rows.filter(r=>r.mat===m).map(r=>({len:r.len,qty:r.qty})),6000,3);
+  const used=bars.reduce((a,b)=>a+b.used,0);
+  const waste=bars.length?(1-used/(bars.length*6000))*100:0;
+  return {m,bars:bars.length,len:byMat[m].len,qty:byMat[m].qty,waste};
+ });
+ const by=1096;
+ g.fillStyle=GOLD;g.fillRect(56,by,1888,26);
+ g.fillStyle=INK;g.font='800 17px '+F;g.textAlign='right';g.textBaseline='middle';
+ g.fillText('ملخص البارات (6 م للبار)',1944-12,by+13);
+ g.textAlign='center';g.fillText('الخامة',1100,by+13);g.fillText('عدد القطع',880,by+13);g.fillText('إجمالي الطول',640,by+13);g.fillText('عدد البارات',400,by+13);g.fillText('الهوالك',170,by+13);
+ lines.slice(0,4).forEach((l,ri)=>{
+  const y=by+26+ri*26;
+  g.fillStyle=ri%2?'#faf8f1':'#fff';g.fillRect(56,y,1888,26);
+  g.fillStyle=INK;g.font='600 16px '+F;g.textAlign='center';
+  g.fillText(l.m,1100,y+13);g.fillText(String(l.qty),880,y+13);g.fillText((l.len/1000).toFixed(1)+' م',640,y+13);
+  g.fillText(String(l.bars),400,y+13);g.fillText(l.waste.toFixed(1)+'%',170,y+13);
+ });
+ g.fillStyle=GREY;g.font='600 14px '+F;g.textAlign='right';
+ g.fillText('ورقة ورشة — بتاع الوميتال · '+(S.name||'مطبخ-1'),1944,1214);
+ const img=document.getElementById('wshot');if(img)img.src=c.toDataURL('image/png');
+ return c;
+}
+window.__workRows=workRows;
 function projectJSON(){
  const units=S.units.map(u=>({unit:u.name||('وحدة '+u.id),type:KIND_AR[u.kind]||u.kind,
   color:colName(u.col||S.def.front),color_code:colCode(u.col||S.def.front),
@@ -1573,6 +1665,9 @@ function projectJSON(){
 }
 window.__projectJSON=projectJSON;
 document.getElementById('bMore').onclick=()=>{const m=document.getElementById('more');m.hidden=!m.hidden};
+document.getElementById('wGen').onclick=()=>{try{drawWork();toast('ورقة الورشة اتحدثت')}catch(e){toast('حصلت مشكلة في ورقة الورشة')}};
+document.getElementById('wPdf').onclick=()=>{try{const c=drawWork();const b=window.__planPdf(c);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ورقة-الورشة.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)}catch(e){toast('مشكلة في PDF')}};
+document.getElementById('wPng').onclick=()=>{try{const c=drawWork();const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='ورقة-الورشة.png';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1500)}catch(e){toast('مشكلة في التنزيل')}};
 document.getElementById('bFit').onclick=()=>{fitView();drawDesign();toast('ظبطنا الشاشة على المحتوى')};
 document.getElementById('bJson').onclick=()=>{
  try{
