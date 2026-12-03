@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصمم المطابخ | بتاع الوميتال</title>
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--y:#f5c21b;--ink:#1c1a14;--mut:#6b675c;--line:#e6e2d6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#f7f5ee;color:var(--ink);font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+header{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9;flex-wrap:wrap}
+h1{font-size:15px;margin:0;font-weight:900;flex:1;white-space:nowrap}
+h1 span{background:var(--y);border-radius:7px;padding:1px 6px;margin-inline-end:5px}
+button{font:inherit;cursor:pointer;background:#fff;border:1.5px solid #ddd8ca;border-radius:10px;padding:7px 10px;min-height:42px;font-size:13px;font-weight:700}
+button.y{background:var(--y);border-color:var(--y)}
+#tabs{display:flex;gap:4px;padding:6px 8px 0;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+#tabs button{border-radius:10px 10px 0 0;border-bottom:none;min-height:34px}
+#tabs button.on{background:var(--y);border-color:var(--y)}
+#pane-design{position:relative;flex:1 1 auto;display:flex;flex-direction:column;padding:6px;gap:6px;max-width:1100px;margin:0 auto;width:100%;min-height:0}
+#d{width:100%;flex:1 1 52vh;min-height:46vh;background:#fff;border:1px solid var(--line);border-radius:10px;display:block;touch-action:none;cursor:grab}
+#hint2{font-size:11.5px;color:var(--mut);flex:0 0 auto}
+#upanel{flex:0 0 auto;background:#fffdf6;border:1.5px solid #ecd98f;border-radius:12px;padding:6px 9px;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#upanel .urow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px}
+#upanel .urow>b{font-weight:900;font-size:12.5px}
+#upanel select{flex:1 1 120px;min-width:90px;padding:5px 6px;border:1.5px solid #ddd8ca;border-radius:9px;font:inherit;font-size:12px;background:#fff}
+#upanel .uchips{display:flex;gap:4px;flex-wrap:wrap}
+#upanel .uchips button{min-height:30px;padding:3px 9px;font-size:11.5px;border-radius:8px;font-weight:700}
+#upanel .uchips button.on{background:var(--y);border-color:var(--y);color:#111}
+#upanel #udn{min-width:18px;text-align:center;font-weight:900}
+#upanel .uy{background:var(--y);border-color:var(--y);color:#111;font-weight:900}
+#upanel #ucol{font-weight:700}
+#c3{width:100%;flex:1 1 52vh;min-height:46vh;background:#f5f3ea;border:1px solid var(--line);border-radius:10px;display:block;touch-action:none}
+#vbar{position:static;align-self:flex-start;z-index:6;display:flex;gap:3px;background:#ffffffe6;border:1px solid var(--line);border-radius:11px;padding:3px;box-shadow:0 3px 12px #0000000f}
+#vbar button{min-height:30px;padding:4px 11px;font-size:12px;border-radius:8px;border:1px solid transparent;background:transparent;font-weight:800;color:var(--mut)}
+#vbar button.on{background:var(--y);border-color:var(--y);color:#111}
+#pal{flex:0 1 auto;max-height:26vh;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+#wrap{padding:8px;max-width:1100px;margin:0 auto;flex:1 1 auto;display:flex;align-items:flex-start}
+#shot{width:100%;display:block;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+#bar{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;padding:6px;background:#fff;border-top:1px solid var(--line);position:sticky;bottom:0;margin-top:auto;overflow-x:auto}
+#bar select{flex:1 1 104px;min-width:96px;font-size:12.5px;padding:6px 4px}
+#bar button{flex:0 0 auto;white-space:nowrap;padding:7px 9px}
+#more{display:flex;gap:6px;flex-wrap:wrap;padding:6px;background:#fff;border-top:1px solid var(--line)}
+#more[hidden]{display:none}
+@media(max-width:640px){#pane-design #d{order:1}#pane-design #vbar{order:2;align-self:center;margin:2px 0 0}#pane-design #upanel{order:3}#pane-design #hint2{order:4}}
+@media(max-width:470px){#ubody[data-min="1"]{display:none}#sel{display:none}#bar{gap:4px}#bar select{flex:1 1 96px}#bar button{padding:7px 8px}
+#pane-design{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#d{flex:0 0 auto}
+#pal{max-height:none;flex:0 0 auto;overflow:visible;padding-bottom:10px}
+#palrow{position:sticky;top:0;z-index:4;background:#fffdf6;border:1.5px solid #ecd98f;border-radius:10px;padding:4px 6px;margin-bottom:4px}
+#upanel .urow{font-size:12.5px}}
+select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;min-width:132px;max-width:46vw}
+#note{font-size:11.5px;color:var(--mut);padding:0 12px 8px;max-width:1100px;margin:0 auto}
+#wwrap{padding:8px;max-width:1100px;margin:0 auto;flex:1 1 auto;display:flex;align-items:flex-start}
+#wshot{width:100%;max-width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+#wnote{font-size:11.5px;color:var(--mut);padding:0 12px 8px;max-width:1100px;margin:0 auto}
+#toast{position:fixed;inset-inline:0;top:96px;text-align:center;pointer-events:none;z-index:99}
+#toast b{display:inline-block;background:#141310;color:#fff;padding:6px 12px;border-radius:9px;font-size:12px;opacity:0;transition:.2s;max-width:88vw}
+#toast b.on{opacity:1}
+
+/* ===== مسقط تحرير + مكتبة ===== */
+#palwrap{position:fixed;inset:auto 0 0 0;z-index:80;background:#fff;border-radius:16px 16px 0 0;
+ box-shadow:0 -10px 34px #0003;display:none;flex-direction:column;max-height:74vh;padding:6px 8px 10px;border-top:3px solid var(--y)}
+#palwrap.open{display:flex}
+#palTop{display:flex;align-items:center;gap:6px;padding:2px 2px 6px}
+#palTop b{font-size:13px;font-weight:900;flex:0 0 auto}
+#palq{flex:1 1 auto;min-width:0;padding:7px 9px;border:1.5px solid #ddd8ca;border-radius:9px;font:inherit;font-size:12px}
+#palX{flex:0 0 auto;min-height:34px;padding:4px 10px;font-size:12px;border-radius:9px}
+#palchips{flex:0 0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 0 6px;-webkit-overflow-scrolling:touch}
+#palchips button{flex:0 0 auto;min-height:30px;padding:3px 10px;font-size:11.5px;border-radius:20px;font-weight:700}
+#palchips button.on{background:var(--y);border-color:var(--y)}
+#pal{min-height:0;flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;padding:2px}
+#pal .pit{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:start;min-height:52px;
+ padding:6px 7px;border-radius:10px;background:#fffdf6;border:1.5px solid #e6e2d6;font-size:11.5px;line-height:1.25;font-weight:700}
+#pal .pit small{font-weight:600;color:var(--mut);font-size:10.5px}
+#pal .pit:active{background:#fdf0c4;border-color:var(--y)}
+#palghost{position:fixed;z-index:200;pointer-events:none;background:var(--y);color:#111;border-radius:9px;
+ padding:6px 10px;font-size:12px;font-weight:800;box-shadow:0 6px 18px #0004;transform:translate(-50%,-50%)}
+@media(min-width:900px){
+ #palwrap{display:flex;inset:104px 8px 62px auto;width:308px;max-height:none;border-radius:12px;border:1px solid var(--line);
+  box-shadow:0 4px 18px #0000000f;border-top:1px solid var(--line)}
+ #pane-design{padding-right:326px}
+ #palX{display:none}
+}
+#upanel .ustep{display:flex;align-items:center;gap:3px;white-space:nowrap}
+#upanel .ugrip{display:none}
+#unudge{position:absolute;z-index:9;display:none;gap:4px;background:#141310e6;border-radius:12px;padding:4px;box-shadow:0 4px 14px #0004}
+#unudge button{min-height:38px;min-width:38px;padding:0 8px;border-radius:9px;background:#fff;border:none;font-size:15px;font-weight:900;color:#141310}
+#unudge.on{display:flex}
+@media(max-width:640px){
+ #pane-design #upanel{position:fixed;inset:auto 0 66px 0;z-index:85;max-height:60vh;overflow-y:auto;border-radius:20px 20px 0 0;
+  background:#fffdf6;border:1px solid #ecd98f;box-shadow:0 -12px 34px #0003;padding:8px 12px 18px;margin:0;
+  transform:translateY(115%);transition:transform .22s ease;display:block}
+ #pane-design #upanel.open{transform:none}
+ #upanel .ugrip{display:block;width:46px;height:5px;border-radius:3px;background:#d9d2c0;margin:2px auto 8px}
+ #bar{padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+ #bar button{min-height:54px;font-size:14px;padding:6px 8px;border-radius:14px;font-weight:900}
+ #bar #bAdd{flex:1 1 auto;font-size:15px}
+ #pal{display:flex;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;gap:6px;padding-bottom:4px}
+ #pal .pit{flex:0 0 132px;min-height:56px}
+}
+#upanel .ustep b{min-width:34px;text-align:center;font-weight:900;font-size:12px}
+#upanel .ustep button{min-height:30px;padding:2px 8px;border-radius:8px;font-size:13px}
+
+#tools{display:flex;gap:4px;padding:4px 6px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
+#tools button{flex:0 0 auto;min-height:40px;padding:4px 10px;font-size:12.5px;border-radius:10px;font-weight:800;display:flex;align-items:center;gap:4px}
+#tools button.on{background:var(--y);border-color:var(--y)}
+#treewrap{position:fixed;inset:auto 0 0 0;z-index:86;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px #0003;display:none;flex-direction:column;max-height:60vh;padding:8px 10px 14px;border-top:3px solid var(--y)}
+#treewrap.open{display:flex}
+#treeTop{display:flex;align-items:center;gap:8px;padding-bottom:6px}
+#treeTop b{flex:1;font-size:13.5px;font-weight:900}
+#tree{overflow-y:auto;min-height:0}
+#tree .trow{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:10px;border:1.5px solid #eee7d6;margin-bottom:5px;background:#fffdf6;font-size:12.5px}
+#tree .trow.sel{border-color:var(--y);background:#fff8dd}
+#tree .tnum{flex:0 0 26px;height:26px;border-radius:8px;background:var(--y);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px}
+#tree .tname{flex:1 1 auto;font-weight:800;text-align:start}
+#tree .tsz{flex:0 0 auto;color:var(--mut);font-size:11px;font-weight:700}
+@media(min-width:900px){#treewrap{inset:auto 8px 62px auto;width:308px;border-radius:12px;display:flex;max-height:46vh;border:1px solid var(--line)}#treeTop button{display:none}}
+#upanel input[type=number]{width:64px;padding:5px 6px;border:1.5px solid #ddd8ca;border-radius:8px;font:inherit;font-size:12.5px;font-weight:800;text-align:center;background:#fff}
+</style>
+</head>
+<body>
+<header>
+ <h1><span>▦</span> مصمم المطابخ <b style="color:#b78f00">2D</b></h1>
+ <button class="y" id="bWa" style="font-weight:900">واتساب</button>
+ <button id="b3dgo">3D</button>
+</header>
+<div id="tabs">
+ <button class="on" data-t="design">التصميم</button>
+ <button data-t="colors">الألوان والخامات</button>
+ <button data-t="sheet">المسقط التنفيذي</button>
+ <button data-t="work">ورقة الورشة</button>
+</div>
+<div id="tools">
+ <button data-tool="sel" class="on">☝ اختيار</button>
+ <button data-tool="add">＋ وحدة</button>
+ <button data-tool="door">🚪 باب</button>
+ <button data-tool="win">🪟 شباك</button>
+ <button data-tool="rot">↻ تدوير</button>
+ <button data-tool="del">🗑 حذف</button>
+ <button data-tool="tree">☰ القايمة</button>
+</div>
+<div id="pane-design">
+ <div id="upanel">
+  <div class="ugrip"></div>
+  <div class="urow"><b>شكل الوحدة</b><select id="usel"></select><button id="utog" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">تفاصيل الوحدة ▾</button><button id="uadd" class="uy" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">+ ضيف وحدة</button><button id="ux" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">×</button><button id="umvL" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">◀ حرّك</button><button id="umvR" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">حرّك ▶</button></div>
+  <div id="ubody">
+  <div class="urow"><span>الضلفة</span><div class="uchips" id="uds">
+    <button data-ds="plain">سادة</button><button data-ds="frame">إطار</button><button data-ds="glass">زجاج</button><button data-ds="louver">مشرشر</button>
+  </div></div>
+  <div class="urow"><span>المقبض</span><div class="uchips" id="uhd">
+    <button data-hd="bar">بار</button><button data-hd="hidden">مخفي</button><button data-hd="cup">كوب</button>
+  </div></div>
+  <div class="urow"><span>الترتيب</span><div class="uchips" id="umx"><button data-mx="doors">ضلف</button><button data-mx="drawers">أدراج</button><button data-mx="top">درج فوق</button><button data-mx="bottom">درج تحت</button></div></div>
+  <div class="urow"><span>الضلف</span><div class="uchips">
+    <button id="udom">−</button><b id="udon">0</b><button id="udop">+</button>
+  </div></div>
+  <div class="urow"><span>الأدراج</span><div class="uchips">
+    <button id="udm">−</button><b id="udn">0</b><button id="udp">+</button>
+  </div></div>
+  <div class="urow"><b>المقاس (مم)</b>
+    <span class="ustep">عرض <button id="uwm">−</button><input id="uwv" type="number" inputmode="numeric" step="5"><button id="uwp">+</button></span>
+    <span class="ustep">ارتفاع <button id="uhm">−</button><input id="uhv" type="number" inputmode="numeric" step="5"><button id="uhp">+</button></span>
+    <span class="ustep">عمق <button id="udm2">−</button><input id="udv" type="number" inputmode="numeric" step="5"><button id="udp2">+</button></span>
+    <span class="ustep">من أول الحيطة <input id="upos" type="number" inputmode="numeric" step="10"><button id="uposg">روح</button></span>
+  </div>
+  <div class="urow"><b>الخامة</b><div class="uchips" id="ums"><button data-ms="MDF">خشب</button><button data-ms="ألومنيوم">ألومنيوم</button><button data-ms="ستانلس">ستانلس</button><button data-ms="لامع">لامع</button></div></div>
+  <div class="urow"><button id="ucopy" class="uy">نسخ الشكل لكل الوحدات</button><button id="ucol">لون الوحدة</button></div>
+</div>
+</div>
+<div id="vbar"><button class="on" data-v="plan">مسقط</button><button data-v="front">واجهة</button><button data-v="3d">3D</button></div>
+ <canvas id="d"></canvas>
+ <canvas id="c3" hidden></canvas>
+ <div id="unudge"><button data-nd="prev" title="الحيطة السابقة">▲</button><button data-nd="-1">◀</button><button data-nd="1">▶</button><button data-nd="next" title="الحيطة التالية">▼</button></div>
+ <div id="treewrap"><div id="treeTop"><b>وحدات المشروع</b><button id="treeX">إغلاق</button></div><div id="tree"></div></div>
+ <div id="palwrap">
+  <div id="palTop"><b>المكتبة</b><input id="palq" placeholder="دور على وحدة…"><button id="palX">إغلاق</button></div>
+  <div id="palchips"></div>
+  <div id="pal"></div>
+ </div>
+ <div id="hint2">اسحب أي وحدة بإصبعك على المسقط وهي بتلزق في الحيطة — أو اضغط «+ وحدة» واختار من المكتبة. المقاسات بتظهر لوحدها، واللون من تاب «الألوان والخامات».</div>
+</div>
+<div id="pane-colors" hidden>
+ <div style="padding:8px;max-width:1100px;margin:0 auto;width:100%">
+  <div id="ctabs" style="display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap">
+   <button data-ct="fav" class="on" style="min-height:34px;padding:5px 12px;font-size:12px;border-radius:20px">المفضلة</button>
+   <button data-ct="ral" style="min-height:34px;padding:5px 12px;font-size:12px;border-radius:20px">RAL كامل</button>
+   <button data-ct="wood" style="min-height:34px;padding:5px 12px;font-size:12px;border-radius:20px">خشب</button>
+  </div>
+  <div id="ubar" hidden style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fffdf6;border:1.5px solid #ecd98f;border-radius:12px;padding:8px 10px;margin-bottom:8px">
+   <b id="ubtxt" style="font-size:12.5px"></b>
+   <button id="uall" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">لكل الوحدات</button>
+   <button id="ucopycol" class="uy" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">نسخ اللون لكل الوحدات</button>
+   <span style="display:flex;gap:4px" id="ufin"><button data-fin="matte" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">مطفي</button><button data-fin="gloss" style="min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px">لامع</button></span>
+  </div>
+  <input id="cq" placeholder="دور على كود RAL أو اسم اللون…" style="width:100%;padding:9px;border:1.5px solid #ddd8ca;border-radius:10px;font:inherit;margin-bottom:8px">
+  <div id="cg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px"></div>
+ </div>
+</div>
+<div id="pane-sheet" hidden>
+ <div id="wrap"><img id="shot" alt="مسقط المطبخ" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+ <div id="note">المسقط التنفيذي بيتولد من التصميم الحالي: مسقط أفقي بالأبعاد، ٤ واجهات، وجدول وحدات. اطبعه أو ابعته واتساب.</div>
+</div>
+<div id="pane-work" hidden>
+ <div id="wwrap"><img id="wshot" alt="ورقة الورشة" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+ <div id="wnote">قائمة القطع من بيانات المشروع: كل قطعة بطولها وعرضها وعددها وخامتها، وعدد بارات 6 م المطلوبة لكل خامة مع نسبة الهوالك (قص 3 مم).</div>
+ <div style="display:flex;gap:8px;justify-content:center;padding:8px"><button id="wGen" class="uy" style="min-height:40px;padding:6px 16px;border-radius:10px">تحديث ورقة الورشة</button><button id="wPng" style="min-height:40px;padding:6px 16px;border-radius:10px">تنزيل صورة</button><button id="wPdf" style="min-height:40px;padding:6px 16px;border-radius:10px">تنزيل PDF</button></div>
+</div>
+<div id="more" hidden>
+ <button id="bRoom">الغرفة</button>
+ <button id="bPdf">PDF</button>
+ <button id="bPng">صورة</button>
+ <button id="bJson">JSON</button>
+ <button id="bFit">ظبط الشاشة</button>
+</div>
+<div id="bar">
+ <button class="y" id="bAdd" style="font-weight:900">＋ وحدة</button>
+ <select id="sel" title="الوحدة المختارة"></select>
+ <button id="bDup">⧉ نسخ</button>
+ <button id="bDel">🗑 حذف</button>
+ <button id="bRot">↻ دوّر</button>
+ <button id="bGen" style="white-space:nowrap;flex:0 0 auto">المسقط</button>
+ <button id="bMore" style="font-weight:900">⋯</button>
+</div>
+<div id="toast"><b></b></div>
+<script>
+const LIB=[
+ {g:'وحدات أرضية',items:[
+  {k:'b40',n:'وحدة أرضية 40',kind:'base',w:40,d:60,h:85,doors:1},
+  {k:'b60',n:'وحدة أرضية 60',kind:'base',w:60,d:60,h:85,doors:1},
+  {k:'b80',n:'وحدة أرضية 80',kind:'base',w:80,d:60,h:85,doors:2},
+  {k:'b100',n:'وحدة أرضية 100',kind:'base',w:100,d:60,h:85,doors:2},
+  {k:'dr60',n:'وحدة أدراج 60',kind:'drawer',w:60,d:60,h:85,drawers:3},
+  {k:'dr80',n:'وحدة أدراج 80',kind:'drawer',w:80,d:60,h:85,drawers:3},
+  {k:'dr90',n:'أدراج 4 × 90',kind:'drawer',w:90,d:60,h:85,drawers:4},
+  {k:'cor',n:'ركنة أرضية',kind:'corner',w:90,d:90,h:85,doors:2},
+  {k:'corR',n:'ركنة يمين',kind:'corner',w:90,d:90,h:85,doors:2},
+  {k:'corL',n:'ركنة L',kind:'cornerL',w:100,d:100,h:85,doors:2},
+  {k:'sink80',n:'وحدة حوض 80',kind:'sink',w:80,d:60,h:85,doors:2},
+  {k:'sink120',n:'وحدة حوض 120',kind:'sink',w:120,d:60,h:85,doors:2},
+  {k:'hob60',n:'وحدة بوتاجاز 60',kind:'hob',w:60,d:60,h:85,drawers:1,doors:1},
+  {k:'hob90',n:'وحدة بوتاجاز 90',kind:'hob',w:90,d:60,h:85,drawers:1,doors:2},
+  {k:'wash60',n:'وحدة غسالة ملابس 60',kind:'dw',w:60,d:60,h:85},
+  {k:'dw60',n:'غسالة أطباق 60',kind:'dw',w:60,d:60,h:85},
+  {k:'mic60',n:'وحدة ميكروويف 60',kind:'micro',w:60,d:60,h:85},
+  {k:'fill',n:'سد فراغ (فيلر)',kind:'filler',w:10,d:60,h:85}]},
+ {g:'وحدات علوية',items:[
+  {k:'w30',n:'علوية 30',kind:'wall',w:30,d:32,h:70,e:140,doors:1},
+  {k:'w40',n:'علوية 40',kind:'wall',w:40,d:32,h:70,e:140,doors:1},
+  {k:'w60',n:'علوية 60',kind:'wall',w:60,d:32,h:70,e:140,doors:2},
+  {k:'w80',n:'علوية 80',kind:'wall',w:80,d:32,h:70,e:140,doors:2},
+  {k:'w90',n:'علوية 90',kind:'wall',w:90,d:32,h:70,e:140,doors:2},
+  {k:'wglass',n:'علوية زجاج 60',kind:'wall',w:60,d:32,h:70,e:140,doors:2,glass:1},
+  {k:'wlift',n:'علوية فتح لفوق 60',kind:'wall',w:60,d:34,h:45,e:150,doors:1},
+  {k:'wcor',n:'علوية ركنة',kind:'wallcorner',w:60,d:60,h:70,e:140,doors:2},
+  {k:'hood',n:'شفاط 60',kind:'hood',w:60,d:50,h:20,e:150}]},
+ {g:'وحدات طويلة وأجهزة',items:[
+  {k:'tall40',n:'دولاب طويل 40',kind:'tall',w:40,d:60,h:210,doors:1,rows:2},
+  {k:'tall60',n:'دولاب طويل 60',kind:'tall',w:60,d:60,h:210,doors:2,rows:2},
+  {k:'oven',n:'دولاب فرن 60',kind:'oven',w:60,d:60,h:210},
+  {k:'fr70',n:'تلاجة 70',kind:'fridge',w:70,d:70,h:180},
+  {k:'fr90',n:'تلاجة جانبين 90',kind:'fridge',w:90,d:75,h:180},
+  {k:'isl',n:'جزيرة 120',kind:'island',w:120,d:70,h:90,doors:2},
+  {k:'isl2',n:'جزيرة 180',kind:'island',w:180,d:90,h:90,doors:4}]},
+ {g:'إكسسوارات',items:[
+  {k:'shl60',n:'رف مفتوح 60',kind:'shelf',w:60,d:30,h:5,e:150},
+  {k:'shl80',n:'رف مفتوح 80',kind:'shelf',w:80,d:30,h:5,e:150},
+  {k:'shl100',n:'رف مفتوح 100',kind:'shelf',w:100,d:30,h:5,e:150},
+  {k:'duct',n:'مدخنة شفاط',kind:'duct',w:30,d:26,h:70,e:170},
+  {k:'spice',n:'رف توابل',kind:'spice',w:40,d:16,h:30,e:120},
+  {k:'rail90',n:'سكة تعليق 90',kind:'rail',w:90,d:12,h:6,e:130},
+  {k:'rail60',n:'سكة تعليق 60',kind:'rail',w:60,d:12,h:6,e:130}]},
+ {g:'شبابيك ألوميتال',items:[
+  {k:'ws2',n:'سحاب ضلفتين',kind:'window',style:'slide2',w:120,d:9,h:120,e:90},
+  {k:'ws3',n:'سحاب 3 ضلف',kind:'window',style:'slide3',w:180,d:9,h:120,e:90},
+  {k:'wc1',n:'مفصلي ضلفة',kind:'window',style:'cas1',w:60,d:9,h:120,e:90},
+  {k:'wc2',n:'مفصلي ضلفتين',kind:'window',style:'cas2',w:120,d:9,h:120,e:90},
+  {k:'wfx',n:'ثابت (فيكس)',kind:'window',style:'fixed',w:120,d:9,h:120,e:90},
+  {k:'wtilt',n:'قلب علوي',kind:'window',style:'tilt',w:60,d:9,h:60,e:160},
+  {k:'wbal',n:'باب شرفة سحاب',kind:'window',style:'balcony',w:180,d:9,h:220,e:0},
+  {k:'opn',n:'فتحة على الحيطة (بدون ضلفة)',kind:'opening',style:'open',w:90,d:9,h:210,e:0},
+  {k:'wmesh',n:'شباك بسلك',kind:'window',style:'mesh',w:120,d:9,h:120,e:90},
+  {k:'wsmall',n:'شباك حمام 60×60',kind:'window',style:'small',w:60,d:9,h:60,e:150}]},
+ {g:'أبواب ألوميتال',items:[
+  {k:'d1',n:'باب فردي',kind:'door',style:'single',w:90,d:9,h:210,e:0},
+  {k:'d2',n:'باب مزدوج',kind:'door',style:'double',w:160,d:9,h:210,e:0},
+  {k:'dslide',n:'باب سحاب',kind:'door',style:'slide',w:120,d:9,h:210,e:0},
+  {k:'dmesh',n:'باب بسلك',kind:'door',style:'mesh',w:100,d:9,h:210,e:0},
+  {k:'dglass',n:'باب زجاج',kind:'door',style:'glass',w:90,d:9,h:210,e:0},
+  {k:'dbath',n:'باب حمام',kind:'door',style:'bath',w:70,d:9,h:200,e:0}]}
+];
+const FAV=[
+ {code:'RAL 9016',name:'أبيض مرور',hex:'#F1F1EA'},
+ {code:'RAL 9006',name:'ألومنيوم فضي',hex:'#A5A8A6'},
+ {code:'RAL 9007',name:'رمادي ألومنيوم',hex:'#8F8F8C'},
+ {code:'RAL 7016',name:'رمادي أنثراسيت',hex:'#383E42'},
+ {code:'RAL 7021',name:'رمادي غامق',hex:'#2F3234'},
+ {code:'RAL 7035',name:'رمادي فاتح',hex:'#C5C7C4'},
+ {code:'RAL 9005',name:'أسود عميق',hex:'#0E0E10'},
+ {code:'RAL 8017',name:'بني شوكولاتة',hex:'#442F29'},
+ {code:'RAL 1015',name:'عاجي فاتح',hex:'#E6D2B5'},
+ {code:'RAL 1013',name:'أبيض صدفي',hex:'#E3D9C6'},
+ {code:'RAL 1035',name:'بيج بيرلا',hex:'#908370'},
+ {code:'RAL 3003',name:'أحمر ياقوتي',hex:'#9B111E'},
+ {code:'RAL 5010',name:'أزرق جنتيانا',hex:'#004F7C'},
+ {code:'RAL 6005',name:'أخضر طحلبي',hex:'#114232'}
+];
+const WOODS=[
+ {code:'WOOD OAK',name:'أرو فاتح',hex:'#C8A268',wood:1},
+ {code:'WOOD OAK D',name:'أرو غامق',hex:'#A97C46',wood:1},
+ {code:'WOOD BEECH',name:'بنك',hex:'#D2B48C',wood:1},
+ {code:'WOOD ZAN',name:'زان',hex:'#8B5E34',wood:1},
+ {code:'WOOD MAHOG',name:'ماهوجني',hex:'#6B3A2A',wood:1},
+ {code:'WOOD WHITE',name:'أبيض خشبي',hex:'#EFE9DC',wood:1},
+ {code:'WOOD GREY',name:'رمادي خشبي',hex:'#8C8A83',wood:1},
+ {code:'WOOD WALNUT',name:'جوز',hex:'#5A3E2B',wood:1},
+ {code:'WOOD WENGE',name:'ونج',hex:'#3E2C22',wood:1},
+ {code:'WOOD TEAK',name:'تيك',hex:'#9C6B3F',wood:1}
+];
+const RAL=[{"code": "RAL 1000", "name": "Green beige", "hex": "#CDBA88"}, {"code": "RAL 1001", "name": "Beige", "hex": "#D0B084"}, {"code": "RAL 1002", "name": "Sand yellow", "hex": "#D2AA6D"}, {"code": "RAL 1003", "name": "Signal yellow", "hex": "#F9A800"}, {"code": "RAL 1004", "name": "Golden yellow", "hex": "#E49E00"}, {"code": "RAL 1005", "name": "Honey yellow", "hex": "#CB8E00"}, {"code": "RAL 1006", "name": "Maize yellow", "hex": "#E29000"}, {"code": "RAL 1007", "name": "Daffodil yellow", "hex": "#E88C00"}, {"code": "RAL 1011", "name": "Brown beige", "hex": "#AF804F"}, {"code": "RAL 1012", "name": "Lemon yellow", "hex": "#DDAF27"}, {"code": "RAL 1013", "name": "Oyster white", "hex": "#E3D9C6"}, {"code": "RAL 1014", "name": "Ivory", "hex": "#DDC49A"}, {"code": "RAL 1015", "name": "Light ivory", "hex": "#E6D2B5"}, {"code": "RAL 1016", "name": "Sulfur yellow", "hex": "#F1DD38"}, {"code": "RAL 1017", "name": "Saffron yellow", "hex": "#F6A950"}, {"code": "RAL 1018", "name": "Zinc yellow", "hex": "#FACA30"}, {"code": "RAL 1019", "name": "Grey beige", "hex": "#A48F7A"}, {"code": "RAL 1020", "name": "Olive yellow", "hex": "#A08F65"}, {"code": "RAL 1021", "name": "Colza yellow", "hex": "#F6B600"}, {"code": "RAL 1023", "name": "Traffic yellow", "hex": "#F7B500"}, {"code": "RAL 1024", "name": "Ochre yellow", "hex": "#BA8F4C"}, {"code": "RAL 1026", "name": "Luminous yellow", "hex": "#FFFF00"}, {"code": "RAL 1027", "name": "Curry", "hex": "#A77F0E"}, {"code": "RAL 1028", "name": "Melon yellow", "hex": "#FF9B00"}, {"code": "RAL 1032", "name": "Broom yellow", "hex": "#E2A300"}, {"code": "RAL 1033", "name": "Dahlia yellow", "hex": "#F99A1C"}, {"code": "RAL 1034", "name": "Pastel yellow", "hex": "#EB9C52"}, {"code": "RAL 1035", "name": "Pearl beige", "hex": "#908370"}, {"code": "RAL 1036", "name": "Pearl gold", "hex": "#80643F"}, {"code": "RAL 1037", "name": "Sun yellow", "hex": "#F09200"}, {"code": "RAL 2000", "name": "Yellow orange", "hex": "#D56F00"}, {"code": "RAL 2001", "name": "Red orange", "hex": "#B6481C"}, {"code": "RAL 2002", "name": "Vermilion", "hex": "#BC3823"}, {"code": "RAL 2003", "name": "Pastel orange", "hex": "#F17829"}, {"code": "RAL 2004", "name": "Pure orange", "hex": "#DE5306"}, {"code": "RAL 2005", "name": "Luminous orange", "hex": "#FF4B11"}, {"code": "RAL 2007", "name": "Luminous bright orange", "hex": "#FFB700"}, {"code": "RAL 2008", "name": "Bright red orange", "hex": "#E86B22"}, {"code": "RAL 2009", "name": "Traffic orange", "hex": "#DA530A"}, {"code": "RAL 2010", "name": "Signal orange", "hex": "#CC5D29"}, {"code": "RAL 2011", "name": "Deep orange", "hex": "#DD6E0F"}, {"code": "RAL 2012", "name": "Salmon orange", "hex": "#D1654E"}, {"code": "RAL 2013", "name": "Pearl orange", "hex": "#8F3E26"}, {"code": "RAL 2017", "name": "RAL orange", "hex": "#FA4402"}, {"code": "RAL 3000", "name": "Flame red", "hex": "#A42821"}, {"code": "RAL 3001", "name": "Signal red", "hex": "#982323"}, {"code": "RAL 3002", "name": "Carmine red", "hex": "#982222"}, {"code": "RAL 3003", "name": "Ruby red", "hex": "#841922"}, {"code": "RAL 3004", "name": "Purple red", "hex": "#691B23"}, {"code": "RAL 3005", "name": "Wine red", "hex": "#58181F"}, {"code": "RAL 3007", "name": "Black red", "hex": "#3D2022"}, {"code": "RAL 3009", "name": "Oxide red", "hex": "#663029"}, {"code": "RAL 3011", "name": "Brown red", "hex": "#772424"}, {"code": "RAL 3012", "name": "Beige red", "hex": "#C2856D"}, {"code": "RAL 3013", "name": "Tomato red", "hex": "#952E25"}, {"code": "RAL 3014", "name": "Antique pink", "hex": "#C97375"}, {"code": "RAL 3015", "name": "Light pink", "hex": "#D7A0A6"}, {"code": "RAL 3016", "name": "Coral red", "hex": "#A43C30"}, {"code": "RAL 3017", "name": "Rose", "hex": "#C8545D"}, {"code": "RAL 3018", "name": "Strawberry red", "hex": "#C43E4A"}, {"code": "RAL 3020", "name": "Traffic red", "hex": "#B81D13"}, {"code": "RAL 3022", "name": "Salmon pink", "hex": "#CC6955"}, {"code": "RAL 3024", "name": "Luminous red", "hex": "#FF2A24"}, {"code": "RAL 3026", "name": "Luminous bright red", "hex": "#FF2620"}, {"code": "RAL 3027", "name": "Raspberry red", "hex": "#A9263D"}, {"code": "RAL 3028", "name": "Pure red", "hex": "#C92B26"}, {"code": "RAL 3031", "name": "Orient red", "hex": "#A43338"}, {"code": "RAL 3032", "name": "Pearl ruby red", "hex": "#6E1C24"}, {"code": "RAL 3033", "name": "Pearl pink", "hex": "#A2392E"}, {"code": "RAL 4001", "name": "Red lilac", "hex": "#836083"}, {"code": "RAL 4002", "name": "Red violet", "hex": "#8C3C4B"}, {"code": "RAL 4003", "name": "Heather violet", "hex": "#C4608C"}, {"code": "RAL 4004", "name": "Claret violet", "hex": "#641D39"}, {"code": "RAL 4005", "name": "Blue lilac", "hex": "#7B679A"}, {"code": "RAL 4006", "name": "Traffic purple", "hex": "#913073"}, {"code": "RAL 4007", "name": "Purple violet", "hex": "#47243C"}, {"code": "RAL 4008", "name": "Signal violet", "hex": "#874B83"}, {"code": "RAL 4009", "name": "Pastel violet", "hex": "#9D8592"}, {"code": "RAL 4010", "name": "Telemagenta", "hex": "#BB3E77"}, {"code": "RAL 4011", "name": "Pearl violet", "hex": "#716287"}, {"code": "RAL 4012", "name": "Pearl blackberry", "hex": "#6D6B7F"}, {"code": "RAL 5000", "name": "Violet blue", "hex": "#384E6F"}, {"code": "RAL 5001", "name": "Green blue", "hex": "#1D4C64"}, {"code": "RAL 5002", "name": "Ultramarine blue", "hex": "#00387A"}, {"code": "RAL 5003", "name": "Sapphire blue", "hex": "#263855"}, {"code": "RAL 5004", "name": "Black blue", "hex": "#1A1E28"}, {"code": "RAL 5005", "name": "Signal blue", "hex": "#005187"}, {"code": "RAL 5007", "name": "Brilliant blue", "hex": "#426A8C"}, {"code": "RAL 5008", "name": "Grey blue", "hex": "#2D3A44"}, {"code": "RAL 5009", "name": "Azure blue", "hex": "#2D5E78"}, {"code": "RAL 5010", "name": "Gentian blue", "hex": "#004E7C"}, {"code": "RAL 5011", "name": "Steel blue", "hex": "#1E2B3D"}, {"code": "RAL 5012", "name": "Light blue", "hex": "#2E88B6"}, {"code": "RAL 5013", "name": "Cobalt blue", "hex": "#223053"}, {"code": "RAL 5014", "name": "Pigeon blue", "hex": "#687C96"}, {"code": "RAL 5015", "name": "Sky blue", "hex": "#0B7BB0"}, {"code": "RAL 5017", "name": "Traffic blue", "hex": "#005A8C"}, {"code": "RAL 5018", "name": "Turquoise blue", "hex": "#1B8B8C"}, {"code": "RAL 5019", "name": "Capri blue", "hex": "#0F5D84"}, {"code": "RAL 5020", "name": "Ocean blue", "hex": "#00414B"}, {"code": "RAL 5021", "name": "Water blue", "hex": "#007577"}, {"code": "RAL 5022", "name": "Night blue", "hex": "#2B2C5A"}, {"code": "RAL 5023", "name": "Distant blue", "hex": "#4A688D"}, {"code": "RAL 5024", "name": "Pastel blue", "hex": "#6792AC"}, {"code": "RAL 5025", "name": "Pearl gentian blue", "hex": "#2C697C"}, {"code": "RAL 5026", "name": "Pearl night blue", "hex": "#1B2F52"}, {"code": "RAL 6000", "name": "Patina green", "hex": "#3B7460"}, {"code": "RAL 6001", "name": "Emerald green", "hex": "#316834"}, {"code": "RAL 6002", "name": "Leaf green", "hex": "#2D5A27"}, {"code": "RAL 6003", "name": "Olive green", "hex": "#4E533B"}, {"code": "RAL 6004", "name": "Blue green", "hex": "#084442"}, {"code": "RAL 6005", "name": "Moss green", "hex": "#114232"}, {"code": "RAL 6006", "name": "Grey olive", "hex": "#3B392E"}, {"code": "RAL 6007", "name": "Bottle green", "hex": "#2A3222"}, {"code": "RAL 6008", "name": "Brown green", "hex": "#36342A"}, {"code": "RAL 6009", "name": "Fir green", "hex": "#27362A"}, {"code": "RAL 6010", "name": "Grass green", "hex": "#486F38"}, {"code": "RAL 6011", "name": "Reseda green", "hex": "#697D58"}, {"code": "RAL 6012", "name": "Black green", "hex": "#303D3A"}, {"code": "RAL 6013", "name": "Reed green", "hex": "#7A765A"}, {"code": "RAL 6014", "name": "Yellow olive", "hex": "#464135"}, {"code": "RAL 6015", "name": "Black olive", "hex": "#3C3D36"}, {"code": "RAL 6016", "name": "Turquoise green", "hex": "#006A4C"}, {"code": "RAL 6017", "name": "May green", "hex": "#53803F"}, {"code": "RAL 6018", "name": "Yellow green", "hex": "#599A39"}, {"code": "RAL 6019", "name": "Pastel green", "hex": "#B7CEAC"}, {"code": "RAL 6020", "name": "Chrome green", "hex": "#36422F"}, {"code": "RAL 6021", "name": "Pale green", "hex": "#879A77"}, {"code": "RAL 6022", "name": "Olive drab", "hex": "#393327"}, {"code": "RAL 6024", "name": "Traffic green", "hex": "#008450"}, {"code": "RAL 6025", "name": "Fern green", "hex": "#5A6E3B"}, {"code": "RAL 6026", "name": "Opal green", "hex": "#005F4E"}, {"code": "RAL 6027", "name": "Light green", "hex": "#80BAB5"}, {"code": "RAL 6028", "name": "Pine green", "hex": "#305442"}, {"code": "RAL 6029", "name": "Mint green", "hex": "#00703C"}, {"code": "RAL 6032", "name": "Signal green", "hex": "#1C8051"}, {"code": "RAL 6033", "name": "Mint turquoise", "hex": "#48877F"}, {"code": "RAL 6034", "name": "Pastel turquoise", "hex": "#7CADAC"}, {"code": "RAL 6035", "name": "Pearl green", "hex": "#134D24"}, {"code": "RAL 6036", "name": "Pearl opal green", "hex": "#07584B"}, {"code": "RAL 6037", "name": "Pure green", "hex": "#008C27"}, {"code": "RAL 6038", "name": "Luminous green", "hex": "#00B612"}, {"code": "RAL 7000", "name": "Squirrel grey", "hex": "#7B888E"}, {"code": "RAL 7001", "name": "Silver grey", "hex": "#8E969D"}, {"code": "RAL 7002", "name": "Olive grey", "hex": "#7F7863"}, {"code": "RAL 7003", "name": "Moss grey", "hex": "#787769"}, {"code": "RAL 7004", "name": "Signal grey", "hex": "#9B9B9B"}, {"code": "RAL 7005", "name": "Mouse grey", "hex": "#6B6E6B"}, {"code": "RAL 7006", "name": "Beige grey", "hex": "#756A5E"}, {"code": "RAL 7008", "name": "Khaki grey", "hex": "#725F3C"}, {"code": "RAL 7009", "name": "Green grey", "hex": "#5C6058"}, {"code": "RAL 7010", "name": "Tarpaulin grey", "hex": "#585C56"}, {"code": "RAL 7011", "name": "Iron grey", "hex": "#53595D"}, {"code": "RAL 7012", "name": "Basalt grey", "hex": "#585D5E"}, {"code": "RAL 7013", "name": "Brown grey", "hex": "#565044"}, {"code": "RAL 7015", "name": "Slate grey", "hex": "#505359"}, {"code": "RAL 7016", "name": "Anthracite grey", "hex": "#383E42"}, {"code": "RAL 7021", "name": "Black grey", "hex": "#303234"}, {"code": "RAL 7022", "name": "Umbra grey", "hex": "#4C4A44"}, {"code": "RAL 7023", "name": "Concrete grey", "hex": "#7F8076"}, {"code": "RAL 7024", "name": "Graphite grey", "hex": "#46494F"}, {"code": "RAL 7026", "name": "Granite grey", "hex": "#384345"}, {"code": "RAL 7030", "name": "Stone grey", "hex": "#918E85"}, {"code": "RAL 7031", "name": "Blue grey", "hex": "#5D686D"}, {"code": "RAL 7032", "name": "Pebble grey", "hex": "#B4B0A1"}, {"code": "RAL 7033", "name": "Cement grey", "hex": "#7E8274"}, {"code": "RAL 7034", "name": "Yellow grey", "hex": "#90886F"}, {"code": "RAL 7035", "name": "Light grey", "hex": "#C5C7C4"}, {"code": "RAL 7036", "name": "Platinum grey", "hex": "#979392"}, {"code": "RAL 7037", "name": "Dusty grey", "hex": "#7A7B7A"}, {"code": "RAL 7038", "name": "Agate grey", "hex": "#AFB1A9"}, {"code": "RAL 7039", "name": "Quartz grey", "hex": "#6A665E"}, {"code": "RAL 7040", "name": "Window grey", "hex": "#989EA1"}, {"code": "RAL 7042", "name": "Traffic grey A", "hex": "#8E9291"}, {"code": "RAL 7043", "name": "Traffic grey B", "hex": "#4F5250"}, {"code": "RAL 7044", "name": "Silk grey", "hex": "#B6B3A8"}, {"code": "RAL 7045", "name": "Telegrey 1", "hex": "#8E9295"}, {"code": "RAL 7046", "name": "Telegrey 2", "hex": "#7F868A"}, {"code": "RAL 7047", "name": "Telegrey 4", "hex": "#C8C8C7"}, {"code": "RAL 7048", "name": "Pearl mouse grey", "hex": "#807B73"}, {"code": "RAL 8000", "name": "Green brown", "hex": "#866A3E"}, {"code": "RAL 8001", "name": "Ochre brown", "hex": "#99632B"}, {"code": "RAL 8002", "name": "Signal brown", "hex": "#774D3E"}, {"code": "RAL 8003", "name": "Clay brown", "hex": "#7C4B27"}, {"code": "RAL 8004", "name": "Copper brown", "hex": "#8A4931"}, {"code": "RAL 8007", "name": "Fawn brown", "hex": "#6D462B"}, {"code": "RAL 8008", "name": "Olive brown", "hex": "#6F4A25"}, {"code": "RAL 8011", "name": "Nut brown", "hex": "#583827"}, {"code": "RAL 8012", "name": "Red brown", "hex": "#64332B"}, {"code": "RAL 8014", "name": "Sepia brown", "hex": "#483526"}, {"code": "RAL 8015", "name": "Chestnut brown", "hex": "#5D2F27"}, {"code": "RAL 8016", "name": "Mahogany brown", "hex": "#4B2B20"}, {"code": "RAL 8017", "name": "Chocolate brown", "hex": "#432F29"}, {"code": "RAL 8019", "name": "Grey brown", "hex": "#3D3635"}, {"code": "RAL 8022", "name": "Black brown", "hex": "#1A1719"}, {"code": "RAL 8023", "name": "Orange brown", "hex": "#A05729"}, {"code": "RAL 8024", "name": "Beige brown", "hex": "#765038"}, {"code": "RAL 8025", "name": "Pale brown", "hex": "#735847"}, {"code": "RAL 8028", "name": "Terra brown", "hex": "#4F3A2A"}, {"code": "RAL 8029", "name": "Pearl copper", "hex": "#7D4031"}, {"code": "RAL 9001", "name": "Cream", "hex": "#E9E0D2"}, {"code": "RAL 9002", "name": "Grey white", "hex": "#D7D5CB"}, {"code": "RAL 9003", "name": "Signal white", "hex": "#ECECE7"}, {"code": "RAL 9004", "name": "Signal black", "hex": "#2B2B2C"}, {"code": "RAL 9005", "name": "Jet black", "hex": "#0E0E10"}, {"code": "RAL 9006", "name": "White aluminium", "hex": "#A1A1A0"}, {"code": "RAL 9007", "name": "Grey aluminium", "hex": "#878581"}, {"code": "RAL 9010", "name": "Pure white", "hex": "#F1ECE1"}, {"code": "RAL 9011", "name": "Graphite black", "hex": "#27292B"}, {"code": "RAL 9012", "name": "Cleanroom white", "hex": "#FFFDE6"}, {"code": "RAL 9016", "name": "Traffic white", "hex": "#F1F0EA"}, {"code": "RAL 9017", "name": "Traffic black", "hex": "#2A292A"}, {"code": "RAL 9018", "name": "Papyrus white", "hex": "#C8CBC4"}, {"code": "RAL 9022", "name": "Pearl light grey", "hex": "#858583"}, {"code": "RAL 9023", "name": "Pearl dark grey", "hex": "#797B7A"}];
+const SEED={"room":{"w":380,"d":320,"h":265},"units":[{"id":1,"key":"oven","name":"دولاب فرن 60","kind":"oven","style":"","w":60,"d":60,"h":210,"e":0,"glass":0,"rot":0,"x":30,"y":31,"wood":0},{"id":2,"key":"dr60","name":"وحدة أدراج 60","kind":"drawer","style":"","w":60,"d":60,"h":85,"e":0,"drawers":3,"glass":0,"rot":0,"x":90,"y":31,"wood":0},{"id":3,"key":"sink120","name":"وحدة حوض 120","kind":"sink","style":"","w":120,"d":60,"h":85,"e":0,"doors":2,"glass":0,"rot":0,"x":180,"y":31,"wood":0},{"id":4,"key":"hob60","name":"وحدة بوتاجاز 60","kind":"hob","style":"","w":60,"d":60,"h":85,"e":0,"doors":1,"drawers":1,"glass":0,"rot":0,"x":270,"y":31,"wood":0},{"id":5,"key":"dr80","name":"وحدة أدراج 80","kind":"drawer","style":"","w":80,"d":60,"h":85,"e":0,"drawers":3,"glass":0,"rot":0,"x":340,"y":31,"wood":0},{"id":6,"key":"w60","name":"علوية 60","kind":"wall","style":"","w":60,"d":32,"h":70,"e":145,"doors":2,"glass":0,"rot":0,"x":90,"y":17,"wood":0},{"id":7,"key":"hood","name":"شفاط 60","kind":"hood","style":"","w":60,"d":50,"h":20,"e":150,"glass":0,"rot":0,"x":270,"y":26,"wood":0},{"id":8,"key":"w80","name":"علوية 80","kind":"wall","style":"","w":80,"d":32,"h":70,"e":145,"doors":2,"glass":0,"rot":0,"x":340,"y":17,"wood":0},{"id":9,"key":"ws2","name":"سحاب ضلفتين","kind":"window","style":"slide2","w":110,"d":9,"h":125,"e":95,"glass":0,"rot":0,"x":180,"y":4.5,"wood":0,"col":"#3A3E42"},{"id":10,"key":"spice","name":"رف توابل","kind":"spice","style":"","w":40,"d":16,"h":30,"e":120,"glass":0,"rot":0,"x":270,"y":9,"wood":0},{"id":11,"key":"d1","name":"باب فردي","kind":"door","style":"single","w":90,"d":9,"h":210,"e":0,"glass":0,"rot":90,"x":4.5,"y":215,"wood":0,"col":"#3A3E42"},{"id":12,"key":"fr90","name":"تلاجة جانبين 90","kind":"fridge","style":"","w":90,"d":75,"h":180,"e":0,"glass":0,"rot":270,"x":342.5,"y":245,"wood":0,"col":"#9EA3A8"},{"id":13,"key":"isl","name":"جزيرة 120","kind":"island","style":"","w":120,"d":70,"h":90,"e":0,"doors":2,"glass":0,"rot":0,"x":190,"y":190,"wood":0,"ccol":"#2E2E2E"}],"nid":14,"def":{"front":"#F2EDE2","counter":"#2E2E2E","floor":"#E9E4D8","wall":"#F6F4EE","frame":"#A5A8A6","mode":"mdf","aluPanel":"#FFFFFF","tex":"marble","glassHex":"#DFF0F7","glassKind":"clear","ledOn":1,"spots":1,"cove":1,"pendants":0,"daylight":1,"bright":1},"snap":true,"shadow":true,"grid":true,"quality":false,"dims":0};
+const S=JSON.parse(JSON.stringify(SEED));
+S.def=S.def||{};S.def.front=S.def.front||'#F2EDE2';S.def.counter=S.def.counter||'#2E2E2E';
+try{const _p=localStorage.getItem('kp_project_v1');if(_p){const o=JSON.parse(_p);if(o&&o.units&&o.units.length){S.room=o.room||S.room;S.units=o.units;S.def=Object.assign(S.def,o.def||{})}}}catch(e){}
+let _sT;function saveSoon(){clearTimeout(_sT);_sT=setTimeout(()=>{try{localStorage.setItem('kp_project_v1',JSON.stringify({room:S.room,units:S.units,def:S.def}))}catch(e){}},350)}
+function halfOf(u){const r=((u.rot||0)%360+360)%360;return (r===90||r===270)?{hx:u.d/2,hy:u.w/2}:{hx:u.w/2,hy:u.d/2}}
+let tT;
+function toast(m){const b=document.querySelector('#toast b');b.textContent=m;b.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>b.classList.remove('on'),2200)}
+/* ---------------- ورقة المسقط التنفيذي: مسقط أفقي بالأبعاد + ٤ واجهات، كلها من بيانات المشروع ---------------- */
+(function(){
+ const WA='201204433469';
+ const F='"Noto Sans Arabic",Tahoma,Arial,sans-serif';
+ const INK='#141310',DIM='#3a3833',GREY='#6b675c',GOLD='#f5c21b',PAPER='#ffffff',LIGHT='#f2efe6';
+ const SW=2000,SH=1250;
+ let REG={};
+
+ function half(u){return halfOf(u)}
+ function bbox(u){const h=half(u);return{x1:u.x-h.hx,x2:u.x+h.hx,y1:u.y-h.hy,y2:u.y+h.hy}}
+ function wallOf(u){
+  const r=S.room,b=bbox(u);
+  const c=[['A',b.y1],['B',r.d-b.y2],['C',b.x1],['D',r.w-b.x2]];
+  c.sort((p,q)=>p[1]-q[1]);
+  return c[0][1]<=5?c[0][0]:null;
+ }
+ const WNAME={A:'الحيطة الشمالية',B:'الحيطة الجنوبية',C:'الحيطة الغربية',D:'الحيطة الشرقية'};
+
+ function index(){
+  const rows=[];
+  ['A','B','C','D'].forEach(w=>{
+   const list=S.units.filter(u=>wallOf(u)===w);
+   list.sort((a,b)=>{
+    const A=bbox(a),B=bbox(b);
+    return (w==='A'||w==='B')?(A.x1-B.x1):(A.y1-B.y1);
+   });
+   list.forEach(u=>{
+    const b=bbox(u);
+    const a0=(w==='A'||w==='B')?b.x1:b.y1, a1=(w==='A'||w==='B')?b.x2:b.y2;
+    rows.push({u:u,wall:w,a0:a0,a1:a1});
+   });
+  });
+  // units not on a wall (islands) get the next numbers
+  S.units.filter(u=>!wallOf(u)).forEach(u=>{rows.push({u:u,wall:null,a0:0,a1:0})});
+  rows.forEach((r,i)=>r.n=i+1);
+  return rows;
+ }
+
+ function fit(g,txt,maxw,fs){
+  let s=fs;
+  g.font='600 '+s+'px '+F;
+  while(g.measureText(txt).width>maxw-4&&s>9){s--;g.font='600 '+s+'px '+F}
+  return g.measureText(txt).width<=maxw-4;
+ }
+ function dimH(g,x1,x2,y,label,fs){
+  g.save();g.strokeStyle=DIM;g.lineWidth=1.1;
+  g.beginPath();g.moveTo(x1,y);g.lineTo(x2,y);g.stroke();
+  [x1,x2].forEach(x=>{g.beginPath();g.moveTo(x-4,y+4);g.lineTo(x+4,y-4);g.stroke()});
+  const w=Math.abs(x2-x1),mx=(x1+x2)/2;
+  if(label&&w>13){
+   g.fillStyle=INK;g.textAlign='center';
+   let vert=false;fit(g,label,w,fs||20)||(vert=true);
+   const key='h'+Math.round(y);const reg=REG[key]||(REG[key]=[]);
+   let size=vert?Math.min(15,fs||20):(fs||20),drawn=false;
+   for(;size>=9;size-=2){
+    g.font='600 '+size+'px '+F;
+    const tw=vert?size+3:g.measureText(label).width;
+    const x0=mx-tw/2,x1b=mx+tw/2;
+    if(!reg.some(iv=>x1b>iv[0]-2&&x0<iv[1]+2)){
+     reg.push([x0,x1b]);
+     if(vert){g.save();g.translate(mx,y-5);g.rotate(-Math.PI/2);g.textBaseline='bottom';g.fillText(label,0,0);g.restore()}
+     else{g.textBaseline='bottom';g.fillText(label,mx,y-5)}
+     drawn=true;break;
+    }
+   }
+  }
+  g.restore();
+ }
+ function dimV(g,y1,y2,x,label,fs){
+  g.save();g.strokeStyle=DIM;g.lineWidth=1.1;
+  g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.stroke();
+  [y1,y2].forEach(y=>{g.beginPath();g.moveTo(x-4,y+4);g.lineTo(x+4,y-4);g.stroke()});
+  const h=Math.abs(y2-y1),my=(y1+y2)/2;
+  if(label&&h>13){
+   g.fillStyle=INK;
+   const key='v'+Math.round(x);const reg=REG[key]||(REG[key]=[]);
+   let size=fs||20;
+   for(;size>=9;size-=2){
+    g.font='600 '+size+'px '+F;
+    const th=Math.min(g.measureText(label).width,h);
+    const a0=my-th/2,a1=my+th/2;
+    if(!reg.some(iv=>a1>iv[0]-2&&a0<iv[1]+2)){
+     reg.push([a0,a1]);
+     g.save();g.translate(x-6,my);g.rotate(-Math.PI/2);g.textAlign='center';
+     if(fit(g,label,h,size)){g.textBaseline='bottom';g.fillText(label,0,0)}
+     else{g.textBaseline='middle';g.textAlign='right';g.fillText(label,-2,0)}
+     g.restore();break;
+    }
+   }
+  }
+  g.restore();
+ }
+ /* سلاسل من غير تكرار: الوحدة العلوية فوق الأرضية بتدي نفس البُعد */
+ function segs(list){
+  const seen={},out=[];
+  list.forEach(rw=>{
+   const k=Math.round(rw.a0)+'|'+Math.round(rw.a1);
+   if(seen[k])return;seen[k]=1;out.push(rw);
+  });
+  return out;
+ }
+ function ext(g,x1,y1,x2,y2){g.save();g.strokeStyle='#b9b4a6';g.lineWidth=.9;g.setLineDash([]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.restore()}
+ function num(g,x,y,n){
+  g.save();g.fillStyle=GOLD;g.beginPath();g.arc(x,y,15,0,7);g.fill();g.strokeStyle='#141310';g.lineWidth=1.4;g.stroke();
+  g.fillStyle='#141310';g.font='800 19px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText(String(n),x,y+1);g.restore();
+ }
+
+ /* ---------- المسقط الأفقي ---------- */
+ function drawPlan(g,X,Y,W,H,rows){
+  const r=S.room,wt=12;
+  const sc=Math.min((W-175)/(r.w+2*wt),(H-175)/(r.d+2*wt));
+  const ox=X+W/2-r.w*sc/2, oy=Y+H/2-r.d*sc/2;
+  const px=x=>ox+x*sc, py=y=>oy+y*sc;
+  // الأرضية والحيطان
+  g.fillStyle='#f7f4ec';g.fillRect(px(0),py(0),r.w*sc,r.d*sc);
+  g.strokeStyle='#141310';g.lineWidth=2.4;g.strokeRect(px(0),py(0),r.w*sc,r.d*sc);
+  g.lineWidth=1.2;g.strokeRect(px(0)-wt*sc,py(0)-wt*sc,r.w*sc+2*wt*sc,r.d*sc+2*wt*sc);
+  g.fillStyle='#e9e5d8';
+  g.fillRect(px(0)-wt*sc,py(0)-wt*sc,r.w*sc+2*wt*sc,wt*sc);
+  g.fillRect(px(0)-wt*sc,py(r.d),r.w*sc+2*wt*sc,wt*sc);
+  g.fillRect(px(0)-wt*sc,py(0),wt*sc,r.d*sc);
+  g.fillRect(px(r.w),py(0),wt*sc,r.d*sc);
+  // فتحات الأبواب والشبابيك: تتقطع من الحيطة وتتعلّم بخط
+  rows.filter(rw=>['window','door','opening'].indexOf(rw.u.kind)>=0).forEach(rw=>{
+   const w=rw.wall,a0=(w==='A'||w==='B')?px(rw.a0):py(rw.a0),a1=(w==='A'||w==='B')?px(rw.a1):py(rw.a1);
+   const L=Math.max(2,Math.abs(a1-a0));
+   g.save();g.fillStyle='#ffffff';
+   if(w==='A')g.fillRect(Math.min(a0,a1),py(0)-wt*sc,L,wt*sc);
+   else if(w==='B')g.fillRect(Math.min(a0,a1),py(r.d),L,wt*sc);
+   else if(w==='C')g.fillRect(px(0)-wt*sc,Math.min(a0,a1),wt*sc,L);
+   else g.fillRect(px(r.w),Math.min(a0,a1),wt*sc,L);
+   g.strokeStyle='#141310';g.lineWidth=1.6;
+   if(w==='A'||w==='B'){const yy=(w==='A')?py(0)-wt*sc:py(r.d);
+    g.beginPath();g.moveTo(a0,yy);g.lineTo(a0,yy+wt*sc);g.moveTo(a1,yy);g.lineTo(a1,yy+wt*sc);
+    g.moveTo(a0,yy+wt*sc*.55);g.lineTo(a1,yy+wt*sc*.55);g.stroke();}
+   else{const xx=(w==='C')?px(0)-wt*sc:px(r.w);
+    g.beginPath();g.moveTo(xx,a0);g.lineTo(xx+wt*sc,a0);g.moveTo(xx,a1);g.lineTo(xx+wt*sc,a1);
+    g.moveTo(xx+wt*sc*.55,a0);g.lineTo(xx+wt*sc*.55,a1);g.stroke();}
+   g.restore();
+  });
+  // شبكة خفيفة كل ٥٠ سم
+  g.save();g.strokeStyle='#00000010';g.lineWidth=1;
+  for(let x=50;x<r.w;x+=50){g.beginPath();g.moveTo(px(x),py(0));g.lineTo(px(x),py(r.d));g.stroke()}
+  for(let y=50;y<r.d;y+=50){g.beginPath();g.moveTo(px(0),py(y));g.lineTo(px(r.w),py(y));g.stroke()}
+  g.restore();
+  // الوحدات
+  const order={base:1,drawer:1,corner:1,cornerL:1,sink:1,hob:1,dw:1,micro:1,island:1,tall:2,oven:2,fridge:2,wall:3,wallcorner:3,hood:3,shelf:3,duct:3,spice:3,rail:3};
+  rows.forEach(rw=>{
+   const u=rw.u,b=bbox(u);
+   const x1=px(b.x1),x2=px(b.x2),y1=py(b.y1),y2=py(b.y2);
+   const wallU=['wall','wallcorner','hood','shelf','duct','spice','rail'].indexOf(u.kind)>=0;
+   const tall=['tall','oven','fridge'].indexOf(u.kind)>=0;
+   g.save();
+   g.lineWidth=1.6;g.strokeStyle='#141310';
+   g.fillStyle=wallU?'#dedacb':(tall?'#e4e0d2':'#ffffff');
+   g.fillRect(x1,y1,x2-x1,y2-y1);
+   g.strokeRect(x1,y1,x2-x1,y2-y1);
+   if(wallU){g.setLineDash([7,5]);g.strokeStyle='#5c5850';g.lineWidth=1.2;g.strokeRect(x1,y1,x2-x1,y2-y1);g.setLineDash([])}
+   if(tall){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.moveTo(x2,y1);g.lineTo(x1,y2);g.lineWidth=1;g.strokeStyle='#8b8677';g.stroke()}
+   // الأجهزة
+   const cx=(x1+x2)/2,cy=(y1+y2)/2,sx=(x2-x1),sy=(y2-y1);
+   if(u.kind==='sink'){g.strokeStyle='#141310';g.lineWidth=1.6;g.strokeRect(cx-sx*.3,cy-sy*.24,sx*.6,sy*.48);g.beginPath();g.arc(cx,cy-sy*.34,Math.min(6,sx*.07),0,7);g.stroke()}
+   if(u.kind==='hob'){g.strokeStyle='#141310';g.lineWidth=1.6;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(o=>{g.beginPath();g.arc(cx+o[0]*sx*.2,cy+o[1]*sy*.2,Math.min(11,Math.min(sx,sy)*.14),0,7);g.stroke()})}
+   if(u.kind==='dw'||u.kind==='oven'){g.strokeStyle='#8b8677';g.lineWidth=1.2;g.strokeRect(x1+4,y1+4,x2-x1-8,y2-y1-8)}
+   // اسم الوحدة لو فيه مساحة
+   const name=(u.name||'').replace(/^\S+\s/,'');
+   if(name&&(x2-x1)>70&&(y2-y1)>40){g.fillStyle=GREY;g.font='500 14px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText(name,cx,cy+(u.kind==='sink'||u.kind==='hob'?sy*.34:0))}
+   g.restore();
+   num(g,x2-17,y1+17,rw.n);
+  });
+  // سلاسل الأبعاد على الأربع جوانب
+  const c1=py(r.d)+wt*sc+30, c2=py(r.d)+wt*sc+66;
+  const t1=py(0)-wt*sc-30, t2=py(0)-wt*sc-66;
+  const l1=px(0)-wt*sc-30, l2=px(0)-wt*sc-66;
+  const r1=px(r.w)+wt*sc+30, r2=px(r.w)+wt*sc+66;
+  // الوحدات على الحيطة الشمالية والجنوبية
+  ['A','B'].forEach(w=>{
+   const list=segs(rows.filter(rw=>rw.wall===w));
+   if(!list.length){const yy=(w==='A')?t2:c2;dimH(g,px(0),px(r.w),yy,String(r.w),22);return}
+   const y=(w==='A')?t1:c1, y2=(w==='A')?t2:c2;
+   list.forEach(rw=>{const a=px(rw.a0),b2=px(rw.a1);ext(g,a,(w==='A')?py(0)-wt*sc:py(r.d)+wt*sc,a,y);ext(g,b2,(w==='A')?py(0)-wt*sc:py(r.d)+wt*sc,b2,y);dimH(g,a,b2,y,String(rw.u.w),18)});
+   ext(g,px(0),(w==='A')?py(0)-wt*sc:py(r.d)+wt*sc,px(0),y2);
+   ext(g,px(r.w),(w==='A')?py(0)-wt*sc:py(r.d)+wt*sc,px(r.w),y2);
+   dimH(g,px(0),px(r.w),y2,String(r.w),22);
+  });
+  ['C','D'].forEach(w=>{
+   const list=segs(rows.filter(rw=>rw.wall===w));
+   if(!list.length){const xx=(w==='C')?l2:r2;dimV(g,py(0),py(r.d),xx,String(r.d),22);return}
+   const x=(w==='C')?l1:r1, x2=(w==='C')?l2:r2;
+   list.forEach(rw=>{const a=py(rw.a0),b2=py(rw.a1);ext(g,(w==='C')?px(0)-wt*sc:px(r.w)+wt*sc,a,x,a);ext(g,(w==='C')?px(0)-wt*sc:px(r.w)+wt*sc,b2,x,b2);dimV(g,a,b2,x,String(rw.u.w),18)});
+   ext(g,(w==='C')?px(0)-wt*sc:px(r.w)+wt*sc,py(0),x2,py(0));
+   ext(g,(w==='C')?px(0)-wt*sc:px(r.w)+wt*sc,py(r.d),x2,py(r.d));
+   dimV(g,py(0),py(r.d),x2,String(r.d),22);
+  });
+  // المسافات بين الوحدات على كل حيطة
+  ['A','B','C','D'].forEach(w=>{
+   const rs=rows.filter(rw=>rw.wall===w).slice().sort((a,b)=>a.a0-b.a0);
+   for(let i=1;i<rs.length;i++){
+    const gap=rs[i].a0-rs[i-1].a1;
+    if(gap<=0.4)continue;
+    if(w==='A'||w==='B'){
+     const y=(w==='A')?py(0)-wt*sc-48:py(r.d)+wt*sc+48;
+     ext(g,px(rs[i-1].a1),(w==='A')?py(0)-wt*sc:py(r.d)+wt*sc,px(rs[i-1].a1),y);
+     ext(g,px(rs[i].a0),(w==='A')?py(0)-wt*sc:py(r.d)+wt*sc,px(rs[i].a0),y);
+     dimH(g,px(rs[i-1].a1),px(rs[i].a0),y,String(Math.round(gap)),15);
+    }else{
+     const x=(w==='C')?px(0)-wt*sc-48:px(r.w)+wt*sc+48;
+     ext(g,(w==='C')?px(0)-wt*sc:px(r.w)+wt*sc,py(rs[i-1].a1),x,py(rs[i-1].a1));
+     ext(g,(w==='C')?px(0)-wt*sc:px(r.w)+wt*sc,py(rs[i].a0),x,py(rs[i].a0));
+     dimV(g,py(rs[i-1].a1),py(rs[i].a0),x,String(Math.round(gap)),15);
+    }
+   }
+  });
+  // عنوان المسقط
+  g.save();g.fillStyle=INK;g.font='800 26px '+F;g.textAlign='right';g.textBaseline='top';
+  g.fillText('مسقط أفقي',X+W,Y-34);g.font='600 17px '+F;g.fillStyle=GREY;g.fillText('(كل المقاسات سم)',X+W-160,Y-32);g.restore();
+ }
+
+ /* ---------- الواجهات ---------- */
+ function drawElev(g,X,Y,W,H,wall,rows){
+  const L=(wall==='A'||wall==='B')?S.room.w:S.room.d, rh=S.room.h;
+  const padL=60,padR=12;
+  const sc=Math.min((W-padL-padR)/L,(H-126)/rh);
+  const baseY=Y+H-36;
+  const x0=X+W-padR;                       // نبدأ من اليمين (اتجاه عربي)
+  const px=a=>x0-a*sc;
+  const py=z=>baseY-z*sc;
+  const list=rows.filter(rw=>rw.wall===wall);
+  // وجه الحيطة
+  g.save();g.fillStyle='#faf8f2';g.fillRect(px(L),py(rh),L*sc,rh*sc);
+  g.strokeStyle='#c9c4b5';g.lineWidth=1;g.strokeRect(px(L),py(rh),L*sc,rh*sc);
+  g.restore();
+  // الأرضية والسقف
+  g.save();
+  g.strokeStyle='#141310';g.lineWidth=2;g.beginPath();g.moveTo(px(0),py(0));g.lineTo(px(L),py(0));g.stroke();
+  g.strokeStyle='#8b8677';g.lineWidth=1;g.setLineDash([8,6]);g.beginPath();g.moveTo(px(0),py(rh));g.lineTo(px(L),py(rh));g.stroke();g.setLineDash([]);
+  g.restore();
+  if(!list.length){
+   g.save();g.fillStyle=GREY;g.font='600 19px '+F;g.textAlign='center';g.fillText('واجهة فاضية',(px(0)+px(L))/2,py(rh/2));g.restore();
+  }
+  list.forEach(rw=>{
+   const u=rw.u,e=u.e||0;
+   const ax1=px(rw.a1),ax2=px(rw.a0);           // معكوس لأن الاتجاه من اليمين
+   const yTop=py(e+u.h),yBot=py(e);
+   const wallU=['wall','wallcorner','hood','shelf','duct','spice','rail'].indexOf(u.kind)>=0;
+   g.save();
+   g.fillStyle=wallU?'#f0ece0':'#ffffff';g.strokeStyle='#141310';g.lineWidth=1.8;
+   g.fillRect(ax1,yTop,ax2-ax1,yBot-yTop);g.strokeRect(ax1,yTop,ax2-ax1,yBot-yTop);
+   // تقسيم الضلف والأدراج
+   const dn=u.doors||0, dr=u.drawers||0;
+   g.strokeStyle='#141310';g.lineWidth=1.2;
+   if(dn>1){for(let i=1;i<dn;i++){const x=ax1+(ax2-ax1)*i/dn;g.beginPath();g.moveTo(x,yTop+2);g.lineTo(x,yBot-2);g.stroke()}}
+   if(dr>0){for(let i=1;i<=dr;i++){const y=yBot-(yBot-yTop)*i/(dr+1);g.beginPath();g.moveTo(ax1+2,y);g.lineTo(ax2-2,y);g.stroke()}}
+   // المقابض
+   if(dn&&(ax2-ax1)>26){g.fillStyle='#141310';const hx=dn>1?ax1+(ax2-ax1)/dn-7:ax2-9;g.fillRect(hx,yTop+(yBot-yTop)*0.45,4,Math.min(26,(yBot-yTop)*0.22))}
+   g.restore();
+   num(g,ax2-16,yTop+16,rw.n);
+   // اسم الجزء لو فيه مساحة
+   const nm=(u.name||'');
+   if(nm&&(ax2-ax1)>86){g.save();g.fillStyle=GREY;g.font='500 14px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText(nm,(ax1+ax2)/2,(yTop+yBot)/2);g.restore()}
+  });
+  // خط سطح العمل فوق وحدات الأرضية
+  const hasBase=list.some(rw=>['base','drawer','sink','hob','dw','micro','corner','cornerL','island'].indexOf(rw.u.kind)>=0);
+  if(hasBase){g.save();g.strokeStyle='#141310';g.lineWidth=1.4;g.beginPath();g.moveTo(px(L),py(90));g.lineTo(px(0),py(90));g.stroke();
+   g.fillStyle=GREY;g.font='600 14px '+F;g.textAlign='left';g.textBaseline='bottom';g.fillText('سطح العمل ٩٠',px(L)+2,py(90)-2);g.restore()}
+  // سلسلة الأبعاد فوق (عرض كل وحدة) + الإجمالي
+  const cy1=py(rh)-30,cy2=baseY+30;
+  segs(list).forEach(rw=>{
+   const a=px(rw.a1),b=px(rw.a0);
+   ext(g,a,py(rh),a,cy1);ext(g,b,py(rh),b,cy1);
+   dimH(g,a,b,cy1,String(rw.u.w),18);
+  });
+  dimH(g,px(L),px(0),cy2,String(L),20);
+  // سلسلة الارتفاعات على الجانب
+  const lv=[0,10,85,90,140,210,rh].filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
+  const vx=px(L)-22;
+  for(let i=0;i<lv.length-1;i++){
+   const a=lv[i],b=lv[i+1];
+   if((b-a)*sc<14)continue;
+   dimV(g,py(b),py(a),vx,String(Math.round(b-a)),17);
+  }
+  // عنوان الواجهة
+  g.save();g.fillStyle=INK;g.font='800 20px '+F;g.textAlign='right';g.textBaseline='top';
+  g.fillStyle=INK;g.font='800 15px '+F;g.textAlign='right';g.fillText(WNAME[wall],px(0),baseY+30);
+  g.font='600 13px '+F;g.fillStyle=GREY;g.textAlign='left';g.fillText('طول '+L+' · '+list.length+' وحدة',px(L),baseY+31);g.restore();
+ }
+
+ /* ---------- الجدول ---------- */
+ function drawTable(g,X,Y,W,H,rows){
+  const cols=['#','الوحدة','العرض','العمق','الارتفاع','الخامة','الحيطة'];
+  const cw=[70,Math.max(200,W-70-110-110-120-150-200),110,110,120,150,200];
+  const rh=28;
+  let perCol=rows.length||1;
+  const groups=[rows.slice(0,perCol)];
+  groups.forEach((grp,gi)=>{
+   const gx=X;
+   g.save();
+   g.fillStyle=GOLD;g.fillRect(gx,Y,W,rh);
+   let cx=gx+W;
+   cols.forEach((c,i)=>{cx-=cw[i];g.fillStyle='#141310';g.font='800 18px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText(c,cx+cw[i]/2,Y+rh/2)});
+   grp.forEach((rw,ri)=>{
+    const y=Y+rh+ri*rh;
+    g.fillStyle=ri%2?'#faf8f1':'#fff';g.fillRect(gx,y,W,rh);
+    g.strokeStyle='#e6e2d6';g.lineWidth=1;g.beginPath();g.moveTo(gx,y+rh);g.lineTo(gx+W,y+rh);g.stroke();
+    const matTxt=String(rw.u.material||((S.def&&S.def.mode==='alu')?'ألومنيوم':'خشب'));
+    const vals=[String(rw.n),(rw.u.name||''),String(rw.u.w),String(rw.u.d),String(rw.u.h),matTxt,rw.wall?WNAME[rw.wall].replace('الحيطة ','').replace('ية',''):'جزيرة'];
+    let x2=gx+W;
+    vals.forEach((v,i)=>{x2-=cw[i];g.fillStyle=INK;g.font=(i===0?'800 18px ':'600 17px ')+F;g.textAlign='center';g.textBaseline='middle';g.fillText(v,x2+cw[i]/2,y+rh/2)});
+   });
+   g.restore();
+  });
+ }
+
+ /* ---------- تجميع الورقة ---------- */
+ function build(){
+  REG={};
+  const rows=index();
+  const c=document.createElement('canvas');c.width=SW;c.height=SH;
+  const g=c.getContext('2d');
+  g.fillStyle=PAPER;g.fillRect(0,0,SW,SH);
+  // شريط علوي
+  g.fillStyle=GOLD;g.fillRect(0,0,SW,8);
+  g.direction='rtl';g.textAlign='right';g.textBaseline='top';
+  g.fillStyle=INK;g.font='900 42px '+F;g.fillText('مسقط تنفيذي — مطبخ',SW-56,36);
+  g.font='700 22px '+F;g.fillStyle=GREY;
+  const r=S.room;
+  g.fillText('الغرفة '+r.w+' × '+r.d+' سم · ارتفاع '+r.h+' سم · '+S.units.length+' وحدة · كل المقاسات بالسنتيمتر',SW-56,92);
+  g.textAlign='left';g.fillStyle=INK;g.font='800 24px '+F;g.fillText('بتاع الوميتال',56,40);
+  g.font='600 19px '+F;g.fillStyle=GREY;g.fillText('01204433469 · 01155475556',56,76);
+  g.strokeStyle='#e6e2d6';g.lineWidth=1.5;g.beginPath();g.moveTo(56,130);g.lineTo(SW-56,130);g.stroke();
+
+  drawPlan(g,60,150,940,610,rows);
+  g.save();g.fillStyle=INK;g.font='800 22px '+F;g.textAlign='right';g.fillText('جدول الوحدات',SW-60,152);g.restore();
+  drawTable(g,1020,186,920,0,rows);
+
+  g.strokeStyle='#e6e2d6';g.lineWidth=1.5;g.beginPath();g.moveTo(56,776);g.lineTo(SW-56,776);g.stroke();
+  const EW=467,EH=356;
+  [['A',0],['B',1],['C',2],['D',3]].forEach(function(a){
+   drawElev(g,60+a[1]*(EW+8),790,EW,EH,a[0],rows);
+  });
+
+  // ملخص سريع
+  const baseK=['base','drawer','sink','hob','dw','micro','corner','cornerL','island'];
+  const wallK=['wall','wallcorner','hood','shelf','duct','spice','rail'];
+  const runB=S.units.filter(u=>baseK.indexOf(u.kind)>=0).reduce((a,u)=>a+u.w,0);
+  const runW=S.units.filter(u=>wallK.indexOf(u.kind)>=0).reduce((a,u)=>a+u.w,0);
+  const stone=S.units.filter(u=>baseK.indexOf(u.kind)>=0).reduce((a,u)=>a+(u.w*u.d)/10000,0);
+  const tallN=S.units.filter(u=>['tall','oven','fridge'].indexOf(u.kind)>=0).length;
+  const lines=[['عدد الوحدات',S.units.length+' وحدة'],
+   ['طول وحدات الأرضية',runB+' سم'],
+   ['طول الوحدات العلوية',runW+' سم'],
+   ['مساحة الرخام',stone.toFixed(2)+' م²'],
+   ['وحدات طويلة وأجهزة',tallN+' وحدة']];
+  let sy=596;
+  g.save();
+  g.fillStyle=GOLD;g.fillRect(1020,sy,920,28);
+  g.fillStyle=INK;g.font='800 18px '+F;g.textAlign='right';g.fillText('ملخص سريع',SW-72,sy+5);
+  lines.forEach((l,i)=>{
+   const y=sy+28+i*28;
+   g.fillStyle=i%2?'#faf8f1':'#fff';g.fillRect(1020,y,920,28);
+   g.fillStyle=GREY;g.font='600 17px '+F;g.textAlign='right';g.fillText(l[0],SW-72,y+5);
+   g.fillStyle=INK;g.font='800 17px '+F;g.textAlign='left';g.fillText(l[1],1032,y+5);
+  });
+  g.strokeStyle='#e6e2d6';g.lineWidth=1;g.strokeRect(1020,sy,920,28+lines.length*28);
+  g.restore();
+
+  // بلوك العنوان
+  const ty=SH-86;
+  g.fillStyle='#141310';g.fillRect(56,ty,SW-112,64);
+  g.save();g.direction='rtl';g.textAlign='right';g.fillStyle=GOLD;g.font='800 24px '+F;g.fillText('بتاع الوميتال — مطابخ وشبابيك ألوميتال',SW-80,ty+18);
+  g.textAlign='left';g.fillStyle='#e8e4d8';g.font='600 19px '+F;
+  const d=new Date();const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  g.fillText('تاريخ '+ds+' · مقاسات تُراجع على الطبيعة قبل التنفيذ',80,ty+20);g.restore();
+  return {canvas:c,rows:rows};
+ }
+
+ /* ---------- PDF ---------- */
+ function b64(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+ function pdf(c){
+  const jpg=b64(c.toDataURL('image/jpeg',0.92));const iw=c.width,ih=c.height;
+  const PW=1190,PH=Math.round(1190*ih/iw);const enc=new TextEncoder();const parts=[];let off=0;const xr=[];
+  const push=(x)=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);off+=u.length};
+  push('%PDF-1.4\n');
+  const obj=(n,body,stream)=>{xr[n]=off;push(n+' 0 obj\n'+body);if(stream){push('\nstream\n');push(stream);push('\nendstream')}push('\nendobj\n')};
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>');
+  obj(4,'<</Type/XObject/Subtype/Image/Width '+iw+'/Height '+ih+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>',jpg);
+  const cs='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
+  obj(5,'<</Length '+cs.length+'>>',enc.encode(cs));
+  const xo=off;let x='xref\n0 6\n0000000000 65535 f \n';
+  for(let i=1;i<=5;i++)x+=String(xr[i]).padStart(10,'0')+' 00000 n \n';
+  push(x+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+xo+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'});
+ }
+ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+
+ /* ---------- العرض ---------- */
+ function show(res){
+  const c=res.canvas;
+  const old=document.getElementById('shM');if(old)old.remove();
+  const m=document.createElement('div');m.id='shM';
+  m.style.cssText='position:fixed;inset:0;z-index:130;background:#141310ee;display:flex;flex-direction:column;padding:8px;gap:8px';
+  const bar=document.createElement('div');
+  bar.style.cssText='display:flex;gap:6px;flex-wrap:wrap;justify-content:center';
+  const wrap=document.createElement('div');wrap.style.cssText='flex:1;overflow:auto;background:#fff;border-radius:10px';
+  const im=document.createElement('img');im.src=c.toDataURL('image/png');
+  im.style.cssText='width:100%;display:block';
+  wrap.appendChild(im);
+  const mk=(t,cls,fn)=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=t;b.style.cssText='font-weight:800';b.onclick=fn;return b};
+  const png=()=>new Promise(r=>c.toBlob(b=>r(b),'image/png'));
+  const msg='أهلاً، ده مسقط المطبخ بتاعي من موقعكم:\n'+location.origin+location.pathname;
+  bar.append(
+   mk('ابعت على واتساب','y',async()=>{
+    try{
+     const pb=pdf(c);const blob=await png();
+     const files=[new File([pb],'kitchen-plan.pdf',{type:'application/pdf'}),new File([blob],'kitchen-plan.png',{type:'image/png'})];
+     if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files:files,text:msg,title:'مسقط المطبخ'});return}
+     dl(pb,'kitchen-plan.pdf');toast('اتحمل المسقط PDF — اختار واتساب وارفقه');
+     setTimeout(()=>{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg)},900);
+    }catch(e){if(e&&e.name==='AbortError')return;toast('مش قادر أجهّز الملف')}
+   }),
+   mk('حفظ PDF','',()=>dl(pdf(c),'kitchen-plan.pdf')),
+   mk('حفظ صورة','',async()=>{const b=await png();dl(b,'kitchen-plan.png')}),
+   mk('إغلاق','',()=>m.remove()));
+  m.append(bar,wrap);
+  document.body.appendChild(m);
+ }
+
+ const btn=document.createElement('button');
+ btn.className='btn sm y';btn.id='bSheet';btn.textContent='مسقط تنفيذي';btn.style.fontWeight='900';
+ const wa=document.getElementById('bWa');
+ if(wa&&wa.parentNode)wa.parentNode.insertBefore(btn,wa);
+ btn.onclick=()=>{
+  if(!S.units.length){toast('ضيف وحدات الأول عشان المسقط يطلع ببيانات');return}
+  toast('بجهّز المسقط…');
+  setTimeout(()=>{try{show(build())}catch(e){toast('حصلت مشكلة في رسم المسقط')}},30);
+ };
+ window.__sheet=build;
+ window.__planShow=show;window.__planPdf=pdf;
+})();
+
+const NEW={
+ base60:{key:'b60',name:'وحدة أرضية 60',kind:'base',w:60,d:60,h:85,e:0,rot:0,doors:2},
+ base80:{key:'b80',name:'وحدة أرضية 80',kind:'base',w:80,d:60,h:85,e:0,rot:0,doors:2},
+ dr60:{key:'dr60',name:'وحدة أدراج 60',kind:'drawer',w:60,d:60,h:85,e:0,rot:0,drawers:3},
+ sink120:{key:'sink120',name:'وحدة حوض 120',kind:'sink',w:120,d:60,h:85,e:0,rot:0,doors:2},
+ hob60:{key:'hob60',name:'وحدة بوتاجاز 60',kind:'hob',w:60,d:60,h:85,e:0,rot:0,doors:2},
+ wall60:{key:'w60',name:'علوية 60',kind:'wall',w:60,d:32,h:70,e:140,rot:0,doors:2},
+ wall80:{key:'w80',name:'علوية 80',kind:'wall',w:80,d:32,h:70,e:140,rot:0,doors:2},
+ tall60:{key:'t60',name:'دولاب طويل 60',kind:'tall',w:60,d:60,h:210,e:0,rot:0,doors:2},
+ fr70:{key:'fr70',name:'تلاجة 70',kind:'fridge',w:70,d:70,h:180,e:0,rot:0},
+ isl120:{key:'isl120',name:'جزيرة 120',kind:'island',w:120,d:70,h:85,e:0,rot:0,doors:2}
+};
+let LAST=null;
+function draw(){
+ saveSoon();
+ try{
+  const r=window.__sheet();LAST=r;
+  document.getElementById('shot').src=r.canvas.toDataURL('image/png');
+  const s=document.getElementById('sel');const cur=s.value;s.innerHTML='';
+  r.rows.forEach(rw=>{const o=document.createElement('option');o.value=rw.n;o.textContent=rw.n+'. '+rw.u.name+' ('+rw.u.w+'×'+rw.u.d+')';s.appendChild(o)});
+  if(cur&&s.querySelector('option[value="'+cur+'"]'))s.value=cur;
+ }catch(e){toast('حصلت مشكلة في الرسم')}
+}
+function selUnit(){
+ const n=+document.getElementById('sel').value;if(!n||!LAST)return null;
+ const rw=LAST.rows.filter(x=>x.n===n)[0];return rw?rw.u:null;
+}
+document.getElementById('bRot').onclick=()=>{const u=selUnit();if(!u)return toast('اختار وحدة الأول');u.rot=(((u.rot||0)+90)%360);draw()};
+document.getElementById('bDel').onclick=()=>{const u=selUnit();if(!u)return toast('اختار وحدة الأول');S.units=S.units.filter(x=>x!==u);draw();toast('اتشالت')};
+/* #add اتشال — الإضافة بقت من زرار «+ وحدة» والمكتبة */
+document.getElementById('bRoom').onclick=()=>{
+ const w=prompt('عرض الغرفة (سم)',S.room.w);if(!w)return;
+ const d=prompt('طول الغرفة (سم)',S.room.d);if(!d)return;
+ const h=prompt('ارتفاع السقف (سم)',S.room.h);if(!h)return;
+ S.room={w:+w||S.room.w,d:+d||S.room.d,h:+h||S.room.h};draw();
+};
+document.getElementById('bPng').onclick=()=>{const r=LAST||window.__sheet();r.canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kitchen-plan.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)},'image/png')};
+document.getElementById('bPdf').onclick=()=>{const r=LAST||window.__sheet();const b=window.__planPdf(r.canvas);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kitchen-plan.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+let V={s:1,ox:0,oy:0,mode:'plan'};
+function canvasBox(){const cv=document.getElementById('d');const W=cv.clientWidth||320,H=cv.clientHeight||320;return {cv,W,H}}
+function bbox(){
+ const r=S.room;let x0=0,y0=0,x1=r.w,y1=r.d;
+ if(S.units.length){
+  x0=1e9;y0=1e9;x1=-1e9;y1=-1e9;
+  S.units.forEach(u=>{const h=halfOf(u);x0=Math.min(x0,u.x-h.hx);x1=Math.max(x1,u.x+h.hx);y0=Math.min(y0,u.y-h.hy);y1=Math.max(y1,u.y+h.hy)});
+  x0-=6;y0-=6;x1+=6;y1+=6;
+ }
+ return {x0,y0,x1,y1,w:Math.max(1,x1-x0),h:Math.max(1,y1-y0)};
+}
+function fitView(){
+ const cv=document.getElementById('d');const W=cv.clientWidth||320;
+ const b=viewBBox();const bw=Math.max(1,b.x1-b.x0),bh=Math.max(1,b.y1-b.y0);
+ const target=Math.round(Math.min(window.innerHeight*0.56,Math.max(240,W*bh/bw+16)));
+ if(Math.abs((cv.clientHeight||0)-target)>8){cv.style.flex='0 0 auto';cv.style.height=target+'px';}
+ const H=cv.clientHeight||target;
+ const pad=8;
+ const sc=Math.min((W-pad*2)/bw,(H-pad*2)/bh);
+ V.s=sc;V.ox=(W-bw*sc)/2-b.x0*sc;V.oy=(H-bh*sc)/2-b.y0*sc;
+}
+function zoomAt(k,cx,cy){const s2=Math.max(0.25,Math.min(12,V.s*k));const f=s2/V.s;V.ox=cx-(cx-V.ox)*f;V.oy=cy-(cy-V.oy)*f;V.s=s2;}
+/* ================= عرض الزبون: منظور + واجهة (من غير WebGL) ================= */
+function shade(hex,k){
+ let h=String(hex||'#cccccc').replace('#','');
+ if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+ let r=parseInt(h.substr(0,2),16),g2=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);
+ if(!isFinite(r)||!isFinite(g2)||!isFinite(b)){r=204;g2=204;b=204}
+ const f=v=>Math.max(0,Math.min(255,Math.round(k>1?v+(255-v)*(k-1):v*k)));
+ return '#'+[f(r),f(g2),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+function rr(g,x,y,w,h,r){
+ r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));
+ g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);
+ g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);
+ g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();
+}
+const BASKINDS=['base','drawer','corner','cornerL','sink','hob','dw','micro','island'];
+const TALLKINDS=['tall','oven','fridge'];
+const WALLKINDS=['wall','wallcorner','hood','shelf','duct','spice','rail'];
+function uIs(u,list){return list.indexOf(u.kind)>=0}
+function uCol(u){return (u&&u.col)||S.def.front||'#F2EDE2'}
+function uMetal(u){
+ const m=String(u.material||u.mat||'');
+ if(/ستانلس|ستيل|steel/i.test(m))return true;
+ return ['fridge','oven','hob','sink','hood','dw','micro'].indexOf(u.kind)>=0;
+}
+function uZ(u){const e=+u.e||0;return [e,e+(+u.h||85)]}
+
+/* ترتيب الوحدات على الحيطة، نفس ترتيب ورقة المسقط */
+function wallBox(u){const h=halfOf(u);return{x1:u.x-h.hx,x2:u.x+h.hx,y1:u.y-h.hy,y2:u.y+h.hy}}
+function wallPick(u){
+ const r=S.room,b=wallBox(u);
+ const c=[['A',b.y1],['B',r.d-b.y2],['C',b.x1],['D',r.w-b.x2]];
+ c.sort((p,q)=>p[1]-q[1]);
+ return c[0][1]<=5?c[0][0]:null;
+}
+function rowsOn(wall){
+ const list=S.units.filter(u=>wallPick(u)===wall);
+ list.sort((a,b)=>{const A=wallBox(a),B=wallBox(b);return (wall==='A'||wall==='B')?(A.x1-B.x1):(A.y1-B.y1)});
+ return list.map(u=>{const b=wallBox(u);const hz=(wall==='A'||wall==='B');return{u:u,a0:hz?b.x1:b.y1,a1:hz?b.x2:b.y2}});
+}
+function mainWall(){
+ const c=['A','B','C','D'].map(w=>{
+  const rows=rowsOn(w);
+  const len=(w==='A'||w==='B')?S.room.w:S.room.d;
+  const used=rows.filter(rw=>!uIs(rw.u,WALLKINDS)).reduce((a,rw)=>a+(rw.a1-rw.a0),0);
+  return {w:w,n:rows.length,used:used,len:len};
+ });
+ c.sort((a,b)=>b.used-a.used||b.n-a.n);
+ return c[0].used>0?c[0].w:(c.find(x=>x.n>0)||{w:'A'}).w;
+}
+
+/* ---------- ١) الواجهة: شكل المطبخ اللي الزبون بيشوفه ---------- */
+function drawFrontView(g){
+ const wall=mainWall();
+ const r=S.room, L=(wall==='A'||wall==='B')?r.w:r.d, RH=r.h||270;
+ const rows=rowsOn(wall);
+ const base=rows.filter(rw=>uIs(rw.u,BASKINDS));
+ const wallU=rows.filter(rw=>uIs(rw.u,WALLKINDS));
+ const tall=rows.filter(rw=>uIs(rw.u,TALLKINDS));
+ const X=a=>L-a;                            // اتجاه عربي: أول وحدة على اليمين
+ const counterZ=90;
+
+ /* الحيطة */
+ const wg=g.createLinearGradient(0,-RH,0,0);
+ wg.addColorStop(0,'#fbfaf5');wg.addColorStop(.62,'#f4f1e7');wg.addColorStop(1,'#eae5d6');
+ g.fillStyle=wg;g.fillRect(0,-RH,L,RH);
+ /* بلاط الظهر بين الرخامة والعلوي */
+ const tileTop=Math.min(RH-6,counterZ+(wallU.length?120:58));
+ if(tileTop>counterZ+4){
+  g.save();
+  g.beginPath();g.rect(0,-tileTop,L,tileTop-counterZ);g.clip();
+  g.fillStyle='#f7f6f2';g.fillRect(0,-tileTop,L,tileTop-counterZ);
+  g.strokeStyle='#e2ded1';g.lineWidth=.6;
+  for(let x=0;x<=L;x+=30){g.beginPath();g.moveTo(x,-tileTop);g.lineTo(x,-counterZ);g.stroke()}
+  for(let z=counterZ;z<=tileTop;z+=30){g.beginPath();g.moveTo(0,-z);g.lineTo(L,-z);g.stroke()}
+  g.restore();
+ }
+ /* الأرضية */
+ const fg=g.createLinearGradient(0,0,0,22);
+ fg.addColorStop(0,'#e6dfcd');fg.addColorStop(1,'#d9d2be');
+ g.fillStyle=fg;g.fillRect(0,0,L,22);
+
+ /* وحدة سفلية واحدة */
+ const doorFace=(x1,x2,z1,z2,col,n,handleTop,u)=>{
+  const w=x2-x1,h=z2-z1;if(w<=0||h<=0)return;
+  g.fillStyle=col;g.fillRect(x1,-z2,w,h);
+  const gr=g.createLinearGradient(x1,0,x2,0);
+  gr.addColorStop(0,shade(col,.94));gr.addColorStop(.45,shade(col,1.06));gr.addColorStop(1,shade(col,.97));
+  g.fillStyle=gr;g.fillRect(x1,-z2,w,h);
+  const n2=Math.max(1,n||1),gw=w/n2;
+  for(let i=0;i<n2;i++){
+   const px=x1+i*gw, pad=Math.min(3.2,gw*.08);
+   const ds=(u&&u.dstyle)||'plain';
+   if(ds==='glass'){
+    const gg=g.createLinearGradient(px+pad,0,px+gw-pad,0);
+    gg.addColorStop(0,'#cfe3ea');gg.addColorStop(.45,'#eaf4f7');gg.addColorStop(1,'#bfd8e2');
+    g.fillStyle=gg;g.fillRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+    g.strokeStyle=shade(col,.86);g.lineWidth=1.2;g.strokeRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+    g.fillStyle='#ffffff55';g.beginPath();g.moveTo(px+pad+2,-z2+pad+2);g.lineTo(px+gw-pad-6,-z2+pad+2);g.lineTo(px+pad+2,-z2+h*.45);g.closePath();g.fill();
+   }else if(ds==='frame'){
+    g.fillStyle=shade(col,1.04);g.fillRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+    const fb=Math.min(5,Math.min(gw,h)*.16);
+    g.strokeStyle=shade(col,.86);g.lineWidth=fb;g.strokeRect(px+pad+fb/2,-z2+pad+fb/2,gw-pad*2-fb,h-pad*2-fb);
+    g.fillStyle=shade(col,.97);g.fillRect(px+pad+fb,-z2+pad+fb,gw-pad*2-fb*2,h-pad*2-fb*2);
+    g.strokeStyle=shade(col,1.14);g.lineWidth=.5;g.strokeRect(px+pad+fb,-z2+pad+fb,gw-pad*2-fb*2,h-pad*2-fb*2);
+   }else if(ds==='louver'){
+    g.fillStyle=shade(col,1.02);g.fillRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+    g.strokeStyle=shade(col,.8);g.lineWidth=.7;
+    const step=Math.max(3,(h-pad*2)/9);
+    for(let zz=-z2+pad+step;zz<-z2+h-pad;zz+=step){g.beginPath();g.moveTo(px+pad+1.2,zz);g.lineTo(px+gw-pad-1.2,zz);g.stroke()}
+    g.strokeStyle=shade(col,.88);g.lineWidth=.8;g.strokeRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+   }else{
+    g.fillStyle=shade(col,1.02);g.fillRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+    g.strokeStyle=shade(col,.82);g.lineWidth=.55;
+    g.strokeRect(px+pad,-z2+pad,gw-pad*2,h-pad*2);
+   }
+   g.strokeStyle=shade(col,1.18);g.lineWidth=.5;
+   g.beginPath();g.moveTo(px+pad+.4,-z2+pad+.4);g.lineTo(px+gw-pad-.4,-z2+pad+.4);g.stroke();
+   g.strokeStyle=shade(col,.84);g.lineWidth=.45;
+   g.beginPath();g.moveTo(px+pad+.4,-z2+h-pad-.4);g.lineTo(px+gw-pad-.4,-z2+h-pad-.4);g.stroke();
+   if(gw>7){
+    const hx=(i%2===0)?px+gw-pad-2.6:px+pad+.4;
+    const hh=Math.min(11,h*.22);
+    const hy=handleTop?(-z2+pad+2.5):(-z1-pad-2.5-hh);
+    const ht=(u&&u.handle)||'bar';
+    if(ht==='hidden'){
+     g.fillStyle='#00000026';g.fillRect(px+pad+1,(handleTop?-z2+pad:h<0?0:-z1-pad)-.8,gw-pad*2-2,1.6);
+    }else if(ht==='cup'){
+     g.fillStyle='#2b2b2b';rr(g,(i%2===0)?px+gw-pad-9:px+pad+2,(handleTop?-z2+pad+2:-z1-pad-9),7,4.5,2);g.fill();
+    }else{
+     g.fillStyle='#2b2b2b';rr(g,hx,hy,2.2,hh,1.1);g.fill();
+     g.fillStyle='#ffffff35';g.fillRect(hx+.5,hy+.6,.7,hh-1.2);
+    }
+   }
+  }
+ };
+ const drawerFace=(x1,x2,z1,z2,col,n)=>{
+  const w=x2-x1,h=z2-z1,dz=h/Math.max(1,n);
+  for(let i=0;i<n;i++){
+   const z0=z1+i*dz,z1b=z0+dz,pad=Math.min(2.6,dz*.12);
+   g.fillStyle=shade(col,i%2?1.03:1);g.fillRect(x1+pad,-z1b+pad,w-pad*2,dz-pad*2);
+   g.strokeStyle=shade(col,.8);g.lineWidth=.5;g.strokeRect(x1+pad,-z1b+pad,w-pad*2,dz-pad*2);
+   const mid=x1+w/2;
+   g.fillStyle='#2b2b2b';rr(g,mid-9,-z1b+dz*.5-1.2,18,2.4,1.2);g.fill();
+  }
+ };
+
+ /* الوحدات السفلية */
+ base.forEach(rw=>{
+  const u=rw.u,x1=X(rw.a1),x2=X(rw.a0),col=uCol(u),zz=uZ(u);
+  g.save();
+  g.fillStyle='#00000018';g.fillRect(x1+2,-zz[1]+2,x2-x1,zz[1]-zz[0]);   // ظل خفيف
+  g.restore();
+  if(uIs(u,['dw','micro'])&&uMetal(u)){
+   g.fillStyle='#c8cbcd';g.fillRect(x1,-zz[1],x2-x1,zz[1]-zz[0]);
+   const mg=g.createLinearGradient(x1,0,x2,0);mg.addColorStop(0,'#b9bcbe');mg.addColorStop(.4,'#e3e6e7');mg.addColorStop(1,'#b0b3b5');
+   g.fillStyle=mg;g.fillRect(x1+1.5,-zz[1]+1.5,x2-x1-3,zz[1]-zz[0]-3);
+   g.strokeStyle='#8f9294';g.lineWidth=.7;g.strokeRect(x1+1.5,-zz[1]+1.5,x2-x1-3,zz[1]-zz[0]-3);
+  }else{
+   const mx=(u&&u.mix)||'';
+   if(mx==='top'||mx==='bottom'){
+    const z1=zz[0],z2=zz[1],dh=Math.min((z2-z1)*0.32,22);
+    if(mx==='top'){doorFace(x1,x2,z1,z2-dh,col,+(u.doors||1),true,u);drawerFace(x1,x2,z2-dh,z2,col,1);}
+    else{doorFace(x1,x2,z1+dh,z2,col,+(u.doors||1),true,u);drawerFace(x1,x2,z1,z1+dh,col,1);}
+   }else if(+u.drawers>0&&!(+u.doors>0))drawerFace(x1,x2,zz[0],zz[1],col,+u.drawers);
+   else doorFace(x1,x2,zz[0],zz[1],col,+(u.doors||1),true,u);
+  }
+  g.fillStyle='#00000026';g.fillRect(x1-.5,-zz[1],1,zz[1]-zz[0]);
+ });
+ /* القاعدة (بليسنت) */
+ const plinth=base.length?Math.min.apply(null,base.map(rw=>uZ(rw.u)[0])):0;
+ if(base.length){
+  const bx1=Math.min.apply(null,base.map(rw=>X(rw.a1))),bx2=Math.max.apply(null,base.map(rw=>X(rw.a0)));
+  g.fillStyle='#3b3a36';g.fillRect(bx1,-plinth,bx2-bx1,plinth);
+  g.fillStyle='#00000033';g.fillRect(bx1,-plinth-1.6,bx2-bx1,1.6);
+ }
+ /* الرخامة */
+ if(base.length){
+  const bx1=Math.min.apply(null,base.map(rw=>X(rw.a1)))-2,bx2=Math.max.apply(null,base.map(rw=>X(rw.a0)))+2;
+  const cz=counterZ,cTop=cz+4,cc=S.def.counter||'#2E2E2E';
+  g.fillStyle=cc;g.fillRect(bx1,-cTop,bx2-bx1,cTop-cz);
+  const cg=g.createLinearGradient(0,-cTop,0,-cz);
+  cg.addColorStop(0,shade(cc,1.35));cg.addColorStop(.35,cc);cg.addColorStop(1,shade(cc,.72));
+  g.fillStyle=cg;g.fillRect(bx1,-cTop,bx2-bx1,cTop-cz);
+  g.fillStyle='#ffffff55';g.fillRect(bx1,-cTop,bx2-bx1,.8);
+  g.fillStyle='#00000030';g.fillRect(bx1,-cz-.6,bx2-bx1,.6);
+  const ush=g.createLinearGradient(0,-cz,0,-cz+9);
+  ush.addColorStop(0,'#00000038');ush.addColorStop(1,'#00000000');
+  g.fillStyle=ush;g.fillRect(bx1,-cz,bx2-bx1,9);
+  /* حوض */
+  base.filter(rw=>rw.u.kind==='sink').forEach(rw=>{
+   const sx1=X(rw.a1)+8,sx2=X(rw.a0)-8;
+   g.fillStyle='#b9bdc0';g.fillRect(sx1,-cTop,sx2-sx1,1.4);
+   g.strokeStyle='#8e9295';g.lineWidth=1;g.beginPath();g.moveTo(sx1,-cz);g.lineTo(sx1,-cTop);g.moveTo(sx2,-cz);g.lineTo(sx2,-cTop);g.stroke();
+  });
+  /* بوتاجاز */
+  base.filter(rw=>rw.u.kind==='hob').forEach(rw=>{
+   const cx=(X(rw.a1)+X(rw.a0))/2;
+   g.fillStyle='#222';g.fillRect(cx-18,-cTop-1,36,1.8);
+  });
+ }
+ /* الوحدات العلوية */
+ wallU.forEach(rw=>{
+  const u=rw.u,x1=X(rw.a1),x2=X(rw.a0),col=uCol(u),zz=uZ(u);
+  if(u.kind==='hood'){
+   g.fillStyle='#b9bcbe';g.fillRect(x1,-zz[1],x2-x1,zz[1]-zz[0]);
+   const mg=g.createLinearGradient(x1,0,x2,0);mg.addColorStop(0,'#a9acae');mg.addColorStop(.45,'#dde0e1');mg.addColorStop(1,'#a2a5a7');
+   g.fillStyle=mg;g.fillRect(x1+1,-zz[1]+1,x2-x1-2,zz[1]-zz[0]-2);
+   g.strokeStyle='#8f9294';g.lineWidth=.6;g.strokeRect(x1+1,-zz[1]+1,x2-x1-2,zz[1]-zz[0]-2);
+   return;
+  }
+  const ush2=g.createLinearGradient(0,-zz[0],0,-zz[0]+11);
+  ush2.addColorStop(0,'#0000002e');ush2.addColorStop(1,'#00000000');
+  g.fillStyle=ush2;g.fillRect(x1,-zz[0],x2-x1,11);                     // ظل تحت العلوي
+  if(uIs(u,['shelf','rail','spice'])){
+   g.fillStyle=shade(col,.9);g.fillRect(x1,-zz[1],x2-x1,zz[1]-zz[0]);
+   g.fillStyle='#00000018';for(let z=zz[0];z<zz[1];z+=Math.max(22,(zz[1]-zz[0])/3))g.fillRect(x1,-z-1.6,x2-x1,1.6);
+  }else{
+   doorFace(x1,x2,zz[0],zz[1],col,+(u.doors||1),false,u);
+  }
+ });
+ /* الوحدات الطويلة */
+ tall.forEach(rw=>{
+  const u=rw.u,x1=X(rw.a1),x2=X(rw.a0),col=uCol(u),zz=uZ(u);
+  if(u.kind==='fridge'&&uMetal(u)){
+   g.fillStyle='#c8cbcd';g.fillRect(x1,-zz[1],x2-x1,zz[1]-zz[0]);
+   const mg=g.createLinearGradient(x1,0,x2,0);mg.addColorStop(0,'#b6b9bb');mg.addColorStop(.4,'#e6e9ea');mg.addColorStop(1,'#adb0b2');
+   g.fillStyle=mg;g.fillRect(x1+2,-zz[1]+2,x2-x1-4,zz[1]-zz[0]-4);
+   g.strokeStyle='#8f9294';g.lineWidth=.8;g.strokeRect(x1+2,-zz[1]+2,x2-x1-4,zz[1]-zz[0]-4);
+   g.fillStyle='#00000022';g.fillRect((x1+x2)/2-1,-zz[1]+2,2,zz[1]-zz[0]-4);
+   g.fillStyle='#2b2b2b';rr(g,(x1+x2)/2+4,-zz[1]+zz[1]*0+((zz[1]-zz[0])*.55),2.4,26,1.2);g.fill();
+  }else{
+   doorFace(x1,x2,zz[0],zz[0]+(zz[1]-zz[0])*.52,col,1,false,u);
+   doorFace(x1,x2,zz[0]+(zz[1]-zz[0])*.52+1,zz[1],col,1,true,u);
+  }
+ });
+ /* سقف/ظل علوي + خط الأرض */
+ g.fillStyle='#00000010';g.fillRect(0,-RH,L,2);
+ g.fillStyle='#b9b3a2';g.fillRect(0,0,L,1.2);
+}
+
+/* ---------- ٢) المنظور: مجسم بزاوية، من غير WebGL ---------- */
+function isoPt(x,y,z){return{X:(x-y)*0.866,Y:(x+y)*0.5-z}}
+function isoBox(g,x1,x2,y1,y2,z1,z2,col,opt){
+ opt=opt||{};
+ const p=(x,y,z)=>isoPt(x,y,z);
+ const A=p(x1,y1,z1),B=p(x2,y1,z1),C=p(x2,y2,z1),D=p(x1,y2,z1);
+ const A2=p(x1,y1,z2),B2=p(x2,y1,z2),C2=p(x2,y2,z2),D2=p(x1,y2,z2);
+ const poly=(pts,fill,stroke)=>{g.beginPath();g.moveTo(pts[0].X,pts[0].Y);for(let i=1;i<pts.length;i++)g.lineTo(pts[i].X,pts[i].Y);g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=.5;g.stroke()}};
+ poly([A2,B2,C2,D2],shade(col,1.22));                       // السطح
+ poly([D,C,C2,D2],shade(col,opt.front||1.0));                // الوش
+ poly([B,C,C2,B2],shade(col,opt.side||.78));                 // الجنب
+ return {A,B,C,D,A2,B2,C2,D2};
+}
+function isoFace(g,pts,col,alpha){
+ g.beginPath();g.moveTo(pts[0].X,pts[0].Y);for(let i=1;i<pts.length;i++)g.lineTo(pts[i].X,pts[i].Y);g.closePath();
+ g.globalAlpha=alpha==null?1:alpha;g.fillStyle=col;g.fill();g.globalAlpha=1;
+}
+function isoMap(){
+ const c = {A:0,B:0,C:0,D:0};
+ S.units.forEach(u => { const w = wallPick(u); if (w) c[w]++; });
+ return { fx: c.D > c.C, fy: c.B > c.A };
+}
+function drawIsoView(g){
+ const r = S.room, M = isoMap();
+ const mb = b => ({
+  x1: M.fx ? r.w - b.x2 : b.x1, x2: M.fx ? r.w - b.x1 : b.x2,
+  y1: M.fy ? r.d - b.y2 : b.y1, y2: M.fy ? r.d - b.y1 : b.y2
+ });
+ /* الأرضية */
+ const f = [isoPt(0,0,0), isoPt(r.w,0,0), isoPt(r.w,r.d,0), isoPt(0,r.d,0)];
+ const fg = g.createLinearGradient(f[1].X, f[1].Y, f[3].X, f[3].Y);
+ fg.addColorStop(0,'#efe9d7'); fg.addColorStop(1,'#ded7c1');
+ isoFace(g, f, fg);
+ g.strokeStyle = '#cbc4ae'; g.lineWidth = .8; g.stroke();
+ /* الحيطة الخلفية */
+ isoFace(g, [isoPt(0,0,0), isoPt(r.w,0,0), isoPt(r.w,0,r.h), isoPt(0,0,r.h)], '#f7f5ee');
+ isoFace(g, [isoPt(0,0,0), isoPt(0,r.d,0), isoPt(0,r.d,r.h), isoPt(0,0,r.h)], '#f1eee5');
+ g.strokeStyle = '#dcd6c6'; g.lineWidth = .8;
+ g.beginPath(); g.moveTo(isoPt(0,0,0).X, isoPt(0,0,0).Y); g.lineTo(isoPt(r.w,0,0).X, isoPt(r.w,0,0).Y); g.stroke();
+ g.beginPath(); g.moveTo(isoPt(0,0,0).X, isoPt(0,0,0).Y); g.lineTo(isoPt(0,r.d,0).X, isoPt(0,r.d,0).Y); g.stroke();
+ /* شبكة الأرضية */
+ g.save(); g.strokeStyle = '#d7cfba'; g.lineWidth = .4;
+ for (let x = 0; x <= r.w; x += 60) { const a = isoPt(x,0,0), b = isoPt(x,r.d,0); g.beginPath(); g.moveTo(a.X,a.Y); g.lineTo(b.X,b.Y); g.stroke(); }
+ for (let y = 0; y <= r.d; y += 60) { const a = isoPt(0,y,0), b = isoPt(r.w,y,0); g.beginPath(); g.moveTo(a.X,a.Y); g.lineTo(b.X,b.Y); g.stroke(); }
+ g.restore();
+
+ const boxes = S.units.map(u => {
+  const b = mb(wallBox(u)), zz = uZ(u);
+  return { u:u, b:b, z1:zz[0], z2:zz[1], d:((b.x1+b.x2)/2+(b.y1+b.y2)/2) };
+ }).sort((p,q) => p.d - q.d);
+
+ boxes.forEach(o => {
+  const u = o.u, b = o.b;
+  const metal = uMetal(u) && uIs(u,['fridge','oven','hob','hood','dw','micro']);
+  const col = metal ? '#c9ccce' : uCol(u);
+  /* ظل على الأرض */
+  g.save(); g.globalAlpha = .14;
+  isoFace(g, [isoPt(b.x1,b.y2,.1), isoPt(b.x2,b.y2,.1), isoPt(b.x2,b.y2+4,.1), isoPt(b.x1,b.y2+4,.1)], '#000');
+  g.restore();
+  isoBox(g, b.x1, b.x2, b.y1, b.y2, o.z1, o.z2, col);
+  /* تفاصيل الوش الأمامي (y2) */
+  const p1 = isoPt(b.x1, b.y2, o.z1), p2 = isoPt(b.x2, b.y2, o.z2);
+  const left = Math.min(p1.X,p2.X), right = Math.max(p1.X,p2.X);
+  const top = Math.min(p1.Y,p2.Y), bot = Math.max(p1.Y,p2.Y);
+  const n = +u.doors || 0, dr = +u.drawers || 0;
+  g.save();
+  g.strokeStyle = shade(col,.7); g.lineWidth = .45;
+  if (n > 1) for (let i = 1; i < n; i++) { const x = left + (right-left)*i/n; g.beginPath(); g.moveTo(x, top+1); g.lineTo(x, bot-1); g.stroke(); }
+  if (dr > 0) for (let i = 1; i <= dr; i++) { const y = bot - (bot-top)*i/(dr+1); g.beginPath(); g.moveTo(left+1, y); g.lineTo(right-1, y); g.stroke(); }
+  if (right - left > 6 && !metal) {
+   g.fillStyle = '#2b2b2b';
+   const hx = n > 1 ? left + (right-left)/n - 1.6 : right - 3.4;
+   const hh = Math.min(9, (bot-top)*.3);
+   g.fillRect(hx, top + (bot-top)*.5, 1.6, hh);
+  }
+  g.restore();
+  /* سطح العمل */
+  if (uIs(u,BASKINDS)) {
+   const cc = S.def.counter || '#2E2E2E';
+   isoBox(g, b.x1-1, b.x2+1, b.y1, b.y2+2.5, o.z2, o.z2+4, cc, {front:1.06, side:.86});
+  }
+ });
+}
+/* ---------- الإطار العام: تحويل، ملاءمة، ورسم ---------- */
+function viewBBox(){
+ if(V.mode==='plan'){const r=S.room,m=WT+72;return{x0:-m,y0:-m,x1:r.w+m,y1:r.d+m}}
+ if(V.mode==='front'){
+  const wall=mainWall(),r=S.room;
+  const L=(wall==='A'||wall==='B')?r.w:r.d;
+  const rows=rowsOn(wall);
+  let a=0,b=L;
+  if(rows.length){
+   a=Math.min.apply(null,rows.map(rw=>rw.a0));b=Math.max.apply(null,rows.map(rw=>rw.a1));
+   a=Math.max(0,a-35);b=Math.min(L,b+35);
+   if(b-a<120){const m=(a+b)/2;a=Math.max(0,m-60);b=Math.min(L,m+60)}
+  }
+  return {x0:L-b-4,y0:-(r.h||270)-4,x1:L-a+4,y1:24};
+ }
+ const r=S.room;
+ let ux1=0,uy1=0,ux2=r.w,uy2=r.d;
+ if(S.units.length){
+  ux1=1e9;uy1=1e9;ux2=-1e9;uy2=-1e9;
+  S.units.forEach(u=>{const b=wallBox(u);ux1=Math.min(ux1,b.x1);ux2=Math.max(ux2,b.x2);uy1=Math.min(uy1,b.y1);uy2=Math.max(uy2,b.y2)});
+  ux1=Math.max(0,ux1-45);uy1=Math.max(0,uy1-45);ux2=Math.min(r.w,ux2+45);uy2=Math.min(r.d,uy2+45);
+ }
+ const pts=[isoPt(ux1,uy1,0),isoPt(ux2,uy1,0),isoPt(ux2,uy2,0),isoPt(ux1,uy2,0),isoPt(ux1,uy1,r.h),isoPt(ux2,uy1,r.h)];
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ pts.forEach(p=>{x0=Math.min(x0,p.X);x1=Math.max(x1,p.X);y0=Math.min(y0,p.Y);y1=Math.max(y1,p.Y)});
+ S.units.forEach(u=>{const b=wallBox(u),zz=uZ(u);[[b.x1,b.y1],[b.x2,b.y1],[b.x1,b.y2],[b.x2,b.y2]].forEach(c=>{const p=isoPt(c[0],c[1],zz[1]);x0=Math.min(x0,p.X);x1=Math.max(x1,p.X);y0=Math.min(y0,p.Y);y1=Math.max(y1,p.Y)})});
+ return {x0:x0-6,y0:y0-6,x1:x1+6,y1:y1+8};
+}
+function drawDesign(){
+ saveSoon();
+ if(V.mode==='3d'){show3D();return}
+ hide3D();
+ const {cv,W,H}=canvasBox();if(!W||!H)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,H);
+ bg.addColorStop(0,'#ffffff');bg.addColorStop(1,'#f3f0e7');
+ g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.save();
+ g.translate(V.ox,V.oy);g.scale(V.s,V.s);
+ try{ if(V.mode==='plan')drawPlanView(g); else if(V.mode==='front')drawFrontView(g); else drawIsoView(g); }catch(e){}
+ g.restore();
+ g.save();g.direction='rtl';g.textAlign='left';g.textBaseline='bottom';
+ g.fillStyle='#9a9488';g.font='600 11px "Noto Sans Arabic",Tahoma,sans-serif';
+ const _mw=mainWall();
+ const cap=V.mode==='plan'?('مسقط من فوق · '+S.room.w+'×'+S.room.d+' سم'):(V.mode==='front'?('واجهة المطبخ · طول '+((_mw==='A'||_mw==='B')?S.room.w:S.room.d)+' سم'):('منظور المطبخ · '+S.room.w+'×'+S.room.d+' سم'));
+ g.fillText(cap,14,H-10);
+ g.restore();
+ placeNudge();
+ if(!S.units.length){
+  g.save();g.direction='rtl';g.textAlign='center';g.fillStyle='#8a857a';
+  g.font='600 13px "Noto Sans Arabic",Tahoma,sans-serif';
+  g.fillText('ضيف وحدات من الشريط اللي تحت، وشوف المطبخ بيتكوّن هنا',W/2,H-18);g.restore();
+ }
+}
+
+/* ---------- ٣) عرض مجسم 3D (three.js) — نفس المشروع ونفس الوحدات ---------- */
+let T3 = null, loopOn = false;
+function hex2(n) { return '#' + n.toString(16).padStart(2, '0'); }
+function shadeHex(hex, k) {
+ let h = String(hex || '#cccccc').replace('#', '');
+ if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+ let r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16);
+ if (!isFinite(r)) { r = 204; g = 204; b = 204; }
+ const f = v => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)));
+ return '#' + [f(r), f(g), f(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+function tileTexture(THREE) {
+ const c = document.createElement('canvas'); c.width = c.height = 256;
+ const x = c.getContext('2d');
+ x.fillStyle = '#f4f3ee'; x.fillRect(0, 0, 256, 256);
+ x.fillStyle = '#fbfaf6'; x.fillRect(2, 2, 122, 122); x.fillRect(132, 132, 122, 122);
+ x.fillStyle = '#f7f6f1'; x.fillRect(132, 2, 122, 122); x.fillRect(2, 132, 122, 122);
+ x.strokeStyle = '#e2ded1'; x.lineWidth = 3; x.strokeRect(0, 0, 128, 128); x.strokeRect(128, 0, 128, 128);
+ x.strokeRect(0, 128, 128, 128); x.strokeRect(128, 128, 128, 128);
+ const t = new THREE.CanvasTexture(c);
+ t.wrapS = t.wrapT = THREE.RepeatWrapping;
+ t.colorSpace = THREE.SRGBColorSpace;
+ return t;
+}
+async function ensure3D() {
+ if (T3) return T3;
+ let THREE;
+ try { THREE = await import('./three.module.js'); }
+ catch (e) { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); }
+ const cv = document.getElementById('c3');
+ const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+ const SMALL = (window.innerWidth < 640);
+ renderer.setPixelRatio(Math.min(SMALL ? 1.6 : 2, window.devicePixelRatio || 1));
+ renderer.shadowMap.enabled = !SMALL;
+ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+ renderer.toneMapping = THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure = 1.02;
+ const scene = new THREE.Scene();
+ scene.background = new THREE.Color('#e7e3d8');
+ try{
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromEquirectangular(envTex(THREE)).texture;
+  pm.dispose();
+ }catch(e){}
+ const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+ scene.add(new THREE.HemisphereLight(0xfdfbf4, 0x8d8574, 0.26));
+ const key = new THREE.DirectionalLight(0xfff4e2, 3.6);
+ key.position.set(5.2, 6.8, 2.2);
+ key.castShadow = true;
+ key.shadow.mapSize.set(SMALL ? 1024 : 2048, SMALL ? 1024 : 2048);
+ key.shadow.camera.near = 0.5; key.shadow.camera.far = 30;
+ key.shadow.camera.left = -9; key.shadow.camera.right = 9;
+ key.shadow.camera.top = 9; key.shadow.camera.bottom = -9;
+ key.shadow.bias = -0.0008;key.shadow.radius = 3;key.shadow.normalBias = 0.02;
+ scene.add(key);
+ const fill = new THREE.DirectionalLight(0xdfe9ff, 0.30); fill.position.set(-5, 3.2, -2.5); scene.add(fill);
+ const rim = new THREE.DirectionalLight(0xffffff, 0.55); rim.position.set(-2, 2.2, 6); scene.add(rim);
+ const grp = new THREE.Group(); scene.add(grp);
+ const orb = { th: -0.72, ph: 1.05, r: 8, tgt: new THREE.Vector3() };
+ const apply = () => {
+  const sp = Math.max(0.12, Math.min(Math.PI / 2 - 0.02, orb.ph));
+  cam.position.set(orb.tgt.x + orb.r * Math.sin(sp) * Math.sin(orb.th), orb.tgt.y + orb.r * Math.cos(sp), orb.tgt.z + orb.r * Math.sin(sp) * Math.cos(orb.th));
+  cam.lookAt(orb.tgt);
+ };
+ let drag = null, moved = false, tpts = new Map(), pinch = null;
+ const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+ const pickUnit = (e) => {
+  const r2 = cv.getBoundingClientRect();
+  ndc.set(((e.clientX - r2.left) / r2.width) * 2 - 1, -((e.clientY - r2.top) / r2.height) * 2 + 1);
+  ray.setFromCamera(ndc, cam);
+  const hits = ray.intersectObjects(grp.children, true);
+  for (const h of hits) { let o = h.object; while (o) { if (o.userData && o.userData.unit) return o.userData.unit; o = o.parent; } }
+  return null;
+ };
+ cv.addEventListener('pointerdown', e => {
+  tpts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (tpts.size === 2) { const a = [...tpts.values()]; pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), r: orb.r }; drag = null; return; }
+  drag = { x: e.clientX, y: e.clientY }; moved = false; try { cv.setPointerCapture(e.pointerId) } catch (_) {}
+ });
+ cv.addEventListener('pointermove', e => {
+  if (tpts.has(e.pointerId)) tpts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (tpts.size >= 2 && pinch) {
+   const a = [...tpts.values()], d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+   if (pinch.d > 4) { orb.r = Math.max(1.2, Math.min(40, pinch.r * pinch.d / d)); apply(); render3D(); }
+   return;
+  }
+  if (!drag) return;
+  if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 1) moved = true;
+  orb.th -= (e.clientX - drag.x) * 0.008;
+  orb.ph -= (e.clientY - drag.y) * 0.006;
+  drag = { x: e.clientX, y: e.clientY };
+  apply(); render3D();
+ });
+ const up = (e) => {
+  tpts.delete(e.pointerId);
+  if (tpts.size < 2) pinch = null;
+  if (!moved && e.type === 'pointerup') {
+   const u = pickUnit(e);
+   if (u) { selectUnitObj(u); toast('الوحدة ' + (S.units.indexOf(u) + 1) + ': ' + (u.name || u.kind)); }
+  }
+  drag = null;
+ };
+ cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
+ cv.addEventListener('wheel', e => { e.preventDefault(); orb.r = Math.max(1.2, Math.min(40, orb.r * (e.deltaY < 0 ? 0.92 : 1.08))); apply(); render3D(); }, { passive: false });
+ T3 = { THREE, renderer, scene, cam, grp, orb, apply, tileTex: tileTexture(THREE) };
+ return T3;
+}
+function envTex(THREE){
+ const c=document.createElement('canvas');c.width=512;c.height=256;
+ const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#f7f8fb');gr.addColorStop(.45,'#e9e7e0');gr.addColorStop(.52,'#cfc9bb');gr.addColorStop(1,'#8e8778');
+ g.fillStyle=gr;g.fillRect(0,0,512,256);
+ const wg=g.createRadialGradient(120,70,4,120,70,90);
+ wg.addColorStop(0,'#ffffff');wg.addColorStop(1,'#ffffff00');
+ g.fillStyle=wg;g.fillRect(20,0,220,150);
+ const wg2=g.createRadialGradient(400,80,4,400,80,70);
+ wg2.addColorStop(0,'#fffdf2');wg2.addColorStop(1,'#fffdf200');
+ g.fillStyle=wg2;g.fillRect(320,10,170,140);
+ const t=new THREE.CanvasTexture(c);
+ t.mapping=THREE.EquirectangularReflectionMapping;
+ t.colorSpace=THREE.SRGBColorSpace;
+ return t;
+}
+function stoneTex(THREE,base){
+ const c=document.createElement('canvas');c.width=256;c.height=256;
+ const g=c.getContext('2d');
+ g.fillStyle=base||'#2E2E2E';g.fillRect(0,0,256,256);
+ g.strokeStyle='#ffffff59';g.lineWidth=1.5;
+ for(let i=0;i<34;i++){
+  g.beginPath();let x=Math.random()*256,y=Math.random()*256;g.moveTo(x,y);
+  for(let k=0;k<5;k++){x+=(Math.random()-.5)*90;y+=(Math.random()-.5)*90;g.lineTo(x,y)}
+  g.stroke();
+ }
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);
+ t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+function contactTex(THREE){
+ const c=document.createElement('canvas');c.width=128;c.height=128;
+ const g=c.getContext('2d');
+ const gr=g.createRadialGradient(64,64,6,64,64,62);
+ gr.addColorStop(0,'rgba(40,34,24,.55)');gr.addColorStop(.55,'rgba(40,34,24,.22)');gr.addColorStop(1,'rgba(40,34,24,0)');
+ g.fillStyle=gr;g.fillRect(0,0,128,128);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+function floorTex(THREE){
+ const c=document.createElement('canvas');c.width=512;c.height=512;
+ const g=c.getContext('2d');
+ g.fillStyle='#ded3bd';g.fillRect(0,0,512,512);
+ for(let i=0;i<6;i++){
+  const y=i*85;
+  g.fillStyle=i%2?'#d6cab2':'#e2d8c4';g.fillRect(0,y,512,84);
+  g.strokeStyle='#00000014';g.lineWidth=2;g.beginPath();g.moveTo(0,y);g.lineTo(512,y);g.stroke();
+  for(let k=0;k<3;k++){g.strokeStyle='#00000008';g.beginPath();g.moveTo(Math.random()*512,y);g.lineTo(Math.random()*512,y+84);g.stroke()}
+ }
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);
+ t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+function rbox(THREE,w,h,d,r){
+ r=Math.max(0.001,Math.min(r||0.004,Math.abs(w)/2-0.0005,Math.abs(h)/2-0.0005));
+ const sh=new THREE.Shape();
+ const x=-w/2,y=-h/2;
+ sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);
+ sh.lineTo(x+w,y+h-r);sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ sh.lineTo(x+r,y+h);sh.quadraticCurveTo(x,y+h,x,y+h-r);
+ sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:Math.max(0.004,d),bevelEnabled:true,bevelThickness:0.0026,bevelSize:0.0026,bevelSegments:1,curveSegments:2});
+ geo.translate(0,0,-Math.max(0.004,d)/2);
+ return geo;
+}
+function mat3(col, o) {
+ const THREE = T3.THREE;
+ o = o || {};
+ return new THREE.MeshStandardMaterial({
+  color: new THREE.Color(col || '#eeeeee'),
+  roughness: o.rough == null ? 0.55 : o.rough,
+  metalness: o.metal == null ? 0.04 : o.metal,
+  envMapIntensity: o.env == null ? 0.4 : o.env,
+  map: o.map || null
+ });
+}
+function box3(THREE, w, h, d, mat) { return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); }
+/* وحدة مطبخ من أجزاء: جسم + ضلف + مقابض + أدراج + بليسنت */
+function unitGroup(THREE, u, wCm, dCm, hCm, eCm) {
+ const M = 0.01;
+ const w = wCm * M, d = dCm * M, h = hCm * M, e = eCm * M;
+ const g = new THREE.Group();
+ const front = uCol(u);
+ const body = shadeHex(front, 0.93);
+ const metal = uMetal(u);
+ const isBase = uIs(u, BASKINDS), isWall = uIs(u, WALLKINDS), isTall = uIs(u, TALLKINDS);
+ const dstyle = (u.dstyle || 'plain');
+ const glassMat = new T3.THREE.MeshStandardMaterial({ color: new THREE.Color('#cfe3ea'), roughness: 0.08, metalness: 0.0, transparent: true, opacity: 0.55 });
+ const mraw = String(u.material || '');
+ const glossyM = /لامع|أكريليك|acrylic/i.test(mraw);
+ const aluM = /ألومنيوم|الومنيوم|aluminium|aluminum/i.test(mraw);
+ const fOpt = aluM ? { metal: 0.6, rough: 0.34 } : glossyM ? { metal: 0.15, rough: 0.16 } : { rough: 0.5 };
+ const frontMat = metal ? mat3(shadeHex(front, 1.0), { metal: 0.85, rough: 0.28 }) : mat3(glossyM ? shadeHex(front, 1.02) : front, fOpt);
+ const handleKind = (u.handle || 'bar');
+ const bodyMat = metal ? mat3('#c9ccce', { metal: 0.8, rough: 0.3 }) : mat3(body, { rough: glossyM ? 0.35 : 0.62 });
+ const handleMat = mat3('#2f2f2f', { metal: 0.85, rough: 0.3 });
+ const finish = String(u.finish || 'matte');
+ const fFront = finish === 'gloss' ? mat3(shadeHex(front, 1.03), { metal: metal ? 0.85 : 0.12, rough: metal ? 0.26 : 0.12 }) : frontMat;
+ const fbox = (w2, h2, dep, mt) => new THREE.Mesh(rbox(THREE, Math.max(0.01, w2), Math.max(0.01, h2), dep || 0.018, 0.0035), mt || fFront);
+
+ if (u.kind === 'hood') {
+  const hoodMat = mat3('#c9ccce', { metal: 0.9, rough: 0.25 });
+  const chin = box3(THREE, w, 0.10 * M * 10, d * 0.9, hoodMat); chin.position.set(0, e + h - 0.06, 0); g.add(chin);
+  const bodyH = Math.max(0.06, h - 0.12);
+  const bod = box3(THREE, w * 0.55, bodyH, d * 0.6, hoodMat); bod.position.set(0, e + h - 0.12 - bodyH / 2, -0.02); g.add(bod);
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+ }
+ /* الجسم */
+ const carc = box3(THREE, Math.max(0.02, w - 0.004), Math.max(0.02, h - 0.002), Math.max(0.02, d - 0.02), bodyMat);
+ carc.position.set(0, h / 2, -0.01);
+ g.add(carc);
+ /* ظهر */
+ const back = box3(THREE, Math.max(0.02, w - 0.02), Math.max(0.02, h - 0.02), 0.008, mat3(shadeHex(body, 0.9), { rough: 0.8 }));
+ back.position.set(0, h / 2, -d / 2 + 0.006); g.add(back);
+ /* بليسنت */
+ if (isBase) {
+  const pl = box3(THREE, Math.max(0.02, w - 0.02), 0.10, Math.max(0.02, d - 0.08), mat3('#3a3a36', { rough: 0.85 }));
+  pl.position.set(0, 0.05, -0.04); g.add(pl);
+ }
+ /* الواجهة: ضلف أو أدراج */
+ const fz = d / 2 + 0.009;
+ const nDoors = +(u.doors || 0), nDr = +(u.drawers || 0);
+ const frontH = isBase ? h - 0.12 : h - 0.006;
+ const frontY0 = isBase ? 0.11 : 0.003;
+ if (!metal) {
+  const gapBack = box3(THREE, Math.max(0.02, w - 0.004), Math.max(0.02, frontH), 0.004, mat3('#2a2a28', { rough: 0.9 }));
+  gapBack.position.set(0, frontY0 + frontH / 2, fz - 0.008); g.add(gapBack);
+  const mix = String(u.mix || '');
+  let doorY0 = frontY0, doorH = frontH;
+  if (mix === 'top' || mix === 'bottom') {
+   const bandH = Math.min(frontH * 0.32, 0.22);
+   doorH = Math.max(0.05, frontH - bandH - 0.004);
+   doorY0 = mix === 'top' ? frontY0 : frontY0 + bandH + 0.004;
+   const bandY0 = mix === 'top' ? frontY0 + doorH + 0.004 : frontY0;
+   const dp = fbox(w - 0.008, bandH, 0.018, fFront);
+   dp.position.set(0, bandY0 + bandH / 2, fz); g.add(dp);
+   if ((u.handle || 'bar') !== 'hidden') {
+    const bhd = box3(THREE, Math.min(0.18, w * 0.55), 0.014, 0.028, handleMat);
+    bhd.position.set(0, bandY0 + bandH * 0.62, fz + 0.023); g.add(bhd);
+   }
+  }
+  if (nDr > 0 && nDoors === 0 && !mix) {
+   const gap = 0.006, dh = (frontH - gap * (nDr + 1)) / nDr;
+   for (let i = 0; i < nDr; i++) {
+    const p = fbox(w - 0.008, dh, 0.018, fFront);
+    p.position.set(0, frontY0 + gap + i * (dh + gap) + dh / 2, fz); g.add(p);
+    if ((u.handle || 'bar') !== 'hidden') {
+     const hd = box3(THREE, Math.min(0.18, w * 0.55), 0.014, 0.028, handleMat);
+     hd.position.set(0, p.position.y + dh * 0.28, fz + 0.023); g.add(hd);
+    }
+   }
+  } else {
+   const nd = Math.max(1, nDoors || 1);
+   const gap = 0.006, dw = (w - gap * (nd + 1)) / nd;
+   for (let i = 0; i < nd; i++) {
+    const p = fbox(dw, doorH, 0.018, dstyle === 'glass' ? glassMat : fFront);
+    const x = -w / 2 + gap + i * (dw + gap) + dw / 2;
+    p.position.set(x, doorY0 + doorH / 2, fz); g.add(p);
+    if (dstyle === 'frame') {
+     const fb = Math.min(0.06, dw * 0.18);
+     const f1 = box3(THREE, Math.max(0.02, dw - fb * 2), Math.max(0.02, doorH - fb * 2), 0.008, mat3(shadeHex(front, 0.97), { rough: 0.45 }));
+     f1.position.set(x, doorY0 + doorH / 2, fz + 0.011); g.add(f1);
+    } else if (dstyle === 'louver') {
+     const nSlat = Math.max(4, Math.round(doorH / 0.09));
+     for (let k = 1; k < nSlat; k++) {
+      const sl = box3(THREE, Math.max(0.02, dw - 0.012), 0.006, 0.012, mat3(shadeHex(front, 0.86), { rough: 0.6 }));
+      sl.position.set(x, doorY0 + (doorH * k / nSlat), fz + 0.012); g.add(sl);
+     }
+    }
+    /* المقبض حسب اختيار العميل */
+    if (handleKind !== 'hidden') {
+     const hx = (nd === 1) ? x + dw / 2 - 0.03 : (i % 2 === 0 ? x + dw / 2 - 0.025 : x - dw / 2 + 0.025);
+     const hy = isBase ? (doorY0 + doorH - 0.09) : (doorY0 + 0.09);
+     if (handleKind === 'cup') {
+      const cp = box3(THREE, 0.07, 0.025, 0.02, handleMat);
+      cp.position.set(hx, hy + 0.04, fz + 0.02); g.add(cp);
+     } else {
+      const hd = box3(THREE, 0.016, 0.11, 0.03, handleMat);
+      hd.position.set(hx, hy, fz + 0.024); g.add(hd);
+     }
+    }
+   }
+  }
+ }
+ g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+ return g;
+}
+function build3D() {
+ const { THREE, grp, tileTex } = T3;
+ const M = 0.01;
+ while (grp.children.length) { const c = grp.children.pop(); if (c.geometry) c.geometry.dispose(); }
+ const r = S.room;
+ const W = r.w * M, D = r.d * M, Hh = (r.h || 270) * M;
+ /* أرضية */
+ const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat3('#d9cfb8', { rough: 0.62, env: 0.35, map: (T3.floor = T3.floor || floorTex(THREE)) }));
+ floor.rotation.x = -Math.PI / 2; floor.position.set(W / 2, 0, D / 2); floor.receiveShadow = true; grp.add(floor);
+ /* حيطة خلفية + جانبية */
+ const wallMat = mat3('#efe9da', { rough: 0.95, env: 0.25 });
+ const w1 = new THREE.Mesh(new THREE.PlaneGeometry(W, Hh), wallMat);
+ w1.position.set(W / 2, Hh / 2, 0.002); w1.receiveShadow = true; grp.add(w1);
+ const w2 = new THREE.Mesh(new THREE.PlaneGeometry(D, Hh), wallMat);
+ w2.rotation.y = Math.PI / 2; w2.position.set(0.002, Hh / 2, D / 2); w2.receiveShadow = true; grp.add(w2);
+ /* بلاط الظهر */
+ const tileMat = mat3('#ffffff', { rough: 0.35, map: tileTex });
+ const addSplash = (cx, cz, len, rotY) => {
+  const hgt = Math.max(0.2, Math.min(Hh, 1.5) - 0.9);
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(len, hgt), tileMat);
+  p.rotation.y = rotY; p.position.set(cx, 0.9 + hgt / 2, cz); p.receiveShadow = true; grp.add(p);
+ };
+ /* الوحدات */
+ S.units.forEach(u => {
+  const b = wallBox(u), zz = uZ(u);
+  const wCm = b.x2 - b.x1, dCm = b.y2 - b.y1;
+  const wall = wallPick(u);
+  const g = unitGroup(THREE, u, wCm, dCm, zz[1] - zz[0], zz[0]);
+  const cx = (b.x1 + b.x2) / 2 * M, cz = (b.y1 + b.y2) / 2 * M;
+  let rotY = 0;
+  if (wall === 'B') rotY = Math.PI;
+  else if (wall === 'C') rotY = Math.PI / 2;
+  else if (wall === 'D') rotY = -Math.PI / 2;
+  g.position.set(cx, 0, cz);
+  g.rotation.y = rotY;
+  g.userData.unit = u;
+  grp.add(g);
+  try{
+   T3.ctex = T3.ctex || contactTex(THREE);
+   const cw=Math.max(0.2,(b.x2-b.x1)*M*1.30), cd=Math.max(0.2,(b.y2-b.y1)*M*1.30);
+   const sp=new THREE.Mesh(new THREE.PlaneGeometry(cw,cd),new THREE.MeshBasicMaterial({map:T3.ctex,transparent:true,depthWrite:false,opacity:0.55}));
+   sp.rotation.x=-Math.PI/2;sp.position.set(cx,0.004,cz);sp.renderOrder=1;grp.add(sp);
+  }catch(e){}
+  /* سطح العمل ٣ سم بارز */
+  if (uIs(u, BASKINDS)) {
+   const ctMat = mat3(S.def.counter || '#2E2E2E', { rough: 0.18, metal: 0.06, map: (T3.stone = T3.stone || stoneTex(THREE, S.def.counter || '#2E2E2E')) });
+   const ct = new THREE.Mesh(rbox(THREE, wCm * M + 0.004, 0.03, dCm * M + 0.04, 0.004), ctMat);
+   ct.position.set(cx, zz[1] * M + 0.015, cz + 0.008);
+   ct.castShadow = true; ct.receiveShadow = true; grp.add(ct);
+   if (u.kind === 'sink') {
+    const bowl = box3(THREE, wCm * M * 0.72, 0.014, dCm * M * 0.6, mat3('#b9bec1', { metal: 0.9, rough: 0.22 }));
+    bowl.position.set(cx, zz[1] * M + 0.031, cz + 0.004); grp.add(bowl);
+   }
+   if (u.kind === 'hob') {
+    const hob = box3(THREE, wCm * M * 0.8, 0.008, dCm * M * 0.7, mat3('#1b1b1b', { rough: 0.15, metal: 0.2 }));
+    hob.position.set(cx, zz[1] * M + 0.034, cz + 0.004); grp.add(hob);
+   }
+  }
+ });
+ /* بلاط ظهر على الحيطة اللي فيها وحدات سفلية */
+ ['A', 'B', 'C', 'D'].forEach(w => {
+  const rows = rowsOn(w);
+  if (!rows.length) return;
+  const base = rows.filter(rw => uIs(rw.u, BASKINDS));
+  if (!base.length) return;
+  const a0 = Math.min.apply(null, base.map(rw => rw.a0)), a1 = Math.max.apply(null, base.map(rw => rw.a1));
+  const len = (a1 - a0) * M, mid = (a0 + a1) / 2 * M;
+  const hgt = Math.max(0.25, Math.min(Hh - 0.9, 0.65));
+  if (w === 'A') { const p = new THREE.Mesh(new THREE.PlaneGeometry(len, hgt), tileMat); p.position.set(mid, 0.9 + hgt / 2, 0.006); p.receiveShadow = true; grp.add(p); }
+  if (w === 'C') { const p = new THREE.Mesh(new THREE.PlaneGeometry(len, hgt), tileMat); p.rotation.y = Math.PI / 2; p.position.set(0.006, 0.9 + hgt / 2, mid); p.receiveShadow = true; grp.add(p); }
+ });
+}
+function frame3D() {
+ const { cam, renderer, orb } = T3;
+ const cv = document.getElementById('c3');
+ const W = cv.clientWidth || 320, H = cv.clientHeight || 320;
+ renderer.setSize(W, H, false);
+ cam.aspect = W / Math.max(1, H); cam.updateProjectionMatrix();
+ const r = S.room, M = 0.01;
+ const Wm = r.w * M, Dm = r.d * M, Hm = (r.h || 270) * M;
+ const cnt2 = { A:0, B:0, C:0, D:0 };
+ S.units.forEach(u => { const w = wallPick(u); if (w) cnt2[w]++; });
+ let mw2 = 'A';
+ Object.keys(cnt2).forEach(k => { if (cnt2[k] > cnt2[mw2]) mw2 = k; });
+ const rows = rowsOn(mw2);
+ let cx = Wm / 2, cz = Dm / 2, span = Math.max(Wm, Dm);
+ if (rows.length) {
+  const a0 = Math.min.apply(null, rows.map(x => x.a0)), a1 = Math.max.apply(null, rows.map(x => x.a1));
+  const mid = (a0 + a1) / 2 * M;
+  if (mw2 === 'A') { cx = mid; cz = 0.2; }
+  else if (mw2 === 'B') { cx = mid; cz = Dm - 0.2; }
+  else if (mw2 === 'C') { cx = 0.2; cz = mid; }
+  else { cx = Wm - 0.2; cz = mid; }
+  span = (a1 - a0) * M;
+ }
+ orb.tgt.set(cx, Hm * 0.40, cz);
+ orb.r = Math.max(Wm, Dm, span * 1.35) * 1.30 + 1.4;
+ if (cam.aspect < 1) orb.r *= Math.min(1.8, 1 / cam.aspect);
+ /* الكاميرا قصاد الحيطة اللي فيها أكبر شغل، بزاوية ٣/٤ */
+ const cnt = { A:0, B:0, C:0, D:0 };
+ S.units.forEach(u => { const w = wallPick(u); if (w) cnt[w]++; });
+ let mw = 'A';
+ Object.keys(cnt).forEach(k => { if (cnt[k] > cnt[mw]) mw = k; });
+ const angOf = { A:0, C:Math.PI / 2, B:Math.PI, D:-Math.PI / 2 };
+ orb.th = (angOf[mw] || 0) + 0.62;
+ orb.ph = 1.0;
+ T3.apply();
+}
+function render3D() { if (T3) T3.renderer.render(T3.scene, T3.cam); }
+function show3D() {
+ const cv3 = document.getElementById('c3'), cvd = document.getElementById('d');
+ cv3.hidden = false; cvd.hidden = true;
+ ensure3D().then(() => {
+  build3D(); frame3D(); render3D();
+  window.__kp3 = true;
+  window.__kp3api = { build: build3D, frame: frame3D, render: render3D, orb: T3.orb };
+ }).catch(() => {
+  cv3.hidden = true; cvd.hidden = false;
+  V.mode = 'front'; fitView(); drawDesign();
+  document.querySelectorAll('#vbar button').forEach(x => x.classList.toggle('on', x.dataset.v === 'front'));
+  toast('الجهاز ده مش قادر يعرض 3D — بنعرض الواجهة');
+ });
+}
+function hide3D() {
+ loopOn = false;
+ const cv3 = document.getElementById('c3'), cvd = document.getElementById('d');
+ if (cv3) cv3.hidden = true;
+ if (cvd) cvd.hidden = false;
+}
+window.addEventListener('resize', () => { if (V.mode === '3d' && T3) { frame3D(); render3D(); } });
+
+/* ---------- لوحة شكل الوحدة ---------- */
+let USEL = 0;
+function uList() { return S.units; }
+function curU() { const l = uList(); if (!l.length) return null; if (USEL >= l.length) USEL = 0; return l[USEL]; }
+function paintPanel() {
+ const sel = document.getElementById('usel'); if (!sel) return;
+ const l = uList();
+ if (!l.length) { sel.innerHTML = '<option>مفيش وحدات</option>'; return; }
+ const cur = curU();
+ sel.innerHTML = l.map((u, i) => '<option value="' + i + '"' + (i === USEL ? ' selected' : '') + '>' + (i + 1) + '. ' + (u.name || u.kind) + ' ' + u.w + '×' + u.d + '</option>').join('');
+ const ds = (cur && cur.dstyle) || 'plain';
+ const hd = (cur && cur.handle) || 'bar';
+ document.querySelectorAll('#uds button').forEach(b => b.classList.toggle('on', b.dataset.ds === ds));
+ document.querySelectorAll('#uhd button').forEach(b => b.classList.toggle('on', b.dataset.hd === hd));
+ const ms = (cur && cur.material) || '';
+ document.querySelectorAll('#ums button').forEach(b => b.classList.toggle('on', b.dataset.ms === ms));
+ const n = document.getElementById('udn'); if (n) n.textContent = String((cur && +cur.drawers) || 0);
+ const nd = document.getElementById('udon'); if (nd) nd.textContent = String((cur && +cur.doors) || 0);
+ const mxNow = (cur && cur.mix) || (cur && +cur.drawers > 0 && !(+cur.doors) ? 'drawers' : 'doors');
+ document.querySelectorAll('#umx button').forEach(b => b.classList.toggle('on', b.dataset.mx === mxNow));
+ const wv=document.getElementById('uwv'),hv=document.getElementById('uhv'),dv=document.getElementById('udv');
+ const mm=v=>String(Math.round((+v||0)*10));
+ if(wv)wv.value=cur?mm(cur.w):'';
+ if(hv)hv.value=cur?mm(cur.h):'';
+ if(dv)dv.value=cur?mm(cur.d):'';
+ const pv=document.getElementById('upos');
+ if(pv){const hz=cur?((cur.rot%180)===0):true;pv.value=cur?mm(hz?cur.x:cur.y):''}
+ paintBarSel();
+}
+function refresh() { paintPanel(); saveSoon(); if (V.mode === '3d') { if (T3) { build3D(); render3D(); } } else { fitView(); drawDesign(); } }
+document.getElementById('usel').onchange = e => { USEL = +e.target.value || 0; paintPanel(); };
+document.querySelectorAll('#uds button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.dstyle = b.dataset.ds; refresh(); });
+document.querySelectorAll('#uhd button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.handle = b.dataset.hd; refresh(); });
+document.querySelectorAll('#ums button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.material = b.dataset.ms; refresh(); toast('الخامة: ' + b.dataset.ms); });
+document.querySelectorAll('#umx button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; const k = b.dataset.mx;
+ if (k === 'doors') { u.mix = ''; u.drawers = 0; u.doors = Math.max(1, +u.doors || 2); }
+ else if (k === 'drawers') { u.mix = ''; u.doors = 0; u.drawers = Math.max(1, +u.drawers || 3); }
+ else { u.mix = k; u.doors = Math.max(1, +u.doors || 2); u.drawers = 0; }
+ refresh(); toast('الترتيب: ' + b.textContent.trim()); });
+document.getElementById('udop').onclick = () => { const u = curU(); if (!u) return; u.doors = Math.min(4, (+u.doors || 1) + 1); u.drawers = 0; refresh(); };
+document.getElementById('udom').onclick = () => { const u = curU(); if (!u) return; u.doors = Math.max(1, (+u.doors || 2) - 1); refresh(); };
+document.getElementById('udp').onclick = () => { const u = curU(); if (!u) return; u.drawers = Math.min(6, (+u.drawers || 0) + 1); u.doors = 0; refresh(); };
+document.getElementById('udm').onclick = () => { const u = curU(); if (!u) return; u.drawers = Math.max(0, (+u.drawers || 0) - 1); if (!u.drawers && !u.doors) u.doors = 1; refresh(); };
+document.getElementById('ucol').onclick = () => { const u=curU(); if(!u)return toast('اختار وحدة الأول'); window.UTARGET=true; paintUbar(); tab('colors'); toast('اختار لون الوحدة '+(S.units.indexOf(u)+1)); };
+document.getElementById('uall').onclick = () => { window.UTARGET=false; paintUbar(); toast('اللون بقى لكل الوحدات'); };
+document.getElementById('ucopycol').onclick = () => { const u=curU(); if(!u)return toast('اختار وحدة الأول'); const cc=uCol(u), code=u.color_code||''; S.units.forEach(x=>{x.col=cc; if(code)x.color_code=code;}); refresh(); toast('اللون اتنسخ لكل الوحدات'); };
+document.getElementById('ucopy').onclick = () => {
+ const u = curU(); if (!u) return toast('اختار وحدة الأول');
+ const sh = { dstyle: u.dstyle || 'plain', handle: u.handle || 'bar', drawers: +u.drawers || 0, doors: +u.doors || 0 };
+ S.units.forEach(x => { x.dstyle = sh.dstyle; x.handle = sh.handle; if (x.kind === u.kind || (uIs(x, BASKINDS) && uIs(u, BASKINDS))) { x.drawers = sh.drawers; x.doors = sh.doors; } });
+ refresh(); toast('اتنسخ لكل الوحدات');
+};
+
+/* ---------- سحب الوحدة بالإصبع (مسقط + واجهة) ---------- */
+const WT=12;
+function wallAxisSign(){
+ const wall=mainWall();
+ return (wall==='A'||wall==='B')?'x':'y';
+}
+function rotForWall(w){return w==='A'?0:w==='C'?90:w==='B'?180:270}
+function wallOfRot(rot){const r=((rot||0)%360+360)%360;return r===90?'C':r===180?'B':r===270?'D':'A'}
+function planWallOf(x,y){const r=S.room;const d={A:y,B:r.d-y,C:x,D:r.w-x};let k='A';['A','B','C','D'].forEach(w=>{if(d[w]<d[k])k=w});return k}
+function placeOnWall(u,w,along){
+ const r=S.room,L=(w==='A'||w==='B')?r.w:r.d;
+ u.rot=rotForWall(w);
+ const hz=(u.rot%180===0);
+ const halfW=(hz?u.w:u.d)/2, halfD=(hz?u.d:u.w)/2;
+ const a=Math.max(halfW,Math.min(L-halfW,along));
+ if(w==='A'){u.x=a;u.y=halfD}
+ else if(w==='B'){u.x=a;u.y=r.d-halfD}
+ else if(w==='C'){u.y=a;u.x=halfD}
+ else {u.y=a;u.x=r.w-halfD}
+}
+function snapAlong(u,w,along){
+ const r=S.room,L=(w==='A'||w==='B')?r.w:r.d;
+ const hz=(rotForWall(w)%180===0);
+ const halfW=(hz?u.w:u.d)/2;
+ let best=null,bd=9;
+ rowsOn(w).forEach(rw=>{ if(rw.u===u)return; [rw.a0-halfW,rw.a1+halfW].forEach(c=>{const dd=Math.abs(c-along);if(dd<bd){bd=dd;best=c}}) });
+ const a=(best!=null)?best:Math.round(along/5)*5;
+ return Math.max(halfW,Math.min(L-halfW,a));
+}
+function hitPlanUnit(x,y){
+ const list=S.units.slice().reverse();
+ const pad=8/V.s;
+ for(let i=0;i<list.length;i++){const b=wallBox(list[i]);
+  if(x>=b.x1-pad&&x<=b.x2+pad&&y>=b.y1-pad&&y<=b.y2+pad)return list[i]}
+ return null;
+}
+function hitFrontUnit(cx,cy){
+ if(V.mode!=='front')return null;
+ const wall=mainWall();
+ const L=(wall==='A'||wall==='B')?S.room.w:S.room.d;
+ const rows=rowsOn(wall);
+ for(let i=rows.length-1;i>=0;i--){
+  const rw=rows[i],u=rw.u,zz=uZ(u);
+  const sx1=(L-rw.a1)*V.s+V.ox, sx2=(L-rw.a0)*V.s+V.ox;
+  const sy1=(-zz[1])*V.s+V.oy, sy2=(-zz[0])*V.s+V.oy;
+  if(cx>=Math.min(sx1,sx2)-3&&cx<=Math.max(sx1,sx2)+3&&cy>=Math.min(sy1,sy2)-3&&cy<=Math.max(sy1,sy2)+3)return u;
+ }
+ return null;
+}
+function clampUnit(u){
+ const ax=wallAxisSign(),r=S.room;
+ if(ax==='x'){const h=u.w/2;u.x=Math.max(h,Math.min(r.w-h,u.x))}
+ else {const h=u.d/2;u.y=Math.max(h,Math.min(r.d-h,u.y))}
+}
+function nudgeUnit(u,cm){
+ const ax=wallAxisSign();
+ if(ax==='x')u.x=Math.max(u.w/2,Math.min(S.room.w-u.w/2,u.x+cm));
+ else u.y=Math.max(u.d/2,Math.min(S.room.d-u.d/2,u.y+cm));
+}
+function selectUnitObj(u,openPanel){
+ const i=S.units.indexOf(u); if(i<0)return;
+ USEL=i; paintPanel(); paintBarSel();
+ if(openPanel!==false){
+  closePal();openSheet();
+  const bd=document.getElementById('ubody'),tg=document.getElementById('utog');
+  if(bd){bd.hidden=false;bd.setAttribute('data-min','0');if(tg)tg.textContent='تفاصيل الوحدة ▴';if(typeof fitView==='function'){fitView();drawDesign()}}
+ }
+}
+function paintBarSel(){
+ const s2=document.getElementById('sel'); if(!s2)return;
+ if(!S.units.length){s2.innerHTML='<option>مفيش وحدات</option>';return}
+ s2.innerHTML=S.units.map((u,i)=>'<option value="'+i+'"'+(i===USEL?' selected':'')+'>'+(i+1)+'. '+(u.name||u.kind)+'</option>').join('');
+}
+(function(){
+ const cv=document.getElementById('d'); if(!cv)return;
+ const pts=new Map(); let st=null,pinch=null,lastTap=0;
+ const R=()=>cv.getBoundingClientRect();
+ const toRoom=(cx,cy)=>{const r=R();return{x:(cx-r.left-V.ox)/V.s,y:(cy-r.top-V.oy)/V.s}};
+ cv.addEventListener('pointerdown',e=>{
+  if(V.mode==='3d')return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){const a=[...pts.values()];pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),s:V.s};st=null;return}
+  const p=toRoom(e.clientX,e.clientY);
+  let u=null;
+  if(V.mode==='plan')u=hitPlanUnit(p.x,p.y);
+  else if(V.mode==='front'){const r=R();u=hitFrontUnit(e.clientX-r.left,e.clientY-r.top)}
+  if(u){
+   selectUnitObj(u);
+   st={kind:'unit',u:u,p0:p,u0:{x:u.x,y:u.y},moved:false};
+   try{cv.setPointerCapture(e.pointerId)}catch(_){}
+   cv.style.cursor='grabbing';
+   if(e.cancelable)e.preventDefault();
+  }else{
+   st={kind:'pan',c0:{x:e.clientX,y:e.clientY},o:{x:V.ox,y:V.oy},moved:false};
+  }
+ },{passive:false});
+ cv.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size>=2&&pinch){
+   const a=[...pts.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),r=R();
+   if(pinch.d>4){zoomAt((pinch.s*d/pinch.d)/V.s,(a[0].x+a[1].x)/2-r.left,(a[0].y+a[1].y)/2-r.top);drawDesign()}
+   if(e.cancelable)e.preventDefault();return;
+  }
+  if(!st)return;
+  if(st.kind==='pan'){
+   const dx=e.clientX-st.c0.x,dy=e.clientY-st.c0.y;
+   if(Math.abs(dx)+Math.abs(dy)>3)st.moved=true;
+   V.ox=st.o.x+dx;V.oy=st.o.y+dy;drawSoon();
+   if(e.cancelable)e.preventDefault();return;
+  }
+  const p=toRoom(e.clientX,e.clientY),u=st.u;
+  if(Math.abs(p.x-st.p0.x)+Math.abs(p.y-st.p0.y)>1.5)st.moved=true;
+  if(V.mode==='plan'){
+   if(u.kind==='island'){
+    u.x=Math.max(u.w/2,Math.min(S.room.w-u.w/2,p.x));
+    u.y=Math.max(u.d/2,Math.min(S.room.d-u.d/2,p.y));
+   }else{
+    const w=planWallOf(p.x,p.y);
+    placeOnWall(u,w,snapAlong(u,w,(w==='A'||w==='B')?p.x:p.y));
+   }
+  }else{
+   const dx=p.x-st.p0.x;
+   if(wallAxisSign()==='x')u.x=st.u0.x-dx; else u.y=st.u0.y-dx;
+   clampUnit(u);
+  }
+  drawSoon();saveSoon();
+  if(e.cancelable)e.preventDefault();
+ },{passive:false});
+ const end=e=>{
+  pts.delete(e.pointerId);
+  if(pts.size<2)pinch=null;
+  if(st){
+   const was=st;st=null;cv.style.cursor='';
+   if(was.kind==='unit'&&!was.moved){
+    const n=Date.now();
+    if(n-lastTap<330){setMode('3d');lastTap=0}else{lastTap=n}
+   }
+   if(was.kind==='pan'&&!was.moved){deselect()}
+   paintBarSel();
+  }
+  if(pts.size===0)st=null;
+ };
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ cv.addEventListener('wheel',e=>{e.preventDefault();const r=R();zoomAt(e.deltaY<0?1.12:1/1.12,e.clientX-r.left,e.clientY-r.top);drawDesign()},{passive:false});
+})();
+
+/* ---------- نسخ الوحدة ---------- */
+document.getElementById('bDup').onclick=()=>{
+ const u=curU();if(!u)return toast('اختار وحدة الأول');
+ const c=JSON.parse(JSON.stringify(u));
+ c.id=(Date.now()%100000)+Math.floor(Math.random()*999);
+ const ax=wallAxisSign();
+ if(ax==='x')c.x=Math.min(S.room.w-c.w/2,u.x+(u.w||60));
+ else c.y=Math.min(S.room.d-c.d/2,u.y+(u.w||60));
+ S.units.push(c);USEL=S.units.length-1;
+ refresh();fitView();drawDesign();toast('اتنسخت: '+(c.name||c.kind));
+};
+
+document.getElementById('umvL').onclick=()=>{const u=curU();if(!u)return;nudgeUnit(u,5);drawDesign();saveSoon()};
+document.getElementById('umvR').onclick=()=>{const u=curU();if(!u)return;nudgeUnit(u,-5);drawDesign();saveSoon()};
+
+/* ---------- تفاصيل الوحدة: تتطوى على الموبايل عشان الرسم يبان ---------- */
+(function(){
+ const bd=document.getElementById('ubody'),tg=document.getElementById('utog');
+ if(!bd||!tg)return;
+ const small=window.matchMedia('(max-width:470px)').matches;
+ let open=!small;
+ const paint=()=>{bd.hidden=!open;tg.textContent=open?'تفاصيل الوحدة ▴':'تفاصيل الوحدة ▾';if(small)bd.setAttribute('data-min',open?'0':'1')};
+ tg.onclick=()=>{open=!open;paint();if(typeof fitView==='function'){fitView();drawDesign()}};
+ paint();
+})();
+
+document.getElementById('uadd').onclick=()=>{openPal()};
+
+paintPanel();
+function buildPal(){
+ const box=document.getElementById('pal');if(!box)return;
+ box.innerHTML='';
+ LIB.forEach(g=>{
+  const h=document.createElement('div');
+  h.style.cssText='font-size:12px;font-weight:800;color:#6b675c;margin:8px 0 4px';
+  h.textContent=g.g;box.appendChild(h);
+  const row=document.createElement('div');
+  row.style.cssText='display:flex;flex-wrap:wrap;gap:5px';
+  g.items.forEach(it=>{
+   const b2=document.createElement('button');
+   b2.textContent=it.n;b2.style.cssText='font-size:12px;padding:6px 8px;min-height:32px;border-radius:9px';
+   b2.onclick=()=>addItem(it);
+   row.appendChild(b2);
+  });
+  box.appendChild(row);
+ });
+}
+function addItem(it,at){
+ const u=JSON.parse(JSON.stringify(it));
+ u.name=it.name||it.n||u.name||u.kind;
+ u.id=(S.units.reduce((a,x)=>Math.max(a,x.id||0),0)+1);
+ const r=S.room;
+ if(u.kind==='island'){
+  u.rot=0;u.e=0;
+  u.x=at?Math.max(u.w/2,Math.min(r.w-u.w/2,at.x)):r.w/2;
+  u.y=at?Math.max(u.d/2,Math.min(r.d-u.d/2,at.y)):r.d/2;
+ }else{
+  const w=at?planWallOf(at.x,at.y):mainWall();
+  const L=(w==='A'||w==='B')?r.w:r.d;
+  const hz=(rotForWall(w)%180===0);
+  const halfW=(hz?(u.w||60):(u.d||60))/2;
+  let along;
+  if(at){along=(w==='A'||w==='B')?at.x:at.y}
+  else{const rows=rowsOn(w);let end=0;rows.forEach(rw=>{end=Math.max(end,rw.a1)});along=rows.length?Math.min(L-halfW,Math.max(halfW,L/2)):halfW+0.5}
+  placeOnWall(u,w,Math.max(halfW,Math.min(L-halfW,along)));
+  u.e=null;
+  if(['wall','wallcorner'].indexOf(u.kind)>=0)u.e=(it.e!=null?it.e:140);
+  else if(['hood','shelf','duct','spice','rail'].indexOf(u.kind)>=0)u.e=(it.e!=null?it.e:150);
+  else if(['tall','oven','fridge'].indexOf(u.kind)>=0)u.e=0;
+  else if(u.kind==='window'||u.kind==='door'||u.kind==='opening')u.e=(it.e!=null?it.e:0);
+  else u.e=0;
+ }
+ if(!u.col)u.col=S.def.front;
+ S.units.push(u);USEL=S.units.length-1;
+ if(V.mode==='3d')setMode('plan');
+ paintPanel();paintBarSel();fitView();drawDesign();saveSoon();
+ closePal();
+ toast('اتضافت — اسحبها بإصبعك على الحيطة');
+}
+window.UTARGET=false;
+function paintUbar(){const b=document.getElementById('ubar');if(!b)return;b.hidden=!window.UTARGET;const u=(typeof curU==='function')?curU():null;const t=document.getElementById('ubtxt');if(t)t.textContent=(window.UTARGET&&u)?('بتلوّن الوحدة '+(S.units.indexOf(u)+1)+' — '+(u.name||u.kind||'')):'';}
+let CTAB='fav';
+function buildColours(q){
+ const g=document.getElementById('cg');if(!g)return;
+ const s2=(q||'').trim().toLowerCase();
+ let list;
+ if(s2){
+  list=[].concat(FAV,RAL,WOODS).filter(c=>((c.code||'')+' '+(c.name||'')).toLowerCase().indexOf(s2)>-1).slice(0,300);
+ }else{
+  list=CTAB==='ral'?RAL.slice(0,300):(CTAB==='wood'?WOODS:FAV);
+ }
+ g.innerHTML='';
+ list.forEach(c=>{
+  const d=document.createElement('button');
+  d.style.cssText='border:1.5px solid #e6e2d6;border-radius:9px;padding:4px;background:#fff;font-size:10px;line-height:1.2';
+  const lab=/^RAL/.test(c.code||'')?c.code.replace('RAL ',''):(c.code||'').replace('WOOD ','');
+  d.innerHTML='<div style="height:30px;border-radius:6px;background:'+c.hex+';border:1px solid #0001'+(c.wood?';background-image:repeating-linear-gradient(90deg,#0000 0 3px,#00000012 3px 5px)':'')+'"></div><div style="margin-top:3px;font-weight:700">'+lab+'</div>';
+  d.title=c.name+' — '+c.hex;
+  d.onclick=()=>{
+   if(window.UTARGET){
+    const u=(typeof curU==='function')?curU():null;
+    if(u){
+     u.col=c.hex;u.color_code=c.code;
+     if(c.wood){u.material='خشب';u.wood=1}
+     refresh();paintUbar();toast('الوحدة '+(S.units.indexOf(u)+1)+': '+c.name);
+     return;
+    }
+   }
+   S.def.front=c.hex;if(c.wood)S.def.mode='wood';
+   refresh();drawDesign();toast('الواجهات: '+c.name);
+  };
+  g.appendChild(d);
+ });
+ const tabs=document.querySelectorAll('#ctabs button');
+ tabs.forEach(b=>{b.classList.toggle('on',b.dataset.ct===CTAB&&!s2);b.onclick=()=>{CTAB=b.dataset.ct;buildColours('');const qi=document.getElementById('cq');if(qi)qi.value=''}});
+ const fin=document.querySelectorAll('#ufin button');
+ fin.forEach(b=>{const u=(typeof curU==='function')?curU():null;b.classList.toggle('on',((u&&u.finish)||'matte')===b.dataset.fin);
+  b.onclick=()=>{const u2=(typeof curU==='function')?curU():null;if(!u2)return toast('اختار وحدة الأول');u2.finish=b.dataset.fin;refresh();buildColours('');toast('التشطيب: '+(b.dataset.fin==='gloss'?'لامع':'مطفي'))}});
+}
+function tab(n){
+ const d=n==='design';
+ document.getElementById('pane-design').hidden=!d;
+ document.getElementById('pane-colors').hidden=(n!=='colors');
+ document.getElementById('pane-sheet').hidden=(n!=='sheet');
+ document.getElementById('pane-work').hidden=(n!=='work');
+ const bar=document.getElementById('bar'),note=document.getElementById('note');
+ if(bar)bar.hidden=!d; if(note)note.hidden=!d;
+document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
+ if(d)drawDesign();else if(n==='sheet'&&!document.getElementById('shot').src)draw();else if(n==='work')drawWork();
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+document.querySelectorAll('#vbar button').forEach(b=>b.onclick=()=>{
+ V.mode=b.dataset.v;
+ document.querySelectorAll('#vbar button').forEach(x=>x.classList.toggle('on',x===b));
+ if(V.mode==='3d'){show3D()}else{hide3D();fitView();drawDesign()}
+});
+document.getElementById('bGen').onclick=()=>{toast('بجهّز المسقط…');setTimeout(()=>{draw();tab('sheet')},30)};
+window.addEventListener('resize',()=>{if(!document.getElementById('pane-design').hidden)drawDesign()});
+function tab(n){
+ const d=n==='design';
+ document.getElementById('pane-design').hidden=!d;
+ document.getElementById('pane-colors').hidden=(n!=='colors');
+ document.getElementById('pane-sheet').hidden=(n!=='sheet');
+ document.getElementById('pane-work').hidden=(n!=='work');
+ const bar=document.getElementById('bar'),note=document.getElementById('note');
+ if(bar)bar.hidden=!d; if(note)note.hidden=!d;
+document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
+ if(d)drawDesign();else if(n==='sheet'&&!document.getElementById('shot').src)draw();else if(n==='work')drawWork();
+}
+
+/* ---------------- JSON export: نفس شكل اللي طلبه العميل ---------------- */
+const KIND_AR={opening:'فتحة',base:'سفلية',drawer:'سفلية أدراج',corner:'ركنة',cornerL:'ركنة L',sink:'سفلية حوض',hob:'سفلية بوتاجاز',dw:'سفلية غسالة',micro:'سفلية ميكروويف',wall:'علوية',wallcorner:'علوية ركنة',tall:'تسليح',oven:'تسليح فرن',fridge:'تسليح تلاجة',island:'جزيرة',shelf:'رفوف',spice:'توابل',rail:'سكة',duct:'مدخنة',hood:'شفاط',window:'شباك',door:'باب'};
+function colName(hex){
+ const h=(hex||'').toUpperCase();if(!h)return '';
+ const NAMED={'#F2EDE2':'أبيض كريمي','#FFFFFF':'أبيض','#2E2E2E':'أسود مطفي','#A5A8A6':'ألومنيوم فضي'};
+ const all=[].concat(typeof FAV!=='undefined'?FAV:[],typeof RAL!=='undefined'?RAL:[]);
+ const f=all.find(c=>(c.hex||'').toUpperCase()===h);
+ return f?f.name:(NAMED[h]||h);
+}
+function matNorm(m){
+ const s=String(m||'');
+ if(/ستانلس/.test(s))return 'ستانلس';
+ if(/جهاز/.test(s))return 'جهاز';
+ if(/رخام|جرانيت|كوارتز|رخامة/.test(s))return 'رخامة';
+ if(/ألومنيوم|الومنيوم|بلاستيك/.test(s))return 'ألومنيوم';
+ return 'MDF';
+}
+function colCode(hex){
+ const h=(hex||'').toUpperCase();if(!h)return '';
+ const all=[].concat(typeof FAV!=='undefined'?FAV:[],typeof RAL!=='undefined'?RAL:[]);
+ const f=all.find(c=>(c.hex||'').toUpperCase()===h);
+ if(!f)return '';
+ return /^RAL/i.test(f.code||'')?f.code:'';
+}
+function unitPieces(u){
+ const P=[],add=(part,l,n,w,m)=>{const L=Math.round((+l||0)*10);if(L>0)P.push({profile:part,code:'',length_mm:L,width_mm:Math.round((+w||0)*10),qty:Math.max(1,Math.round(n||1)),material:matNorm(m)})};
+ const alu=(S.def&&S.def.mode==='alu');
+ const mat=(u&&u.material)?matNorm(u.material):(alu?'ألومنيوم':'MDF');
+ const lower=['base','drawer','corner','cornerL','sink','hob','dw','micro','island'];
+ const upper=['wall','wallcorner','tall','oven','fridge'];
+ if(lower.indexOf(u.kind)>=0){
+  const kick=10,H=(u.h||85)-kick-4,D=u.d||60;
+  add('جنب',H,2,D-2,mat);add('قاعدة وسقف',(u.w||60)-0.8,2,D-2,mat);add('ظهر',(u.w||60)-0.8,1,D-2,'MDF');add('قايمة',(u.w||60)-1,1,kick,'ألومنيوم');
+  const mixC=String(u.mix||''), bandC=mixC?Math.min(H*0.32,22):0;
+  const dn=u.drawers?0:(u.doors||2);
+  if(dn)add('ضلفة',H-1-bandC,dn,((u.w||60)-0.8-0.5*(dn-1))/dn,mat);
+  const dr=mixC?1:(u.drawers||0);
+  if(dr)add('وش درج',(mixC?bandC:H/dr)-0.5,dr,(u.w||60)-1,mat);
+  if(u.kind==='sink')add('حوض',Math.min((u.w||60)-14,62),1,Math.min((u.d||60)-16,42),'ستانلس');
+  if(u.kind==='hob')add('بوتاجاز',(u.w||60)-10,1,(u.d||60)*0.6,'جهاز');
+  if(u.kind==='dw')add('غسالة أطباق',(u.w||60)-4,1,(u.d||60)-4,'جهاز');
+  add(u.kind==='island'?'رخامة الجزيرة':'رخامة',(u.w||60),1,(u.d||60),'رخامة');
+ }else if(upper.indexOf(u.kind)>=0){
+  const H=(u.h||70)-(u.kind==='wall'?1:10),D=u.d||32;
+  add('جنب',H,2,D-2,mat);add('قاعدة وسقف',(u.w||60)-0.8,2,D-2,mat);add('ظهر',(u.w||60)-0.8,1,D-2,'MDF');
+  add('رف',(u.w||60)-2,Math.max(1,u.rows||1),D*0.9,mat);
+  const mixU=String(u.mix||''), bandU=mixU?Math.min(H*0.32,22):0;
+  const dn=u.drawers?0:(u.doors||2);
+  if(dn)add('ضلفة',H-1-bandU,dn,((u.w||60)-0.8-0.5*(dn-1))/dn,mat);
+  if(mixU)add('وش درج',bandU-0.5,1,(u.w||60)-1,mat);
+  if(u.kind==='oven')add('فرن',(u.w||60)-6,1,56,'جهاز');
+  if(u.kind==='fridge')add('تلاجة',(u.w||60)-2,1,(u.d||60)-2,'جهاز');
+ }else if(u.kind==='shelf'||u.kind==='spice'||u.kind==='rail'||u.kind==='duct'||u.kind==='hood'){
+  add('لوح',(u.w||60),1,(u.d||30),mat);
+  if(u.kind==='shelf')add('حامل',(u.h||30)-3,2,2,'ستانلس');
+  if(u.kind==='duct')add('مدخنة',(u.h||60),1,(u.w||60),'ستانلس');
+ }else if(u.kind==='window'||u.kind==='door'||u.kind==='opening'){
+  const W=u.w||90,H=u.h||200,D=u.d||9;
+  add('حلق',H,2,D,'ألومنيوم');add('حلق',W,2,D,'ألومنيوم');
+  add('ضلفة',H-4,1,W-6,'ألومنيوم');add('زجاج',H-10,1,W-12,'زجاج');
+ }
+ return P;
+}
+
+/* ---------------- ورقة الورشة: قائمة القطع + بارات 6 م + هوالك ---------------- */
+function workRows(){
+ const rows=[];
+ S.units.forEach((u,i)=>{
+  unitPieces(u).forEach(p=>rows.push({n:i+1,name:String(u.name||u.kind||''),part:String(p.profile||''),len:+p.length_mm||0,wid:+p.width_mm||0,qty:Math.max(1,+p.qty||1),mat:String(p.material||'MDF')}));
+ });
+ return rows;
+}
+function barsFor(list,barLen,kerf){
+ const items=[];
+ list.forEach(o=>{for(let k=0;k<(+o.qty||1);k++)items.push(+o.len||0)});
+ items.sort((a,b)=>b-a);
+ const bars=[];
+ items.forEach(L=>{
+  let placed=false;
+  for(let i=0;i<bars.length;i++){const b=bars[i];const need=(b.used?kerf:0)+L;if(b.used+need<=barLen){b.used+=need;b.n++;placed=true;break}}
+  if(!placed)bars.push({used:L,n:1});
+ });
+ return bars;
+}
+function drawWork(){
+ const c=document.createElement('canvas');c.width=2000;c.height=1250;
+ const g=c.getContext('2d');
+ const F='"Noto Sans Arabic",Tahoma,Arial,sans-serif';
+ const INK='#141310',GREY='#6b675c',GOLD='#f5c21b';
+ g.fillStyle='#fff';g.fillRect(0,0,2000,1250);
+ g.fillStyle=GOLD;g.fillRect(0,0,2000,8);
+ g.direction='rtl';g.textAlign='right';g.textBaseline='top';
+ g.fillStyle=INK;g.font='900 42px '+F;g.fillText('ورقة ورشة — قائمة القطع',1944,34);
+ const rows=workRows();
+ const totalQ=rows.reduce((a,r)=>a+r.qty,0);
+ g.font='700 20px '+F;g.fillStyle=GREY;
+ g.fillText('مطبخ '+S.room.w+'×'+S.room.d+' سم · '+S.units.length+' وحدة · '+totalQ+' قطعة · كل المقاسات بالمليمتر · قص 3 مم',1944,88);
+ g.textAlign='left';g.fillStyle=INK;g.font='800 22px '+F;g.fillText('بتاع الوميتال',56,38);
+ g.font='600 17px '+F;g.fillStyle=GREY;g.fillText('01204433469 · 01155475556',56,70);
+ g.strokeStyle='#e6e2d6';g.lineWidth=1.5;g.beginPath();g.moveTo(56,122);g.lineTo(1944,122);g.stroke();
+ const cols=3,gap=16,cw=(1888-(cols-1)*gap)/cols,top=138,rowH=24,perCol=38;
+ for(let ci=0;ci<cols;ci++){
+  const x=1944-ci*(cw+gap)-cw;
+  const chunk=rows.slice(ci*perCol,(ci+1)*perCol);
+  g.fillStyle=GOLD;g.fillRect(x,top,cw,26);
+  const heads=['#','الوحدة','القطعة','الطول','العرض','العدد','الخامة'];
+  const ws=[32,Math.max(110,cw-32-130-62-62-52-78),130,62,62,52,78];
+  let cx=x+cw;
+  heads.forEach((h,i)=>{cx-=ws[i];g.fillStyle='#141310';g.font='800 15px '+F;g.textAlign='center';g.textBaseline='middle';g.fillText(h,cx+ws[i]/2,top+13)});
+  chunk.forEach((r,ri)=>{
+   const y=top+26+ri*rowH;
+   g.fillStyle=ri%2?'#faf8f1':'#fff';g.fillRect(x,y,cw,rowH);
+   const vals=[String(r.n),r.name,r.part,String(r.len),String(r.wid),String(r.qty),r.mat];
+   let x2=x+cw;
+   vals.forEach((v,i)=>{x2-=ws[i];g.fillStyle='#141310';g.font=(i===0?'800 14px ':'600 14px ')+F;g.textAlign='center';g.textBaseline='middle';
+    let t=String(v);
+    if(g.measureText(t).width>ws[i]-6){while(t.length>1&&g.measureText(t+'…').width>ws[i]-6)t=t.slice(0,-1);t=t+'…'}
+    g.fillText(t,x2+ws[i]/2,y+rowH/2)});
+  });
+  if(!chunk.length&&ci===0){g.fillStyle=GREY;g.font='600 16px '+F;g.textAlign='center';g.fillText('مفيش قطع',x+cw/2,top+40)}
+ }
+ const byMat={};
+ rows.forEach(r=>{const m=r.mat||'MDF';byMat[m]=byMat[m]||{len:0,qty:0};byMat[m].len+=r.len*r.qty;byMat[m].qty+=r.qty});
+ const lines=Object.keys(byMat).map(m=>{
+  const bars=barsFor(rows.filter(r=>r.mat===m).map(r=>({len:r.len,qty:r.qty})),6000,3);
+  const used=bars.reduce((a,b)=>a+b.used,0);
+  const waste=bars.length?(1-used/(bars.length*6000))*100:0;
+  return {m,bars:bars.length,len:byMat[m].len,qty:byMat[m].qty,waste};
+ });
+ const by=1096;
+ g.fillStyle=GOLD;g.fillRect(56,by,1888,26);
+ g.fillStyle=INK;g.font='800 17px '+F;g.textAlign='right';g.textBaseline='middle';
+ g.fillText('ملخص البارات (6 م للبار)',1944-12,by+13);
+ g.textAlign='center';g.fillText('الخامة',1100,by+13);g.fillText('عدد القطع',880,by+13);g.fillText('إجمالي الطول',640,by+13);g.fillText('عدد البارات',400,by+13);g.fillText('الهوالك',170,by+13);
+ lines.slice(0,4).forEach((l,ri)=>{
+  const y=by+26+ri*26;
+  g.fillStyle=ri%2?'#faf8f1':'#fff';g.fillRect(56,y,1888,26);
+  g.fillStyle=INK;g.font='600 16px '+F;g.textAlign='center';
+  g.fillText(l.m,1100,y+13);g.fillText(String(l.qty),880,y+13);g.fillText((l.len/1000).toFixed(1)+' م',640,y+13);
+  g.fillText(String(l.bars),400,y+13);g.fillText(l.waste.toFixed(1)+'%',170,y+13);
+ });
+ g.fillStyle=GREY;g.font='600 14px '+F;g.textAlign='right';
+ g.fillText('ورقة ورشة — بتاع الوميتال · '+(S.name||'مطبخ-1'),1944,1214);
+ const img=document.getElementById('wshot');if(img)img.src=c.toDataURL('image/png');
+ return c;
+}
+window.__workRows=workRows;
+function projectJSON(){
+ const units=S.units.map(u=>({unit:u.name||('وحدة '+u.id),type:KIND_AR[u.kind]||u.kind,
+  color:colName(u.col||S.def.front),color_code:colCode(u.col||S.def.front),
+  material:(u.material||((S.def&&S.def.mode==='alu')?'ألومنيوم':'MDF')),
+  unit_w_mm:Math.round((+u.w||0)*10),unit_d_mm:Math.round((+u.d||0)*10),unit_h_mm:Math.round((+u.h||0)*10),
+  pieces:unitPieces(u)}));
+ return {project:(S.name||'مطبخ-1'),units:units};
+}
+window.__projectJSON=projectJSON;
+document.getElementById('bMore').onclick=()=>{const m=document.getElementById('more');m.hidden=!m.hidden};
+document.getElementById('wGen').onclick=()=>{try{drawWork();toast('ورقة الورشة اتحدثت')}catch(e){toast('حصلت مشكلة في ورقة الورشة')}};
+document.getElementById('wPdf').onclick=()=>{try{const c=drawWork();const b=window.__planPdf(c);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ورقة-الورشة.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)}catch(e){toast('مشكلة في PDF')}};
+document.getElementById('wPng').onclick=()=>{try{const c=drawWork();const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='ورقة-الورشة.png';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1500)}catch(e){toast('مشكلة في التنزيل')}};
+document.getElementById('bFit').onclick=()=>{fitView();drawDesign();toast('ظبطنا الشاشة على المحتوى')};
+document.getElementById('bJson').onclick=()=>{
+ try{
+  const o=projectJSON();
+  const b=new Blob([JSON.stringify(o,null,1)],{type:'application/json;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(o.project||'project')+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast('اتصدّر: '+o.units.length+' وحدة — '+o.units.reduce((s,x)=>s+x.pieces.length,0)+' قطعة');
+ }catch(e){alert('مشكلة في التصدير: '+e.message)}
+};
+
+
+/* زرار 3D + رسالة لو الـ3D مش اتحمّل */
+(function(){
+ const b=document.getElementById('b3dgo');
+ if(b)b.onclick=()=>{location.href='kitchen-planner-3d.html'};
+ const q=location.search||'';
+ if(q.indexOf('from=3d')>-1){
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset-inline:10px;bottom:12px;z-index:50;background:#141310;color:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.6;box-shadow:0 6px 20px #0003';
+  d.innerHTML='الـ3D مش اتحمّل على الجهاز ده، فتحنالك نسخة 2D أسرع. <a href="kitchen-planner-3d.html" style="color:#f5c21b;font-weight:800">جرّب 3D تاني</a>';
+  document.body.appendChild(d);
+  setTimeout(()=>{d.style.transition='opacity .4s';d.style.opacity=0;setTimeout(()=>d.remove(),500)},9000);
+ }
+})();
+
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+document.getElementById('bGen').onclick=()=>{toast('بجهّز المسقط…');setTimeout(()=>{draw();tab('sheet')},30)};
+window.addEventListener('resize',()=>{if(!document.getElementById('pane-design').hidden){fitView();drawDesign()}});
+document.getElementById('cq').oninput=e=>buildColours(e.target.value);
+
+/* ================= مسقط من فوق: تحرير بالإصبع + مقاسات ================= */
+let _rafDraw=0;
+function drawSoon(){ if(_rafDraw) return; _rafDraw=requestAnimationFrame(()=>{_rafDraw=0; drawDesign();}); }
+function setMode(m){
+ V.mode=m;
+ document.querySelectorAll('#vbar button').forEach(x=>x.classList.toggle('on',x.dataset.v===m));
+ if(m==='3d'){show3D();return}
+ hide3D();
+ if(!document.getElementById('pane-design').hidden){fitView();drawDesign()}
+}
+function pDimH(g,x1,x2,y,txt,opt){
+ const px=1/V.s, fs=((opt&&opt.fs)||10.5)/V.s;
+ g.save();g.strokeStyle='#a8a294';g.lineWidth=px;g.setLineDash([]);
+ g.beginPath();g.moveTo(x1,y);g.lineTo(x2,y);g.stroke();
+ const tk=4/V.s;
+ g.beginPath();g.moveTo(x1,y-tk);g.lineTo(x1,y+tk);g.moveTo(x2,y-tk);g.lineTo(x2,y+tk);g.stroke();
+ if(txt){
+  g.font='700 '+fs+'px "Noto Sans Arabic",Tahoma,sans-serif';g.textAlign='center';g.textBaseline='middle';
+  const tw=g.measureText(txt).width;
+  if(Math.abs(x2-x1)*V.s<tw+6/V.s){g.restore();return}
+  g.fillStyle='#fdfcf8';g.fillRect((x1+x2)/2-tw/2-2/V.s,y-fs*0.85,tw+4/V.s,fs*1.7);
+  g.fillStyle='#4a463d';g.fillText(txt,(x1+x2)/2,y);
+ }
+ g.restore();
+}
+function pDimV(g,y1,y2,x,txt,opt){
+ const px=1/V.s, fs=((opt&&opt.fs)||10.5)/V.s;
+ g.save();g.strokeStyle='#a8a294';g.lineWidth=px;
+ g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.stroke();
+ const tk=4/V.s;
+ g.beginPath();g.moveTo(x-tk,y1);g.lineTo(x+tk,y1);g.moveTo(x-tk,y2);g.lineTo(x+tk,y2);g.stroke();
+ if(txt){
+  g.translate(x,(y1+y2)/2);g.rotate(-Math.PI/2);
+  g.font='700 '+fs+'px "Noto Sans Arabic",Tahoma,sans-serif';g.textAlign='center';g.textBaseline='middle';
+  const tw=g.measureText(txt).width;
+  if(Math.abs(y2-y1)*V.s<tw+6/V.s){g.restore();return}
+  g.fillStyle='#fdfcf8';g.fillRect(-tw/2-2/V.s,-fs*0.85,tw+4/V.s,fs*1.7);
+  g.fillStyle='#4a463d';g.fillText(txt,0,0);
+ }
+ g.restore();
+}
+function drawPlanView(g){
+ const r=S.room, px=1/V.s;
+ const fg=g.createLinearGradient(0,0,0,r.d);fg.addColorStop(0,'#ffffff');fg.addColorStop(1,'#f7f4ec');
+ g.fillStyle=fg;g.fillRect(0,0,r.w,r.d);
+ g.save();g.beginPath();g.rect(0,0,r.w,r.d);g.clip();
+ g.strokeStyle='#0000000d';g.lineWidth=px;
+ for(let x=50;x<r.w;x+=50){g.beginPath();g.moveTo(x,0);g.lineTo(x,r.d);g.stroke()}
+ for(let y=50;y<r.d;y+=50){g.beginPath();g.moveTo(0,y);g.lineTo(r.w,y);g.stroke()}
+ g.restore();
+ /* الحيطان */
+ g.fillStyle='#eae5d6';
+ g.fillRect(-WT,-WT,r.w+2*WT,WT);g.fillRect(-WT,r.d,r.w+2*WT,WT);
+ g.fillRect(-WT,0,WT,r.d);g.fillRect(r.w,0,WT,r.d);
+ g.strokeStyle='#141310';g.lineWidth=1.5*px;g.strokeRect(-WT,-WT,r.w+2*WT,r.d+2*WT);
+ g.lineWidth=0.9*px;g.strokeRect(0,0,r.w,r.d);
+ /* فتحات الأبواب والشبابيك على الحيطة */
+ S.units.filter(u=>['window','door','opening'].indexOf(u.kind)>=0).forEach(u=>{
+  const w=wallOfRot(u.rot), h=halfOf(u);
+  const hz=(w==='A'||w==='B');
+  const a0=hz?(u.x-h.hx):(u.y-h.hy), a1=hz?(u.x+h.hx):(u.y+h.hy);
+  g.fillStyle='#ffffff';
+  if(w==='A')g.fillRect(a0,-WT,a1-a0,WT);
+  else if(w==='B')g.fillRect(a0,r.d,a1-a0,WT);
+  else if(w==='C')g.fillRect(-WT,a0,WT,a1-a0);
+  else g.fillRect(r.w,a0,WT,a1-a0);
+  g.strokeStyle='#141310';g.lineWidth=1.1*px;
+  const seg=(x1,y1,x2,y2)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+  if(hz){const yy=(w==='A')?-WT:r.d;seg(a0,yy,a0,yy+WT);seg(a1,yy,a1,yy+WT);seg(a0,yy+WT*0.55,a1,yy+WT*0.55)}
+  else{const xx=(w==='C')?-WT:r.w;seg(xx,a0,xx+WT,a0);seg(xx,a1,xx+WT,a1);seg(xx+WT*0.55,a0,xx+WT*0.55,a1)}
+ });
+ /* الوحدات */
+ const sel=curU();
+ S.units.forEach(u=>{
+  const b=wallBox(u), col=uCol(u);
+  const isWallU=uIs(u,WALLKINDS), isTall=uIs(u,TALLKINDS), isOp=['window','door','opening'].indexOf(u.kind)>=0;
+  g.fillStyle=isOp?'#ffffff':shade(col,isWallU?0.92:0.97);
+  g.fillRect(b.x1,b.y1,b.x2-b.x1,b.y2-b.y1);
+  g.strokeStyle='#141310';g.lineWidth=1.1*px;
+  if(isWallU){g.setLineDash([4/V.s,3/V.s])}
+  g.strokeRect(b.x1,b.y1,b.x2-b.x1,b.y2-b.y1);g.setLineDash([]);
+  if(isTall){g.strokeStyle='#8b8677';g.lineWidth=0.8*px;g.beginPath();g.moveTo(b.x1,b.y1);g.lineTo(b.x2,b.y2);g.moveTo(b.x2,b.y1);g.lineTo(b.x1,b.y2);g.stroke()}
+  const w=wallOfRot(u.rot), sx=b.x2-b.x1, sy=b.y2-b.y1, cx=(b.x1+b.x2)/2, cy=(b.y1+b.y2)/2;
+  g.strokeStyle=shade(col,0.66);g.lineWidth=2.4*px;g.beginPath();
+  if(w==='A'){g.moveTo(b.x1,b.y2);g.lineTo(b.x2,b.y2)}
+  else if(w==='B'){g.moveTo(b.x1,b.y1);g.lineTo(b.x2,b.y1)}
+  else if(w==='C'){g.moveTo(b.x2,b.y1);g.lineTo(b.x2,b.y2)}
+  else{g.moveTo(b.x1,b.y1);g.lineTo(b.x1,b.y2)}
+  g.stroke();
+  g.strokeStyle='#5c5850';g.lineWidth=0.9*px;
+  if(u.kind==='sink'){g.strokeRect(cx-sx*0.3,cy-sy*0.26,sx*0.6,sy*0.52)}
+  if(u.kind==='hob'){[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(o=>{g.beginPath();g.arc(cx+o[0]*sx*0.2,cy+o[1]*sy*0.2,Math.min(sx,sy)*0.13,0,7);g.stroke()})}
+  if(u.kind==='drawer'){const n=Math.max(2,+u.drawers||3);for(let i=1;i<n;i++){g.beginPath();g.moveTo(b.x1,b.y1+sy*i/n);g.lineTo(b.x2,b.y1+sy*i/n);g.stroke()}}
+  if(isOp){g.strokeStyle='#7b8a92';g.lineWidth=0.8*px;g.beginPath();
+   if(w==='A'||w==='B'){g.moveTo(b.x1,cy);g.lineTo(b.x2,cy)}else{g.moveTo(cx,b.y1);g.lineTo(cx,b.y2)}g.stroke()}
+  if(u===sel){g.strokeStyle='#f5c21b';g.lineWidth=3*px;g.strokeRect(b.x1-2/V.s,b.y1-2/V.s,sx+4/V.s,sy+4/V.s)}
+ });
+ /* المقاسات: عرض كل وحدة + المسافات بينها */
+ ['A','B','C','D'].forEach(w=>{
+  const rows=rowsOn(w); if(!rows.length)return;
+  const hz=(w==='A'||w==='B');
+  const o1=WT+15,o2=WT+38;
+  rows.forEach(rw=>{
+   const txt=String(Math.round(rw.a1-rw.a0));
+   if(hz)pDimH(g,rw.a0,rw.a1,(w==='A')?-o1:r.d+o1,txt);
+   else pDimV(g,rw.a0,rw.a1,(w==='C')?-o1:r.w+o1,txt);
+  });
+  for(let i=1;i<rows.length;i++){
+   const gap=Math.round(rows[i].a0-rows[i-1].a1);
+   if(gap>0.5){
+    if(hz)pDimH(g,rows[i-1].a1,rows[i].a0,(w==='A')?-o2:r.d+o2,String(gap),{fs:9.5});
+    else pDimV(g,rows[i-1].a1,rows[i].a0,(w==='C')?-o2:r.w+o2,String(gap),{fs:9.5});
+   }
+  }
+ });
+ pDimH(g,0,r.w,-(WT+60),String(Math.round(r.w)),{fs:11.5});
+ pDimV(g,0,r.d,-(WT+60),String(Math.round(r.d)),{fs:11.5});
+ if(!S.units.length){
+  g.save();g.fillStyle='#8a857a';g.font='600 '+(13/V.s)+'px "Noto Sans Arabic",Tahoma,sans-serif';
+  g.textAlign='center';g.textBaseline='middle';g.fillText('اضغط «+ وحدة» واختار من المكتبة',r.w/2,r.d/2);g.restore();
+ }
+}
+
+/* ================= المكتبة: كتالوج بيتسحب منه ================= */
+let PALG=-1;
+function palChips(){
+ const c=document.getElementById('palchips'); if(!c)return;
+ c.innerHTML='';
+ const all=document.createElement('button');all.textContent='الكل';all.dataset.g='-1';all.className=PALG<0?'on':'';c.appendChild(all);
+ LIB.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g.g;b.dataset.g=String(i);b.className=PALG===i?'on':'';c.appendChild(b)});
+ c.querySelectorAll('button').forEach(b=>b.onclick=()=>{PALG=+b.dataset.g;palChips();buildPal()});
+}
+function buildPal(){
+ const box=document.getElementById('pal');if(!box)return;
+ const q=((document.getElementById('palq')||{}).value||'').trim();
+ box.innerHTML='';
+ const groups=PALG<0?LIB:[LIB[PALG]];
+ let n=0;
+ groups.forEach(g=>{
+  g.items.forEach(it=>{
+   if(q&&(it.n+' '+it.k).indexOf(q)<0)return;
+   n++;
+   const b=document.createElement('button');b.className='pit';b.type='button';
+   b.innerHTML='<span>'+it.n+'</span><small>'+it.w+'×'+it.d+' سم</small>';
+   b.dataset.k=it.k;
+   b.onclick=()=>addItem(it);
+   /* سحب بالماوس من المكتبة لتحت */
+   b.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch')return;
+    e.preventDefault();
+    const gh=document.createElement('div');gh.id='palghost';gh.textContent=it.n;document.body.appendChild(gh);
+    const mv=ev=>{gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px'};
+    mv(e);
+    const up=ev=>{
+     document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);
+     gh.remove();
+     const cv=document.getElementById('d'),r=cv.getBoundingClientRect();
+     if(V.mode!=='plan')setMode('plan');
+     const rr2=cv.getBoundingClientRect();
+     if(ev.clientX>=rr2.left&&ev.clientX<=rr2.right&&ev.clientY>=rr2.top&&ev.clientY<=rr2.bottom){
+      const p={x:(ev.clientX-rr2.left-V.ox)/V.s,y:(ev.clientY-rr2.top-V.oy)/V.s};
+      addItem(it,{x:p.x,y:p.y});
+     }
+    };
+    document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);
+   });
+   box.appendChild(b);
+  });
+ });
+ if(!n)box.innerHTML='<div style="grid-column:1/-1;padding:14px;text-align:center;color:#6b675c;font-size:12px">مفيش وحدة بالاسم ده</div>';
+}
+function openPal(){const w=document.getElementById('palwrap');if(!w)return;w.classList.add('open');buildPal()}
+function closePal(){const w=document.getElementById('palwrap');if(!w)return;w.classList.remove('open')}
+
+/* ================= الأزرار الأساسية ================= */
+document.getElementById('bAdd').onclick=()=>{openPal();const q=document.getElementById('palq');if(q&&window.matchMedia('(min-width:900px)').matches)q.focus()};
+document.getElementById('palX').onclick=closePal;
+document.getElementById('palq').oninput=()=>buildPal();
+document.getElementById('sel').onchange=e=>{USEL=+e.target.value||0;paintPanel();drawDesign()};
+document.getElementById('bDup').onclick=()=>{
+ const u=curU();if(!u)return toast('اختار وحدة الأول');
+ const c=JSON.parse(JSON.stringify(u));
+ c.id=(Date.now()%100000)+Math.floor(Math.random()*999);
+ const w=wallOfRot(u.rot);
+ if(u.kind==='island'){c.x=Math.min(S.room.w-c.w/2,u.x+(u.w||60)+5)}
+ else{const rows=rowsOn(w);let end=0;rows.forEach(rw=>{end=Math.max(end,rw.a1)});
+  const L=(w==='A'||w==='B')?S.room.w:S.room.d;
+  const hz=((u.rot%180)===0), halfW=(hz?u.w:u.d)/2;
+  placeOnWall(c,w,Math.min(L-halfW,end+halfW+0.5));}
+ S.units.push(c);USEL=S.units.length-1;
+ paintPanel();fitView();drawDesign();saveSoon();toast('اتنسخت — اسحبها في مكانها');
+};
+document.getElementById('bDel').onclick=()=>{
+ const u=curU();if(!u)return toast('اختار وحدة الأول');
+ S.units=S.units.filter(x=>x!==u);
+ if(USEL>=S.units.length)USEL=Math.max(0,S.units.length-1);
+ paintPanel();fitView();drawDesign();saveSoon();toast('اتشالت');
+};
+document.getElementById('bRot').onclick=()=>{
+ const u=curU();if(!u)return toast('اختار وحدة الأول');
+ if(u.kind==='island'){u.rot=(((u.rot||0)+90)%360)}
+ else{const w=wallOfRot(u.rot);const hz=((u.rot%180)===0);const along=hz?u.x:u.y;
+  const nw=['A','C','B','D'][(['A','C','B','D'].indexOf(w)+1)%4];
+  const L=(nw==='A'||nw==='B')?S.room.w:S.room.d;
+  const halfW=(rotForWall(nw)%180===0?u.w:u.d)/2;
+  placeOnWall(u,nw,Math.max(halfW,Math.min(L-halfW,along)));}
+ drawDesign();saveSoon();toast('اتلفّت ٩٠°');
+};
+/* مقاسات الوحدة: خطوة ٥ سم */
+function limOf(u){
+ const k=u.kind;
+ const d={w:[20,320],h:[10,260],d:[6,120]};
+ if(['base','drawer','corner','cornerL','sink','hob','dw','micro'].indexOf(k)>=0)return{w:[30,120],h:[70,220],d:[40,70]};
+ if(k==='island')return{w:[60,300],h:[80,110],d:[50,120]};
+ if(['wall','wallcorner'].indexOf(k)>=0)return{w:[30,120],h:[30,120],d:[25,45]};
+ if(['tall','oven','fridge'].indexOf(k)>=0)return{w:[30,120],h:[140,240],d:[50,75]};
+ if(k==='shelf')return{w:[30,200],h:[2,40],d:[20,45]};
+ if(k==='rail')return{w:[30,150],h:[2,20],d:[8,20]};
+ if(k==='hood')return{w:[45,120],h:[10,40],d:[40,60]};
+ if(k==='window')return{w:[30,300],h:[30,260],d:[6,14]};
+ if(k==='door')return{w:[40,240],h:[150,260],d:[6,14]};
+ if(k==='opening')return{w:[30,300],h:[60,260],d:[6,20]};
+ return d;
+}
+function stepDim(u,key,dir){
+ const lim=limOf(u)[key]||[10,300];
+ let v=Math.round(((+u[key]||60)+dir*0.5)*10)/10;
+ v=Math.max(lim[0],Math.min(lim[1],v));
+ u[key]=v;
+ if(u.kind==='island'){}
+ else{const w=wallOfRot(u.rot);const hz=((u.rot%180)===0);const along=hz?u.x:u.y;placeOnWall(u,w,along)}
+ paintPanel();fitView();drawDesign();saveSoon();
+}
+['uw','uh','ud'].forEach(k=>{
+ const key=k==='uw'?'w':k==='uh'?'h':'d';
+ const a=document.getElementById(k+'m'),b=document.getElementById(k+'p');
+ if(a)a.onclick=()=>{const u=curU();if(u)stepDim(u,key,-1)};
+ if(b)b.onclick=()=>{const u=curU();if(u)stepDim(u,key,1)};
+});
+document.getElementById('bAdd').addEventListener('pointerdown',e=>e.stopPropagation());
+
+/* ================= لوحة من تحت + أسهم تحريك ================= */
+function openSheet(){const p=document.getElementById('upanel');if(p&&window.matchMedia('(max-width:640px)').matches)p.classList.add('open')}
+function closeSheet(){const p=document.getElementById('upanel');if(p)p.classList.remove('open')}
+function deselect(){USEL=-1;paintPanel();paintBarSel();drawDesign()}
+(function(){
+ const x=document.getElementById('ux'); if(x)x.onclick=()=>{closeSheet();deselect()};
+ const g=document.querySelector('#upanel .ugrip');
+ if(g)g.onclick=()=>closeSheet();
+})();
+function placeNudge(){
+ const box=document.getElementById('unudge'); if(!box)return;
+ const u=(typeof curU==='function')?curU():null, cv=document.getElementById('d');
+ if(!u||V.mode!=='plan'||document.getElementById('pane-design').hidden||document.getElementById('pane-design').offsetParent===null){box.classList.remove('on');return}
+ const b=wallBox(u), r=cv.getBoundingClientRect();
+ const x=r.left+V.ox+((b.x1+b.x2)/2)*V.s, y=r.top+V.oy+b.y2*V.s+26;
+ box.classList.add('on');
+ box.style.left=Math.round(Math.max(6,Math.min(window.innerWidth-172,x-82)))+'px';
+ box.style.top=Math.round(Math.max(6,Math.min(window.innerHeight-60,y)))+'px';
+}
+document.querySelectorAll('#unudge button').forEach(b=>b.onclick=()=>{
+ const u=curU(); if(!u)return;
+ const k=b.dataset.nd;
+ if(k==='prev'||k==='next'){
+  const order=['A','C','B','D'], w=wallOfRot(u.rot), i=order.indexOf(w);
+  const nw=order[(i+(k==='next'?1:3))%4];
+  const L=(nw==='A'||nw==='B')?S.room.w:S.room.d;
+  const halfW=(rotForWall(nw)%180===0?u.w:u.d)/2;
+  placeOnWall(u,nw,Math.max(halfW,Math.min(L-halfW,L/2)));
+ }else{
+  const w=wallOfRot(u.rot), hz=(u.rot%180)===0;
+  placeOnWall(u,w,(hz?u.x:u.y)+(+k));
+ }
+ paintPanel();drawDesign();saveSoon();
+});
+window.addEventListener('scroll',()=>placeNudge(),{passive:true});
+
+/* ================= شريط الأدوات + شجرة الوحدات + خانات المقاس ================= */
+function openTree(){const w=document.getElementById('treewrap');if(!w)return;closePal();buildTree();w.classList.add('open')}
+function closeTree(){const w=document.getElementById('treewrap');if(w)w.classList.remove('open')}
+function buildTree(){
+ const box=document.getElementById('tree');if(!box)return;
+ box.innerHTML='';
+ if(!S.units.length){box.innerHTML='<div style="padding:14px;text-align:center;color:#6b675c;font-size:12px">مفيش وحدات — اضغط «＋ وحدة»</div>';return}
+ S.units.forEach((u,i)=>{
+  const r=document.createElement('div');r.className='trow'+(i===USEL?' sel':'');
+  r.innerHTML='<span class="tnum">'+(i+1)+'</span><span class="tname">'+(u.name||u.kind)+'</span><span class="tsz">'+Math.round(u.w*10)+'×'+Math.round(u.h*10)+'</span>';
+  r.onclick=()=>{selectUnitObj(u);closeTree();drawDesign();try{document.getElementById('d').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}};
+  box.appendChild(r);
+ });
+}
+(function(){
+ const tx=document.getElementById('treeX');if(tx)tx.onclick=closeTree;
+ const bar=document.getElementById('tools');if(!bar)return;
+ bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.tool;
+  if(k!=='sel'){bar.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');setTimeout(()=>{b.classList.remove('on');const s2=bar.querySelector('[data-tool="sel"]');if(s2)s2.classList.add('on')},500)}
+  if(k==='sel')deselect();
+  else if(k==='add')openPal();
+  else if(k==='door'){const it=LIB.reduce((a,g)=>a.concat(g.items),[]).find(i=>i.k==='d1');if(it)addItem(it)}
+  else if(k==='win'){const it=LIB.reduce((a,g)=>a.concat(g.items),[]).find(i=>i.k==='ws2');if(it)addItem(it)}
+  else if(k==='rot')document.getElementById('bRot').click();
+  else if(k==='del')document.getElementById('bDel').click();
+  else if(k==='tree')openTree();
+ });
+})();
+function bindNum(id,key){
+ const el=document.getElementById(id);if(!el)return;
+ el.onchange=()=>{
+  const u=curU();if(!u)return;
+  const lim=limOf(u)[key]||[20,300];
+  let v=Math.round((+el.value||0)/10);
+  v=Math.max(lim[0],Math.min(lim[1],v));
+  u[key]=v;
+  if(u.kind!=='island'){const w=wallOfRot(u.rot);placeOnWall(u,w,(u.rot%180)===0?u.x:u.y)}
+  paintPanel();fitView();drawDesign();saveSoon();
+ };
+}
+bindNum('uwv','w');bindNum('uhv','h');bindNum('udv','d');
+(function(){
+ const el=document.getElementById('upos');if(!el)return;
+ const go=()=>{const u=curU();if(!u)return;const w=wallOfRot(u.rot);placeOnWall(u,w,(+el.value||0)/10);paintPanel();drawDesign();saveSoon()};
+ el.onchange=go;
+ const g=document.getElementById('uposg');if(g)g.onclick=go;
+})();
+palChips();paintBarSel();
+window.__perf={n:0,sum:0,max:0,last:0,reset(){this.n=0;this.sum=0;this.max=0;this.last=0}};
+(function(){const f=drawDesign;drawDesign=function(){const t0=performance.now();const r=f.apply(null,arguments);const dt=performance.now()-t0;const p=window.__perf;p.n++;p.sum+=dt;p.last=dt;if(dt>p.max)p.max=dt;return r}})();
+
+buildPal();palChips();buildColours('');
+fitView();drawDesign();
+tab('design');
+</script>
+</body>
+</html>
