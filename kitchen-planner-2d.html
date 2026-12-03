@@ -72,6 +72,9 @@ select{font:inherit;padding:7px;border:1.5px solid #ddd8ca;border-radius:10px;mi
   <div class="urow"><span>المقبض</span><div class="uchips" id="uhd">
     <button data-hd="bar">بار</button><button data-hd="hidden">مخفي</button><button data-hd="cup">كوب</button>
   </div></div>
+  <div class="urow"><span>الضلف</span><div class="uchips">
+    <button id="udom">−</button><b id="udon">0</b><button id="udop">+</button>
+  </div></div>
   <div class="urow"><span>الأدراج</span><div class="uchips">
     <button id="udm">−</button><b id="udn">0</b><button id="udp">+</button>
   </div></div>
@@ -466,8 +469,8 @@ function toast(m){const b=document.querySelector('#toast b');b.textContent=m;b.c
 
  /* ---------- الجدول ---------- */
  function drawTable(g,X,Y,W,H,rows){
-  const cols=['#','الوحدة','العرض','العمق','الارتفاع','الحيطة'];
-  const cw=[70,Math.max(240,W-70-110-110-130-210),110,110,130,210];
+  const cols=['#','الوحدة','العرض','العمق','الارتفاع','الخامة','الحيطة'];
+  const cw=[70,Math.max(200,W-70-110-110-120-150-200),110,110,120,150,200];
   const rh=28;
   let perCol=rows.length||1;
   const groups=[rows.slice(0,perCol)];
@@ -481,7 +484,8 @@ function toast(m){const b=document.querySelector('#toast b');b.textContent=m;b.c
     const y=Y+rh+ri*rh;
     g.fillStyle=ri%2?'#faf8f1':'#fff';g.fillRect(gx,y,W,rh);
     g.strokeStyle='#e6e2d6';g.lineWidth=1;g.beginPath();g.moveTo(gx,y+rh);g.lineTo(gx+W,y+rh);g.stroke();
-    const vals=[String(rw.n),(rw.u.name||''),String(rw.u.w),String(rw.u.d),String(rw.u.h),rw.wall?WNAME[rw.wall].replace('الحيطة ','').replace('ية',''):'جزيرة'];
+    const matTxt=String(rw.u.material||((S.def&&S.def.mode==='alu')?'ألومنيوم':'خشب'));
+    const vals=[String(rw.n),(rw.u.name||''),String(rw.u.w),String(rw.u.d),String(rw.u.h),matTxt,rw.wall?WNAME[rw.wall].replace('الحيطة ','').replace('ية',''):'جزيرة'];
     let x2=gx+W;
     vals.forEach((v,i)=>{x2-=cw[i];g.fillStyle=INK;g.font=(i===0?'800 18px ':'600 17px ')+F;g.textAlign='center';g.textBaseline='middle';g.fillText(v,x2+cw[i]/2,y+rh/2)});
    });
@@ -1378,12 +1382,15 @@ function paintPanel() {
  const ms = (cur && cur.material) || '';
  document.querySelectorAll('#ums button').forEach(b => b.classList.toggle('on', b.dataset.ms === ms));
  const n = document.getElementById('udn'); if (n) n.textContent = String((cur && +cur.drawers) || 0);
+ const nd = document.getElementById('udon'); if (nd) nd.textContent = String((cur && +cur.doors) || 0);
 }
 function refresh() { paintPanel(); saveSoon(); if (V.mode === '3d') { if (T3) { build3D(); render3D(); } } else { fitView(); drawDesign(); } }
 document.getElementById('usel').onchange = e => { USEL = +e.target.value || 0; paintPanel(); };
 document.querySelectorAll('#uds button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.dstyle = b.dataset.ds; refresh(); });
 document.querySelectorAll('#uhd button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.handle = b.dataset.hd; refresh(); });
 document.querySelectorAll('#ums button').forEach(b => b.onclick = () => { const u = curU(); if (!u) return; u.material = b.dataset.ms; refresh(); toast('الخامة: ' + b.dataset.ms); });
+document.getElementById('udop').onclick = () => { const u = curU(); if (!u) return; u.doors = Math.min(4, (+u.doors || 1) + 1); u.drawers = 0; refresh(); };
+document.getElementById('udom').onclick = () => { const u = curU(); if (!u) return; u.doors = Math.max(1, (+u.doors || 2) - 1); refresh(); };
 document.getElementById('udp').onclick = () => { const u = curU(); if (!u) return; u.drawers = Math.min(6, (+u.drawers || 0) + 1); u.doors = 0; refresh(); };
 document.getElementById('udm').onclick = () => { const u = curU(); if (!u) return; u.drawers = Math.max(0, (+u.drawers || 0) - 1); if (!u.drawers && !u.doors) u.doors = 1; refresh(); };
 document.getElementById('ucol').onclick = () => { const u=curU(); if(!u)return toast('اختار وحدة الأول'); window.UTARGET=true; paintUbar(); tab('colors'); toast('اختار لون الوحدة '+(S.units.indexOf(u)+1)); };
