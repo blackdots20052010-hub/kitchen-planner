@@ -105,7 +105,8 @@ body.mob #cam{bottom:64px}
 body.mob #hint{bottom:108px}
 body.mob header h1{font-size:13.5px}
 body.mob #stage{height:100%}
-body.mob header{gap:4px;padding:6px 8px;overflow-x:hidden}
+body.mob header{gap:5px;padding:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;height:52px;align-items:center;background:#fffffff2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);position:relative;z-index:60;scrollbar-width:none}
+body.mob header::-webkit-scrollbar{display:none}
 body.mob header h1{font-size:0;flex:0 0 auto;display:flex;align-items:center;gap:3px;overflow:visible}
 body.mob header h1 .lg{font-size:11px;padding:0 5px;margin:0;border-radius:6px}
 body.mob header h1::after{content:"3D";font-size:12px;font-weight:900;color:var(--ink)}
@@ -187,12 +188,13 @@ body.mob header .btn.sm{padding:4px 6px;min-height:34px;font-size:11.5px;border-
 #boot i{display:block;width:34px;height:34px;border:4px solid #f0ece0;border-top-color:#f5c21b;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 10px}
 #boot b{font-size:13.5px;color:#6b675c}
 @keyframes spin{to{transform:rotate(360deg)}}
-body.mob main{display:flex;flex-direction:column;padding-bottom:64px}
-body.mob #stage{flex:1 1 50%;order:1;min-height:150px;height:auto}
-body.mob aside{position:static!important;order:2;flex:0 0 auto;flex:1 1 50%!important;height:auto;max-height:none;min-height:0;padding-bottom:8px;box-shadow:none;border-top:2px solid var(--y)!important;border-radius:0;overflow-y:auto}
-body.mob aside.open{display:flex}
+/* الموبايل: الـ3D ياخد الشاشة كلها واللوحات تطفو فوقه */
+body.mob main{display:block;padding-bottom:0;position:relative}
+body.mob #stage{position:fixed;inset:0;width:100%;height:100%;min-height:100%;z-index:0;padding:0}
+body.mob aside{position:fixed!important;inset-inline:0;bottom:64px;top:auto;max-height:56vh;height:auto;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #0002;border:0!important;z-index:50;display:none;background:#fff;overflow-y:auto}
+body.mob aside.open{display:block}
 body.mob aside.mini{height:50px;max-height:50px}
-body.mob #cam{bottom:8px}body.mob #hint{display:none}
+body.mob #cam{bottom:74px}body.mob #hint{display:none}
 #vpad{position:absolute;left:6px;bottom:50px;display:grid;grid-template-columns:repeat(4,38px);gap:4px;z-index:6}
 #vpad button{height:34px;border-radius:10px;border:1.5px solid #ddd8ca;background:#ffffffee;font-size:16px;font-weight:800;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
 #vpad button:active{background:var(--y)}
@@ -227,10 +229,17 @@ body.nogl #vpad button:nth-child(-n+4){display:none}
 <script>
 (function(){
  var slow=document.getElementById('bootSlow'),msg=document.getElementById('bootMsg');
+ var to2d=function(why){
+  if(window.__kp)return;
+  try{location.replace('kitchen-planner-2d.html?from=3d'+(why?'&why='+why:''))}catch(e){}
+ };
+ /* 3D مش جاهز في ٣ ثواني؟ افتح 2D على طول بدل لودر واقف */
+ var c=navigator.connection||{};
+ var weak=(c.saveData===true)||/^(slow-2g|2g|3g)$/.test(c.effectiveType||'')||((navigator.deviceMemory||8)<=2);
+ var t0=setTimeout(function(){if(msg)msg.textContent='بنفتح نسخة 2D أسرع…';to2d('slow')},weak?600:3000);
  var t1=setTimeout(function(){if(!window.__kp){if(slow)slow.style.display='block';if(msg)msg.textContent='لسه بيحمّل…';}},12000);
- var t2=setTimeout(function(){if(!window.__kp&&msg){msg.textContent='مقدرناش نحمّل المصمم — تأكد من النت وجرّب تاني';if(slow)slow.style.display='block';}},30000);
- var r=document.getElementById('bootRetry');if(r)r.onclick=function(){location.reload()};
- window.addEventListener('error',function(e){if(msg&&!window.__kp){msg.textContent='حصل خطأ في التحميل: '+((e.message||'').slice(0,60));if(slow)slow.style.display='block';}});
+ var r=document.getElementById('bootRetry');if(r)r.onclick=function(){location.href='kitchen-planner-3d.html'};
+ window.addEventListener('error',function(e){if(msg&&!window.__kp){msg.textContent='حصل خطأ في التحميل — بنفتح 2D…';setTimeout(function(){to2d('err')},400);}});
 })();
 </script>
 <div id="app">
@@ -2434,6 +2443,7 @@ const _sh=_hs?unpackState(_hs):null;
 if(_sh){S.room=_sh.r;S.units=_sh.u;S.def=_sh.d;S.nid=_sh.n||1;setTimeout(()=>toast('التصميم اتفتح من اللينك'),600)}
 else if(!restore())demo();
 buildRoom();renderLib();renderAll();renderProps();resize();setCam('persp');tick();
+try{if(document.body.classList.contains('mob')&&typeof closeSheet==='function')closeSheet()}catch(e){}
 const bootEl=document.getElementById('boot');if(bootEl){bootEl.style.opacity=0;setTimeout(()=>bootEl.remove(),260)}
 $('tSnap').textContent='مغناطيس '+(S.snap?'✔':'✖');
 $('tShadow').textContent='ظلال '+(S.shadow?'✔':'✖');
