@@ -28,7 +28,8 @@ header a.call{background:var(--y);color:var(--ink);border-radius:11px;min-height
 #pad3{position:absolute;left:10px;bottom:calc(66px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:6px;z-index:22;pointer-events:none}
 #pad3 button{pointer-events:auto;width:44px;height:44px;border-radius:13px;border:1px solid #ffffff1f;background:#15150fe0;color:#f2efe6;font-size:18px;font-weight:900;padding:0;box-shadow:0 6px 18px #0008;touch-action:none;user-select:none;backdrop-filter:blur(8px)}
 #hint{position:absolute;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#b9b3a0;pointer-events:none;z-index:21;text-shadow:0 1px 3px #000}
-#stage.v3 #pad3{display:flex}#stage.v3 #hint{display:none}
+#stage.v3 #hint{display:none}
+@media(min-width:900px){#stage.v3 #pad3{display:flex}}
 #steps{position:fixed;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;padding:7px;background:#12120cd9;border:1px solid #2e2e22;border-right:none;border-radius:18px 0 0 18px;z-index:30;backdrop-filter:blur(12px);box-shadow:-8px 0 26px #0007}
 #steps button{width:60px;min-height:54px;background:transparent;border:1px solid #2e2e22;color:#cfc9b6;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:800;padding:3px 2px;line-height:1.1}
 #steps button b{font-size:15px;color:#f2efe6}
@@ -56,9 +57,9 @@ input[type=number]{width:92px;padding:9px;border:1px solid #3a3a2c;border-radius
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:20px;border:1px solid #3a3a2c;background:#1d1d14;color:#e8e4d8;font-weight:800;font-size:13px}
 .chips button.on{background:var(--y);color:#15130f;border-color:var(--y)}
-.cards{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:8px;padding-bottom:8px}
 .cards::-webkit-scrollbar{display:none}
-.card{flex:0 0 104px;border:1px solid #33332a;border-radius:14px;background:#1c1c14;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}
+.card{border:1px solid #33332a;border-radius:14px;background:#1c1c14;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}
 .card:active{border-color:var(--y);background:#2a2612}
 .card svg{width:56px;height:56px}
 .card b{font-size:12px;line-height:1.25;min-height:30px;display:flex;align-items:center;color:#f2efe6}
@@ -82,6 +83,7 @@ input[type=number]{width:92px;padding:9px;border:1px solid #3a3a2c;border-radius
 #mdoc table{width:100%;border-collapse:collapse;font-size:12.5px}
 #mdoc th{background:var(--y);padding:6px;border:1px solid #ded6bd;color:#15130f}
 #mdoc td{padding:5px;border:1px solid #ded6bd;text-align:center}
+#mdoc table.wide{font-size:11px}#mdoc table.wide td,#mdoc table.wide th{padding:4px 3px;white-space:nowrap}
 #toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#f5c21b;color:#15130f;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:900;z-index:70;opacity:0;transition:opacity .25s;pointer-events:none;max-width:86vw;text-align:center;box-shadow:0 10px 30px #000a}
 #toast.on{opacity:1}
 @media(min-width:900px){
@@ -89,6 +91,12 @@ input[type=number]{width:92px;padding:9px;border:1px solid #3a3a2c;border-radius
  .cards{flex-wrap:wrap;overflow:visible}.card{flex:0 0 104px}
  #steps{top:auto;bottom:50%;transform:translateY(50%)}
 }
+.card .th{width:56px;height:56px;display:block}
+.card .th svg{width:56px;height:56px}
+.srch{width:100%;margin:8px 0 4px;padding:11px 12px;border-radius:12px;border:1px solid #3a3a2c;background:#141410;color:#f2efe6;font-size:14px;font-weight:700}
+.srch::placeholder{color:#8b8672}
+.chips button b{font-weight:900;opacity:.75;font-size:11px}
+#cards{padding-bottom:34px}
 </style></head><body>
 <div id="app">
 <header><div id="brand"><i></i><div><span data-i="title">مصمم المطابخ</span><small data-i="sub">ألوميتال · مجاني بدون تسجيل</small></div></div>
@@ -102,6 +110,7 @@ input[type=number]{width:92px;padding:9px;border:1px solid #3a3a2c;border-radius
 </div>
 <div id="modal"><div id="mdoc"></div><div class="row" style="justify-content:center;margin:0" id="mbar"></div></div>
 <div id="toast"></div>
+
 <script type="module">
 import * as THREE from './three.module.js';
 import {RoomEnvironment} from './RoomEnvironment.js';
@@ -127,8 +136,8 @@ ar:{title:'مصمم المطابخ',sub:'ألوميتال · مجاني بدون
  pSide:'جنب',pBot:'قاعدة',pTop:'سقف',pRail:'عارضة',pBack:'ضهر',pShelf:'رف',pDoor:'ضلفة',pDrw:'وش درج',
  sTitle:'رسومات التنفيذ',wallN:'حيطة',plan:'المسقط',list:'قايمة الوحدات',
  reqHead:'طلب تصميم مطبخ',room:'الغرفة',ceil:'سقف',from:'من موقع الورشة',date:'تاريخ',
- n_b:'وحدة أرضية',n_dr:'وحدة أدراج',n_sk:'وحدة حوض',n_hb:'وحدة بوتاجاز',n_w:'علوية',n_wg:'علوية زجاج',n_hd:'شفاط',n_t:'دولاب طويل',n_ov:'دولاب فرن',n_fr:'تلاجة',n_fr2:'تلاجة جانبين',n_is:'جزيرة',n_sh:'رف مفتوح',n_win:'شباك سحاب',n_win1:'شباك مفصلي',n_dor:'باب',n_bal:'باب شرفة سحاب',
- f_cream:'أبيض كريمي',f_white:'أبيض',f_beige:'بيج',f_grey:'رمادي',f_char:'فحمي',f_black:'أسود',f_walnut:'جوز',f_oak:'خشب فاتح',f_olive:'زيتي',f_blue:'أزرق',f_red:'بوردو',f_sand:'رملي',walk:'جولة',f_lgrey:'رمادي فاتح',c_stone:'حجر أبيض',real:'واقعي',render:'حفظ ريندر عالي الجودة',
+ n_b:'وحدة أرضية',n_dr:'وحدة أدراج',n_sk:'وحدة حوض',n_hb:'وحدة بوتاجاز',n_w:'علوية',n_wg:'علوية زجاج',n_hd:'شفاط',n_t:'دولاب طويل',n_ov:'دولاب فرن',n_fr:'تلاجة',n_fr2:'تلاجة جانبين',n_is:'جزيرة',n_sh:'رف مفتوح',n_win:'شباك سحاب',n_win1:'شباك مفصلي',n_dor:'باب',n_bal:'باب شرفة سحاب',n_mix:'وحدة ضلفة وأدراج',n_cnr:'وحدة ركنية',n_wop:'علوية مفتوحة',n_mw:'علوية ميكروويف',n_w9:'علوية 90',n_w9g:'علوية 90 زجاج',n_tld:'دولاب مقسم',n_tmw:'دولاب بأدراج',n_fix:'شباك ثابت',n_tt:'شباك قلاب',n_shg:'رف زجاج',n_wr:'رف زجاجات',n_sr:'رف توابل',n_tr:'حامل مناشف',n_pr:'رف أطباق',n_led:'رف LED',n_csh:'رف ركنة',n_br:'رف زجاجات كبير',n_box:'صندوق مفتوح',n_isl:'جزيرة',n_hood:'شفاط',divs:'تقسيم',search:'دور على وحدة أو كود',none:'مفيش نتائج',catNote:'أكتر من 500 شكل. دور بالكود أو بالمقاس.',
+ f_cream:'أبيض كريمي',f_white:'أبيض',f_beige:'بيج',f_grey:'رمادي',f_char:'فحمي',f_black:'أسود',f_walnut:'جوز',f_oak:'خشب فاتح',f_olive:'زيتي',f_blue:'أزرق',f_red:'بوردو',f_sand:'رملي',walk:'جولة',signClient:'توقيع العميل',signShop:'توقيع الورشة',finish:'التشطيب',f_lgrey:'رمادي فاتح',c_stone:'حجر أبيض',real:'واقعي',render:'حفظ ريندر عالي الجودة',
  c_gran:'جرانيت أسود',c_marble:'رخام أبيض',c_grey:'رمادي',c_wood:'خشب',c_beige:'بيج',fl_oak:'بلوط',fl_dark:'داكن',fl_grey:'رمادي'},
 en:{title:'Kitchen Designer',sub:'Aluminium · free, no sign-up',s1:'Room',s2:'Units',s3:'Colours',s4:'Summary',
  w:'Width (cm)',d:'Length (cm)',h:'Ceiling (cm)',next:'Next',back:'Back',tpl:'Ready layouts',tEmpty:'Empty',tStraight:'Straight',tL:'L-shape',tU:'U-shape',tIsl:'With island',
@@ -148,8 +157,8 @@ en:{title:'Kitchen Designer',sub:'Aluminium · free, no sign-up',s1:'Room',s2:'U
  pSide:'Side',pBot:'Bottom',pTop:'Top',pRail:'Rail',pBack:'Back',pShelf:'Shelf',pDoor:'Door',pDrw:'Drawer front',
  sTitle:'Shop drawings',wallN:'Wall',plan:'Plan',list:'Unit list',
  reqHead:'Kitchen design request',room:'Room',ceil:'ceiling',from:'From the workshop site',date:'Date',
- n_b:'Base unit',n_dr:'Drawer unit',n_sk:'Sink unit',n_hb:'Hob unit',n_w:'Wall unit',n_wg:'Glass wall unit',n_hd:'Hood',n_t:'Tall unit',n_ov:'Oven tower',n_fr:'Fridge',n_fr2:'Side-by-side fridge',n_is:'Island',n_sh:'Open shelf',n_win:'Sliding window',n_win1:'Casement window',n_dor:'Door',n_bal:'Balcony sliding door',
- f_cream:'Cream',f_white:'White',f_beige:'Beige',f_grey:'Grey',f_char:'Charcoal',f_black:'Black',f_walnut:'Walnut',f_oak:'Light oak',f_olive:'Olive',f_blue:'Blue',f_red:'Burgundy',f_sand:'Sand',walk:'Walk',f_lgrey:'Light grey',c_stone:'White stone',real:'Realistic',render:'Save high-res render',
+ n_b:'Base unit',n_dr:'Drawer unit',n_sk:'Sink unit',n_hb:'Hob unit',n_w:'Wall unit',n_wg:'Glass wall unit',n_hd:'Hood',n_t:'Tall unit',n_ov:'Oven tower',n_fr:'Fridge',n_fr2:'Side-by-side fridge',n_is:'Island',n_sh:'Open shelf',n_win:'Sliding window',n_win1:'Casement window',n_dor:'Door',n_bal:'Balcony sliding door',n_mix:'Door & drawer unit',n_cnr:'Corner unit',n_wop:'Open wall unit',n_mw:'Microwave wall unit',n_w9:'Wall 90',n_w9g:'Wall 90 glass',n_tld:'Larder with divisions',n_tmw:'Tall with drawers',n_fix:'Fixed window',n_tt:'Tilt & turn window',n_shg:'Glass shelf',n_wr:'Wine rack',n_sr:'Spice rack',n_tr:'Towel rail',n_pr:'Plate rack',n_led:'LED shelf',n_csh:'Corner shelf',n_br:'Bottle rack',n_box:'Open box',n_isl:'Island',n_hood:'Hood',divs:'division',search:'Search a unit or code',none:'No matches',catNote:'Over 500 shapes. Search by code or size.',
+ f_cream:'Cream',f_white:'White',f_beige:'Beige',f_grey:'Grey',f_char:'Charcoal',f_black:'Black',f_walnut:'Walnut',f_oak:'Light oak',f_olive:'Olive',f_blue:'Blue',f_red:'Burgundy',f_sand:'Sand',walk:'Walk',signClient:'Client signature',signShop:'Workshop signature',finish:'Finish',f_lgrey:'Light grey',c_stone:'White stone',real:'Realistic',render:'Save high-res render',
  c_gran:'Black granite',c_marble:'White marble',c_grey:'Grey',c_wood:'Wood',c_beige:'Beige',fl_oak:'Oak',fl_dark:'Dark',fl_grey:'Grey'}};
 let LANG=localStorage.getItem('kd_lang')||'ar';
 const t=k=>(TX[LANG][k]!=null?TX[LANG][k]:k);
@@ -172,9 +181,43 @@ const CAT=[
  {k:'wn120',nm:'n_win',c:'al',kind:'window',w:120,d:10,h:120,e:90,panes:2},{k:'wn180',nm:'n_win',c:'al',kind:'window',w:180,d:10,h:120,e:90,panes:3},
  {k:'wc60',nm:'n_win1',c:'al',kind:'window',w:60,d:10,h:120,e:90,panes:1},{k:'dr90',nm:'n_dor',c:'al',kind:'door',w:90,d:10,h:210,e:0,panes:1},
  {k:'bal',nm:'n_bal',c:'al',kind:'door',w:180,d:10,h:220,e:0,panes:2}];
+/* ---------- parametric library (added from the researched catalogues) ---------- */
+(function(){
+ const put=o=>{o.k=o.k||('x'+CAT.length);CAT.push(o)};
+ const mk=(code,nm,c,kind,w,d,h,o)=>{const e={code:code,nm:nm,c:c,kind:kind,w:d==null?null:d,w:w,d:d,h:h};delete e.w;e.w=w;if(o)for(const kk in o)e[kk]=o[kk];put(e)};
+ const BW=[30,40,45,50,60,70,80,90,100,110,120];
+ const BLAY=[['BS','n_b','base',{doors:1}],['B2D','n_b','base',{doors:2}],['B3D','n_b','base',{doors:3}],
+  ['BD2','n_dr','drawer',{drawers:2}],['BD','n_dr','drawer',{drawers:3}],['BD4','n_dr','drawer',{drawers:4}],
+  ['BDL','n_mix','mix',{doors:1,drawers:3}],['BDL2','n_mix','mix',{doors:2,drawers:3}],
+  ['BSK','n_sk','sink',{doors:2}],['BHB','n_hb','hob',{doors:1}],['BCR','n_cnr','corner',{doors:2}]];
+ BLAY.forEach(function(t){BW.forEach(function(w){mk(t[0]+w,t[1],'base',t[2],w,56,72,Object.assign({},t[3],{div:0}))})});
+ const WW=[30,40,45,50,60,70,80,90,100,110,120];
+ const WLAY=[['WS','n_w','wall',{doors:1}],['W2D','n_w','wall',{doors:2}],['W3D','n_w','wall',{doors:3}],
+  ['WG','n_wg','wall',{doors:1,glass:1}],['WG2','n_wg','wall',{doors:2,glass:1}],
+  ['WOP','n_wop','wall',{doors:0}],['WMW','n_mw','micro',{doors:1}],
+  ['WDS','n_w','wall',{doors:2,div:1}],['WH9','n_w9','wall',{doors:2,h:90}],['WH9G','n_w9g','wall',{doors:2,h:90,glass:1}]];
+ WLAY.forEach(function(t){WW.forEach(function(w){mk(t[0]+w,t[1],'wall',t[2],w,32,t[3].h||70,Object.assign({},t[3],{div:t[3].div||0,e:140}))})});
+ const TW=[30,35,40,45,50,55,60,70,80,90,100,110,120];
+ const TLAY=[['TS','n_t','tall',{doors:1}],['T2D','n_t','tall',{doors:2}],['TLD','n_tld','tall',{doors:1,div:2}],
+  ['TOV','n_ov','oven',{}],['TFR','n_fr','fridge',{d:60}],['TFRS','n_fr2','fridge',{two:1,d:62}],
+  ['TMW','n_tmw','mix',{doors:1,drawers:2}],['TBH','n_t','tall',{doors:1,h:230}]];
+ TLAY.forEach(function(t){TW.forEach(function(w){mk(t[0]+w,t[1],'tall',t[2],w,t[3].d||56,t[3].h||210,Object.assign({},t[3],{div:t[3].div||0}))})});
+ const AW=[30,40,45,50,60,70,80,90,100,110,120];
+ const ALAY=[['SH','n_sh','shelf',{h:4,e:150}],['SHG','n_shg','shelf',{h:4,e:150}],['WR','n_wr','shelf',{h:4,e:150}],
+  ['SR','n_sr','shelf',{h:4,e:150}],['TR','n_tr','shelf',{h:4,e:150}],['PR','n_pr','shelf',{h:4,e:150}],
+  ['SLED','n_led','shelf',{h:4,e:150}],['CSH','n_csh','shelf',{h:4,e:150}],['BR','n_br','shelf',{h:4,e:150}],['BOX','n_box','shelf',{h:30,e:150}]];
+ ALAY.forEach(function(t){AW.forEach(function(w){mk(t[0]+w,t[1],'acc',t[2],w,25,t[3].h,{e:t[3].e,div:0})})});
+ const OW=[60,70,80,90,100,110,120,140,160,180,200];
+ const OLAY=[['SL2','n_win','window',{panes:2,h:120}],['SL3','n_win','window',{panes:3,h:120}],['SL4','n_win','window',{panes:4,h:120}],
+  ['CS1','n_win1','window',{panes:1,h:120}],['CS2','n_win1','window',{panes:2,h:120}],
+  ['FX','n_fix','window',{panes:1,h:120}],['TT','n_tt','window',{panes:1,h:120}],
+  ['DR1','n_dor','door',{panes:1,h:210,e:0}],['DR2','n_dor','door',{panes:2,h:210,e:0}],['BAL','n_bal','door',{panes:2,h:220,e:0}]];
+ OLAY.forEach(function(t){OW.forEach(function(w){mk(t[0]+w,t[1],'al',t[2],w,10,t[3].h,{panes:t[3].panes,e:t[3].e||0})})});
+})();
+function clabel(c){return t(c.nm)+' '+c.w}
 const CATS=['all','base','wall','tall','acc','al'],CATN={all:'cAll',base:'cBase',wall:'cWall',tall:'cTall',acc:'cAcc',al:'cAl'};
 const LAYER=k=>(['wall','hood','shelf'].includes(k)?'w':(['window','door'].includes(k)?'o':'b'));
-const BASEISH=k=>['base','drawer','sink','hob','island'].includes(k);
+const BASEISH=k=>['base','drawer','sink','hob','island','mix','corner'].includes(k);
 const FR=[['#F2EDE2','f_cream'],['#FFFFFF','f_white'],['#D9D4C7','f_beige'],['#9C9A94','f_grey'],['#3B3B3B','f_char'],['#1E1E1E','f_black'],['#8B5A3C','f_walnut'],['#C69C6D','f_oak'],['#6E7F5A','f_olive'],['#2F4B6E','f_blue'],['#9C2F2F','f_red'],['#CDBB9A','f_sand'],['#CFCBC4','f_lgrey']];
 const CT=[['#2E2E2E','c_gran'],['#F1EFEA','c_stone'],['#E8E4DA','c_marble'],['#8F8B84','c_grey'],['#6B4A33','c_wood'],['#C9C3B3','c_beige']];
 const FL=[['#B98B58','fl_oak'],['#6B4A33','fl_dark'],['#A9A59B','fl_grey']];
@@ -325,16 +368,25 @@ function mkUnit(u){
   B(w,bh,d,bm,0,pl+bh/2,0,g);
   const fz=d/2+0.009;
   if(k==='drawer'){const n=u.drawers||3,dh=bh/n;for(let i=0;i<n;i++){B(w-0.006,dh-0.006,0.018,fm,0,pl+dh*i+dh/2,fz,g);handle(g,0,pl+dh*i+dh*0.78,fz,false,Math.min(0.3,w*0.5))}}
+  else if(k==='mix'){const nd=u.drawers||3,dd=bh*0.58,ndh=dd/nd;
+   for(let i=0;i<nd;i++){B(w-0.006,ndh-0.006,0.018,fm,0,pl+ndh*i+ndh/2,fz,g);handle(g,0,pl+ndh*i+ndh*0.8,fz,false,Math.min(0.3,w*0.5))}
+   const n=u.doors||1,dw=w/n,dh2=bh-dd;
+   for(let i=0;i<n;i++){B(dw-0.006,dh2-0.006,0.018,fm,-w/2+dw*i+dw/2,pl+dd+dh2/2,fz,g);handle(g,-w/2+dw*i+dw-0.035,pl+dd+dh2*0.22,fz,true,0.12)}}
   else{const n=u.doors||1,dw=w/n;for(let i=0;i<n;i++){B(dw-0.006,bh-0.006,0.018,fm,-w/2+dw*i+dw/2,pl+bh/2,fz,g);
     handle(g,-w/2+dw*i+(n>1?(i%2?0.035:dw-0.035):dw-0.035),pl+bh*0.8,fz,true,0.14)}}
+  if(k==='corner'){const sd=d-0.02;for(let i=0;i<2;i++){B(0.018,bh-0.006,sd/2-0.006,fm,w/2+0.009,pl+bh/2,-sd/4+sd*i/2,g);
+    handle(g,w/2+0.024,pl+bh*0.8,-sd/4+sd*i/2+(i?0.03:-0.03),true,0.12)}}
   const cw=k==='island'?d+0.1:d+0.02;
   B(w+0.002,ct,cw,counterMat(),0,h-ct/2,k==='island'?0.0:0.01,g);
   if(k==='sink'){B(w*0.55,0.004,d*0.6,mat('#8c99a3',{m:0.7,r:0.3}),-w*0.08,h+0.001,0,g);const tp=new THREE.Mesh(new THREE.CylinderGeometry(0.013,0.013,0.2,8),mat('#aeb2b8',{m:0.9,r:0.2}));tp.position.set(w*0.32,h+0.1,-d*0.28);g.add(tp);B(0.015,0.015,0.1,mat('#aeb2b8',{m:0.9}),w*0.32,h+0.2,-d*0.23,g)}
   if(k==='hob'){const hb=mat('#111');[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(p=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.006,16),hb);c.position.set(p[0]*Math.min(0.15,w*0.22),h+0.004,p[1]*0.12);g.add(c)})}
  }else if(k==='wall'){
   B(w,h,d,bm,0,e+h/2,0,g);const fz=d/2+0.009,n=u.doors||1,dw=w/n;
-  for(let i=0;i<n;i++){B(dw-0.006,h-0.006,0.018,u.glass?mat('#cfe3ee',{a:0.55,r:0.1}):fm,-w/2+dw*i+dw/2,e+h/2,fz,g);
+  const hh=k==='micro'?h*0.55:h;
+  if(k==='micro'){B(w-0.02,h-hh-0.01,0.02,mat('#1a1a1a',{r:0.35}),0,e+hh+(h-hh)/2,d/2-0.02,g);B(w-0.03,0.012,d-0.03,mat('#2b2b2b'),0,e+hh,fz-0.02,g)}
+  for(let i=0;i<n;i++){B(dw-0.006,hh-0.006,0.018,u.glass?mat('#cfe3ee',{a:0.55,r:0.1}):fm,-w/2+dw*i+dw/2,e+hh/2,fz,g);
    handle(g,-w/2+dw*i+(n>1?(i%2?0.035:dw-0.035):dw-0.035),e+0.07,fz,true,0.12)}
+  if(u.div){for(let i=1;i<=u.div;i++)B(0.016,hh-0.02,d-0.03,bm,-w/2+w*i/(u.div+1),e+hh/2,0,g)}
   if(S.led){B(w-0.04,0.012,0.04,mat('#fff3c4',{e:'#ffd75a',r:0.4}),0,e-0.008,d/2-0.06,g)}
  }else if(k==='tall'){
   B(w,h,d,bm,0,h/2,0,g);const fz=d/2+0.009,n=u.doors||1,dw=w/n;
@@ -465,7 +517,7 @@ function thumb(it){
  const rect=(x,y,w,h,f,st)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="1.5" fill="'+f+'" stroke="'+(st||ln)+'" stroke-width="1.2"/>';
  const doors=(x,y,w,h,n)=>{let o='';const dw=w/n;for(let i=0;i<n;i++)o+=rect(x+i*dw,y,dw,h,F)+'<rect x="'+(x+i*dw+(i%2?2.5:dw-4.5))+'" y="'+(y+h/2-4)+'" width="2" height="8" rx="1" fill="#555"/>';return o};
  const drawers=(x,y,w,h,n)=>{let o='';const dh=h/n;for(let i=0;i<n;i++)o+=rect(x,y+i*dh,w,dh,F)+'<rect x="'+(x+w/2-6)+'" y="'+(y+i*dh+dh/2-1)+'" width="12" height="2" rx="1" fill="#555"/>';return o};
- if(k==='wall'){s=rect(8,10,44,30,'#fff','#bbb')+doors(9,11,42,28,d);if(it.glass)s+='<rect x="12" y="14" width="36" height="22" fill="#cfe6f2" opacity=".8"/>'}
+ if(k==='wall'){s=rect(8,10,44,30,'#fff','#bbb')+doors(9,11,42,28,d);if(it.glass)s+='<rect x="12" y="14" width="36" height="22" fill="#cfe6f2" opacity=".8"/>';if(k==='micro')s+='<rect x="16" y="13" width="28" height="11" fill="#1a1a1a"/>'}
  else if(k==='tall'||k==='oven'){s=rect(16,4,28,52,F)+(k==='oven'?'<rect x="19" y="18" width="22" height="18" rx="2" fill="#222"/><rect x="22" y="22" width="16" height="10" fill="#555"/><rect x="19" y="8" width="22" height="7" fill="#333"/>':doors(16,4,28,26,d)+doors(16,30,28,26,d))}
  else if(k==='fridge'){s=rect(12,3,36,54,'#c9ccd0','#8a8f96')+'<line x1="12" y1="22" x2="48" y2="22" stroke="#8a8f96" stroke-width="1.5"/>'+(it.two?'<line x1="30" y1="3" x2="30" y2="57" stroke="#8a8f96"/>':'<rect x="40" y="9" width="2" height="9" fill="#555"/>')}
  else if(k==='hood'){s='<path d="M12 40 L48 40 L40 26 L20 26 Z" fill="#b9bcc0" stroke="#888" stroke-width="1.2"/><rect x="26" y="8" width="8" height="18" fill="#b9bcc0" stroke="#888"/>'}
@@ -475,6 +527,8 @@ function thumb(it){
   s='<rect x="'+(x0-2)+'" y="14" width="'+(w0+4)+'" height="6" rx="1" fill="'+C+'"/>';
   if(k==='drawer')s+=drawers(x0,by,w0,bh,3);
   else if(k==='sink')s+=doors(x0,by,w0,bh,2)+'<rect x="'+(x0+6)+'" y="14" width="'+(w0-12)+'" height="5" fill="#8fa0ac"/><path d="M'+(x0+w0/2)+' 14 v-6 h5" stroke="#777" stroke-width="1.6" fill="none"/>';
+  else if(k==='mix')s+=drawers(x0,by,w0,bh*0.42,Math.min(3,it.drawers||3))+doors(x0,by+bh*0.42,w0,bh*0.58,Math.min(2,d))
+  else if(k==='corner')s+=doors(x0,by,w0*0.5,bh,1)+doors(x0+w0*0.5,by,w0*0.5,bh,1)
   else if(k==='hob')s+=doors(x0,by,w0,bh,Math.min(2,d))+'<circle cx="'+(x0+12)+'" cy="12" r="3" fill="none" stroke="#999" stroke-width="1.2"/><circle cx="'+(x0+w0-12)+'" cy="12" r="3" fill="none" stroke="#999" stroke-width="1.2"/>';
   else s+=doors(x0,by,w0,bh,Math.min(d,2));
   s+='<rect x="'+x0+'" y="'+(by+bh)+'" width="'+w0+'" height="4" fill="'+dk+'"/>'}
@@ -482,14 +536,24 @@ function thumb(it){
 /* ---------- cut list ---------- */
 function parts(u){
  const W=Math.round(u.w*10),H=Math.round(u.h*10),D=Math.round(u.d*10),k=u.kind,out=[];const P=(n,l,w,q)=>out.push([n,Math.round(l),Math.round(w),q]);
+ const dv=Math.max(0,Math.min(4,u.div||0));
  if(BASEISH(k)){const Hb=H-130;P('pSide',Hb,D-20,2);P('pBot',W-36,D-20,1);P('pRail',W-36,80,2);P('pBack',Hb-4,W-4,1);
-  if(k==='drawer'){const n=u.drawers||3;P('pDrw',Hb/n-4,W-4,n)}else{const n=u.doors||1;P('pShelf',W-40,D-40,1);P('pDoor',Hb-4,W/n-3,n)}}
- else if(k==='wall'){P('pSide',H,D,2);P('pTop',W-36,D,1);P('pBot',W-36,D,1);P('pBack',H-4,W-4,1);P('pShelf',W-40,D-30,1);P('pDoor',H-4,W/(u.doors||1)-3,u.doors||1)}
- else if(k==='tall'){const n=u.doors||1;P('pSide',H,D,2);P('pTop',W-36,D,1);P('pBot',W-36,D,1);P('pBack',H-4,W-4,1);P('pShelf',W-40,D-40,4);P('pDoor',H*0.45-4,W/n-3,n);P('pDoor',H*0.55-4,W/n-3,n)}
- else if(k==='oven'){P('pSide',H,D,2);P('pTop',W-36,D,1);P('pBot',W-36,D,1);P('pBack',H-4,W-4,1);P('pDoor',H*0.32,W-3,1);P('pDoor',H*0.3,W-3,1)}
+  if(dv){P('pDiv',Hb-4,D-20,dv);P('pShelf',Math.round((W-36)/(dv+1))-4,D-40,dv+1)}
+  if(k==='drawer'){const n=u.drawers||3;P('pDrw',Math.round(Hb/n)-4,W-4,n)}
+  else if(k==='mix'){const n=u.drawers||3,dd=Math.round(Hb*0.58),nd=u.doors||1;
+   P('pDrw',Math.round(dd/n)-4,W-4,n);P('pDoor',Hb-dd-4,Math.round(W/nd)-3,nd);if(!dv)P('pShelf',W-40,D-40,1)}
+  else if(k==='corner'){P('pDoor',Hb-4,Math.round(W/2)-3,2);P('pDoor',Hb-4,Math.round((D-20)/2)-3,2);if(!dv)P('pShelf',W-40,D-40,1)}
+  else{const n=u.doors||1;if(!dv)P('pShelf',W-40,D-40,1);P('pDoor',Hb-4,Math.round(W/n)-3,n)}}
+ else if(k==='wall'){P('pSide',H,D,2);P('pTop',W-36,D,1);P('pBot',W-36,D,1);P('pBack',H-4,W-4,1);
+  if(dv)P('pDiv',H-4,D,dv);P('pShelf',W-40,D-30,dv?dv+1:1);
+  if(k!=='micro'&&u.doors!==0)P('pDoor',H-4,Math.round(W/(u.doors||1))-3,u.doors||1);
+  if(k==='micro')P('pShelf',W-40,D-30,1)}
+ else if(k==='tall'){const n=u.doors||1;P('pSide',H,D,2);P('pTop',W-36,D,1);P('pBot',W-36,D,1);P('pBack',H-4,W-4,1);
+  if(dv)P('pDiv',H-4,D,dv);P('pShelf',W-40,D-40,dv?4+2*dv:4);P('pDoor',Math.round(H*0.45)-4,Math.round(W/n)-3,n);P('pDoor',Math.round(H*0.55)-4,Math.round(W/n)-3,n)}
+ else if(k==='oven'){P('pSide',H,D,2);P('pTop',W-36,D,1);P('pBot',W-36,D,1);P('pBack',H-4,W-4,1);P('pDoor',Math.round(H*0.32),W-3,1);P('pDoor',Math.round(H*0.3),W-3,1)}
  else if(k==='shelf'){P('pShelf',W,D,1)}
  return out}
-function cutRows(){const m={};S.units.forEach(u=>parts(u).forEach(p=>{const key=p[0]+'|'+p[1]+'|'+p[2];const r=(m[key]=m[key]||{n:p[0],l:p[1],w:p[2],q:0,us:[]});r.q+=p[3];if(!r.us.includes(num(u)))r.us.push(num(u))}));return Object.values(m).sort((a,b)=>a.n.localeCompare(b.n)||b.l-a.l)}
+function cutRows(){const m={};S.units.forEach(u=>parts(u).forEach(p=>{const key=p[0]+'|'+p[1]+'|'+p[2];const r=(m[key]=m[key]||{n:p[0],l:p[1],w:p[2],q:0,us:[],fs:[]});r.q+=p[3];if(!r.us.includes(num(u)))r.us.push(num(u));const cn=colName(u.col||S.front);if(!r.fs.includes(cn))r.fs.push(cn)}));return Object.values(m).sort((a,b)=>a.n.localeCompare(b.n)||b.l-a.l)}
 function sheets(rows){let a=0,n=0;rows.forEach(r=>{a+=r.l*r.w*r.q;n+=r.q});return{n,sh:Math.max(0,Math.ceil(a*1.15/(2440*1220)))}}
 function colName(col){const f=FR.find(x=>x[0].toLowerCase()===col.toLowerCase());return f?t(f[1]):col}
 function groups(){const m={};S.units.forEach(u=>{const col=u.col||S.front;const k=[u.k,u.w,u.h,col].join('|');(m[k]=m[k]||{n:uname(u),w:u.w,d:u.d,h:u.h,c:colName(col),q:0,ids:[]}).q++;m[k].ids.push(num(u))});return Object.values(m)}
@@ -513,8 +577,8 @@ function renderDock(keepScroll){
   '<div class="tip">'+t('roomTip')+'</div><div class="lb">'+t('tpl')+'</div><div class="chips" id="tpls"><button data-t="">'+t('tEmpty')+'</button><button data-t="straight">'+t('tStraight')+'</button><button data-t="L">'+t('tL')+'</button><button data-t="U">'+t('tU')+'</button><button data-t="island">'+t('tIsl')+'</button></div>'+
   '<div class="row nav"><button class="btn y" id="n1">'+t('next')+' ←</button></div>'}
  if(step===2){
-  h=selBar()+'<div class="chips" id="cats">'+CATS.map(c=>'<button data-c="'+c+'" class="'+(cat===c?'on':'')+'">'+t(CATN[c])+'</button>').join('')+'</div><div class="tip">'+t('addTip')+'</div><div class="cards" id="cards">'+
-  CAT.filter(c=>cat==='all'||c.c===cat).map(c=>'<button class="card" data-k="'+c.k+'">'+thumb(c)+'<b>'+t(c.nm)+'</b><small>'+c.w+'×'+c.d+(c.e?' · '+c.e:'')+'</small></button>').join('')+'</div>'+
+  h=selBar()+'<div class="chips" id="cats">'+CATS.map(c=>'<button data-c="'+c+'" class="'+(cat===c?'on':'')+'">'+t(CATN[c])+' <b>'+(c==='all'?CAT.length:CAT.filter(x=>x.c===c).length)+'</b></button>').join('')+'</div>'+
+  '<input class="srch" id="cq" type="search" placeholder="'+t('search')+'"><div class="tip">'+t('catNote')+'</div><div class="cards" id="cards">'+cardsHTML()+'</div>'+
   '<div class="row nav"><button class="btn" id="b1">→ '+t('back')+'</button><button class="btn y" id="n2">'+t('next')+' ←</button></div>'}
  if(step===3){
   h=selBar()+'<div class="lb">'+t('light')+'</div><div class="chips" id="lts"><button data-l="day" class="'+(S.light==='day'?'on':'')+'">'+t('lDay')+'</button><button data-l="eve" class="'+(S.light==='eve'?'on':'')+'">'+t('lEve')+'</button><button data-l="led" class="'+(S.led?'on':'')+'">'+t('led')+'</button><button data-l="real" class="'+(S.real?'on':'')+'">'+t('real')+'</button></div>'+
@@ -527,8 +591,20 @@ function renderDock(keepScroll){
   '<div class="row"><button class="btn y" id="sWa">'+t('sendWa')+'</button><button class="btn" id="sImg">'+t('save3d')+'</button><button class="btn" id="sPlan">'+t('savePlan')+'</button></div><div class="row"><button class="btn y" id="sRen">'+t('render')+'</button></div>'+
   '<div class="row"><button class="btn k" id="sShop">'+t('shop')+'</button><button class="btn k" id="sCut">'+t('cut')+'</button><button class="btn k" id="sQuote">'+t('quote')+'</button><button class="btn" id="sLink">'+t('link')+'</button></div>'+
   '<div class="tip">'+TEL+' · WhatsApp '+WA.replace(/^20/,'0')+'</div><div class="row nav"><button class="btn" id="b3">→ '+t('back')+'</button></div>'}
- dock.innerHTML=PH+h;bindDock();$('dxc').onclick=()=>setPanel(false);if(keepScroll)dock.scrollTop=sc;
+ dock.innerHTML=PH+h;bindDock();$('dxc').onclick=()=>setPanel(false);if(keepScroll)dock.scrollTop=sc;if(step===2)lazyThumbs();
 }
+let QF='';
+function cardsHTML(){const q=QF.trim().toLowerCase();
+ const list=CAT.filter(c=>(cat==='all'||c.c===cat)&&(!q||((t(c.nm)+' '+(c.code||'')+' '+c.kind+' '+c.w+' '+c.d).toLowerCase().indexOf(q)>=0)));
+ if(!list.length)return '<div class="tip">'+t('none')+'</div>';
+ return list.map(c=>'<button class="card" data-k="'+c.k+'"><span class="th" data-k="'+c.k+'"></span><b>'+clabel(c)+'</b><small>'+(c.code?c.code+' · ':'')+c.w+'×'+c.d+(c.e?' · '+c.e:'')+'</small></button>').join('')}
+let _io=null;
+function fillTh(el){if(el.dataset.done)return;const c=CAT.find(x=>x.k===el.dataset.k);if(!c)return;el.innerHTML=thumb(c);el.dataset.done='1'}
+function lazyThumbs(){const th=[].slice.call(dock.querySelectorAll('.th'));
+ if(!('IntersectionObserver' in window)){th.forEach(fillTh);return}
+ if(_io)_io.disconnect();
+ _io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){fillTh(en.target);_io.unobserve(en.target)}})},{root:dock,rootMargin:'300px'});
+ th.forEach(function(e){_io.observe(e)})}
 function refresh(){save();if(view==='2d')render2();else{build3();render3()}renderDock(true)}
 function bindDock(){
  const q=i=>$(i);
@@ -548,7 +624,8 @@ function bindDock(){
    const sc=q('swu');if(sc)sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;snap();u.col=FR[+b.dataset.i][0];save();refresh()}}}
  if(step===2){
   q('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderDock()};
-  q('cards').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const d=CAT.find(c=>c.k===b.dataset.k);addUnit(d);save();refresh();toast(uname(d)+' +')};
+  q('cards').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const d=CAT.find(c=>c.k===b.dataset.k);addUnit(d);save();refresh();toast(clabel(d)+' +')};
+  if(q('cq'))q('cq').oninput=e=>{QF=e.target.value;q('cards').innerHTML=cardsHTML();lazyThumbs()};
   q('b1').onclick=()=>go(1);q('n2').onclick=()=>go(3)}
  if(step===3){
   q('swf').onclick=e=>{const b=e.target.closest('button');if(!b)return;snap();const c=FR[+b.dataset.i][0];const u=find(sel);if(u){u.col=c}else{S.front=c;S.units.forEach(x=>{x.col=null})}save();refresh()};
@@ -594,17 +671,17 @@ const closeM=()=>$('modal').classList.remove('on');
 function head(title){return '<div style="border-top:6px solid #f5c21b;padding-top:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><b style="font-size:18px">'+title+'</b><div style="color:#6b675c;margin-top:4px">'+t('date')+': '+new Date().toLocaleDateString(LANG==='ar'?'ar-EG':'en-GB')+'</div></div><div style="font-size:12px;direction:ltr;text-align:left"><b>Aluminium workshop</b><br>'+WA.replace(/^20/,'0')+'<br>'+TEL+'</div></div><p>'+t('room')+': <b>'+S.room.w+' × '+S.room.d+' cm</b> · '+t('ceil')+' '+S.room.h+'</p>'}
 function printM(){const w=window.open('','_blank');if(!w){toast('popup blocked');return}w.document.write('<html dir="'+(LANG==='ar'?'rtl':'ltr')+'"><meta charset="utf-8"><body style="font-family:Tahoma,Arial">'+$('mdoc').innerHTML+'</body></html>');w.document.close();w.print()}
 function showQuote(){if(!S.units.length){toast(t('empty'));return}
- const g=groups();let r='';g.forEach(x=>{r+='<tr><td>#'+x.ids.join(', #')+'</td><td>'+x.n+'</td><td>'+x.w+'×'+x.d+'×'+x.h+'</td><td>'+x.c+'</td><td>'+x.q+'</td></tr>'});
- modal(head(t('qTitle'))+'<table><tr><th>#</th><th>'+t('unit')+'</th><th>'+t('size')+' (cm)</th><th>'+t('clr')+'</th><th>'+t('qty')+'</th></tr>'+r+'</table><p style="color:#444;line-height:1.7;margin-top:12px">'+t('qNote')+'</p>',[{t:t('sendWa'),c:'y',f:shareWa},{t:t('print'),f:printM},{t:t('close'),f:closeM}])}
+ const g=groups();const pcv=drawPlanCanvas(560,380);const pimg=pcv.toDataURL('image/png');let r='';g.forEach(x=>{r+='<tr><td>#'+x.ids.join(', #')+'</td><td>'+x.n+'</td><td>'+x.w+'×'+x.d+'×'+x.h+'</td><td>'+x.c+'</td><td>'+x.q+'</td></tr>'});
+ modal(head(t('qTitle'))+'<table><tr><th>#</th><th>'+t('unit')+'</th><th>'+t('size')+' (cm)</th><th>'+t('clr')+'</th><th>'+t('qty')+'</th></tr>'+r+'</table><p style="color:#444;line-height:1.7;margin-top:12px">'+t('qNote')+'</p><div style="margin-top:14px"><b>'+t('plan')+'</b><img src="'+pimg+'" style="width:100%;border:1px solid #e0d9c4;margin-top:6px"></div><div style="display:flex;justify-content:space-between;margin-top:26px;gap:12px;font-weight:700"><div>'+t('signClient')+': ____________</div><div>'+t('signShop')+': ____________</div></div>',[{t:t('sendWa'),c:'y',f:shareWa},{t:t('print'),f:printM},{t:t('close'),f:closeM}])}
 function showCut(){if(!S.units.length){toast(t('empty'));return}
- const rows=cutRows(),sh=sheets(rows);let r='';rows.forEach((x,i)=>{r+='<tr><td>'+(i+1)+'</td><td>'+t(x.n)+'</td><td>'+x.l+'</td><td>'+x.w+'</td><td>'+x.q+'</td><td>#'+x.us.join(',#')+'</td></tr>'});
- modal(head(t('cTitle'))+'<table><tr><th>#</th><th>'+t('part')+'</th><th>'+t('len')+'</th><th>'+t('wid')+'</th><th>'+t('qty')+'</th><th>'+t('unit')+'</th></tr>'+r+'</table><p><b>'+sh.n+' '+t('pieces')+' · ~'+sh.sh+' '+t('sheets')+'</b></p><p style="color:#444;line-height:1.7">'+t('cutNote')+'</p>',[{t:'CSV',f:()=>{let c='part,length_mm,width_mm,qty,units\n';rows.forEach(x=>{c+=x.n+','+x.l+','+x.w+','+x.q+',"'+x.us.join(' ')+'"\n'});dlBlob(new Blob(['\ufeff'+c],{type:'text/csv'}),'cut-list.csv')}},{t:t('print'),f:printM},{t:t('close'),f:closeM}])}
+ const rows=cutRows(),sh=sheets(rows);let r='';rows.forEach((x,i)=>{r+='<tr><td>'+(i+1)+'</td><td>'+t(x.n)+'</td><td>'+x.l+'</td><td>'+x.w+'</td><td>'+x.q+'</td><td>'+x.fs.join(' / ')+'</td><td>#'+x.us.join(',#')+'</td></tr>'});
+ modal(head(t('cTitle'))+'<table class="wide"><tr><th>#</th><th>'+t('part')+'</th><th>'+t('len')+'</th><th>'+t('wid')+'</th><th>'+t('qty')+'</th><th>'+t('finish')+'</th><th>'+t('unit')+'</th></tr>'+r+'</table><p><b>'+sh.n+' '+t('pieces')+' · ~'+sh.sh+' '+t('sheets')+'</b></p><p style="color:#444;line-height:1.7">'+t('cutNote')+'</p>',[{t:'CSV',f:()=>{let c='part,length_mm,width_mm,qty,finish,units\n';rows.forEach(x=>{c+=x.n+','+x.l+','+x.w+','+x.q+',"'+x.fs.join(' / ')+'","'+x.us.join(' ')+'"\n'});dlBlob(new Blob(['\ufeff'+c],{type:'text/csv'}),'cut-list.csv')}},{t:t('print'),f:printM},{t:t('close'),f:closeM}])}
 /* shop drawings: plan + 4 wall elevations + unit list */
 function shopCanvas(){
  const W=1600,H=1260,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const F='Tahoma,Arial';x.fillStyle='#fff';x.fillRect(0,0,W,H);
  x.fillStyle='#15130f';x.fillRect(0,0,W,64);x.fillStyle='#f5c21b';x.font='800 28px '+F;x.textAlign='left';x.textBaseline='middle';
- x.fillText('SHOP DRAWINGS  |  '+S.room.w+' x '+S.room.d+' x '+S.room.h+' cm',24,32);x.textAlign='right';x.fillText(WA.replace(/^20/,'0')+'  /  '+TEL,W-24,32);
+ x.fillText(t('sTitle')+'  |  '+S.room.w+' x '+S.room.d+' x '+S.room.h+' cm  |  '+S.units.length+' '+t('units'),24,32);x.textAlign='right';x.fillText(WA.replace(/^20/,'0')+'  /  '+TEL,W-24,32);
  const pw=520,ph=580,ox=0,oy=64;
  const panel=(i)=>{const col=i%3,row=Math.floor(i/3);return{x:col*pw+ox+(W-3*pw)/2,y:oy+row*ph}};
  const frame=(p,title)=>{x.strokeStyle='#d6d0bf';x.lineWidth=2;x.strokeRect(p.x+8,p.y+8,pw-16,ph-16);x.fillStyle='#15130f';x.font='800 20px '+F;x.textAlign='left';x.textBaseline='top';x.fillText(title,p.x+22,p.y+18)};
@@ -614,6 +691,7 @@ function shopCanvas(){
   p=panel(i+1);frame(p,t('wallN')+' '+wl);
   const L=wallLen(wl),RH=S.room.h;const s=Math.min((pw-80)/L,(ph-170)/RH);const bx=p.x+(pw-L*s)/2,by=p.y+ph-70;
   x.strokeStyle='#15130f';x.lineWidth=3;x.strokeRect(bx,by-RH*s,L*s,RH*s);
+  const dims=[];
   S.units.filter(u=>wallOf(u)===wl&&u.kind!=='island').sort((a,b)=>LORD[LAYER(b.kind)]-LORD[LAYER(a.kind)]).forEach(u=>{
    const a=along(u);const xx=(wl==='B'||wl==='C')?(L-a-u.w):a;const e=u.e||0,hh=u.h;
    const ux=bx+xx*s,uy=by-(e+hh)*s,uw=u.w*s,uh=hh*s;const isO=LAYER(u.kind)==='o',isW=LAYER(u.kind)==='w';
@@ -621,18 +699,23 @@ function shopCanvas(){
    x.strokeStyle='#444';x.lineWidth=1.5;x.strokeRect(ux,uy,uw,uh);
    x.fillStyle='#111';x.font='800 15px '+F;x.textAlign='center';x.textBaseline='middle';x.fillText('#'+num(u),ux+uw/2,uy+uh/2-8);x.font='600 13px '+F;x.fillText(String(u.w),ux+uw/2,uy+uh/2+8);
    if(uh>60&&uw>30&&!isO){x.font='600 11px '+F;x.fillText(u.h+'',ux+8,uy+uh/2)}
+   dims.push({x:ux,w:uw,t:u.w});
   });
-  x.fillStyle='#15130f';x.font='800 15px '+F;x.textAlign='center';x.textBaseline='top';x.fillText(L+' cm',bx+L*s/2,by+14);
+  const dy=by+26;x.strokeStyle='#8a8577';x.lineWidth=1.2;x.beginPath();x.moveTo(bx,dy);x.lineTo(bx+L*s,dy);x.stroke();
+  dims.forEach(d=>{x.beginPath();x.moveTo(d.x,dy-5);x.lineTo(d.x,dy+5);x.stroke();if(d.w>26){x.fillStyle='#333';x.font='600 11px '+F;x.textAlign='center';x.textBaseline='bottom';x.fillText(d.t,d.x+d.w/2,dy-4)}});
+  x.beginPath();x.moveTo(bx+L*s,dy-5);x.lineTo(bx+L*s,dy+5);x.stroke();
+  x.fillStyle='#15130f';x.font='800 15px '+F;x.textAlign='center';x.textBaseline='top';x.fillText(L+' cm',bx+L*s/2,by+52);
   x.save();x.translate(bx-14,by-RH*s/2);x.rotate(-Math.PI/2);x.textBaseline='bottom';x.fillText(RH+' cm',0,0);x.restore();
  });
  p=panel(5);frame(p,t('list'));
  const g=groups();x.font='700 15px '+F;x.textAlign='left';x.textBaseline='top';let yy=p.y+54;
  g.slice(0,22).forEach(it=>{x.fillStyle='#15130f';x.fillText('#'+it.ids.join(',#')+'  '+it.n+'  '+it.w+'x'+it.d+'x'+it.h+'  ×'+it.q,p.x+22,yy);yy+=22});
  x.fillStyle='#6b675c';x.font='600 13px '+F;x.fillText(t('cutNote'),p.x+22,p.y+ph-48);
+ x.fillStyle='#15130f';x.fillRect(0,H-46,W,46);x.fillStyle='#f5c21b';x.font='700 16px '+F;x.textAlign='left';x.textBaseline='middle';x.fillText('Btaa Alumetal  |  '+t('sTitle'),24,H-23);x.textAlign='right';x.fillStyle='#e8e4d8';x.fillText(new Date().toLocaleDateString(LANG==='ar'?'ar-EG':'en-GB')+'  ·  '+t('room')+' '+S.room.w+'×'+S.room.d+'  ·  1/1',W-24,H-23);
  return c}
 function showShop(){if(!S.units.length){toast(t('empty'));return}
  const c=shopCanvas(),url=c.toDataURL('image/png');
- modal('<b style="font-size:16px">'+t('sTitle')+'</b><img src="'+url+'" style="width:100%;display:block;margin-top:8px;border:1px solid #e0d9c4">',[
+ modal('<b style="font-size:16px">'+t('sTitle')+'</b><div style="overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid #e0d9c4;margin-top:8px"><img src="'+url+'" style="width:240%;max-width:none;display:block"></div>',[
   {t:t('save3d').replace('3D','PNG'),c:'y',f:()=>c.toBlob(b=>dlBlob(b,'shop-drawings.png'),'image/png')},
   {t:t('print'),f:()=>{const w=window.open('','_blank');if(!w){toast('popup blocked');return}w.document.write('<html><body style="margin:0"><img src="'+url+'" style="width:100%"></body></html>');w.document.close();setTimeout(()=>w.print(),400)}},
   {t:t('close'),f:closeM}])}
