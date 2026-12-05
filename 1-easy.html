@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>مصمم مطابخ بتاع الوميتال - مجاني</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f3f5f8;color:#1b2430;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh}
+header{background:#12324f;color:#fff;padding:8px 12px;display:flex;align-items:center;gap:10px}
+header b{font-size:16px;flex:1}
+header a{color:#cfe3f5;font-size:12px;text-decoration:none}
+nav{display:flex;background:#fff;border-bottom:1px solid #dde3ea}
+nav button{flex:1;border:0;background:none;padding:9px 2px;font:inherit;font-size:13px;color:#6b7785;border-bottom:3px solid transparent}
+nav button.on{color:#12324f;font-weight:700;border-color:#e8912d}
+nav button i{display:block;font-style:normal;font-size:11px;opacity:.7}
+main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.pg{display:none;flex:1;min-height:0;flex-direction:column}
+.pg.on{display:flex}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 3px #0001}
+.card h3{margin:0 0 10px;font-size:16px}
+label{display:block;font-size:13px;color:#4a5665;margin:10px 0 4px}
+.row{display:flex;gap:8px;align-items:center}
+input[type=number]{width:100%;font:inherit;font-size:20px;padding:10px;border:1px solid #c9d2dc;border-radius:10px;text-align:center;direction:ltr}
+.btn{border:0;border-radius:10px;padding:12px 14px;font:inherit;font-size:15px;font-weight:700;background:#12324f;color:#fff}
+.btn.sec{background:#e6ebf1;color:#12324f}
+.btn.wa{background:#1fa855}
+.btn.red{background:#fde8e8;color:#b42318}
+.btn:disabled{opacity:.4}
+.cv{flex:1;min-height:0;position:relative;background:#e9edf2;touch-action:none}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:12px;color:#5b6674;pointer-events:none}
+.tray{background:#fff;border-top:1px solid #dde3ea;padding:6px 8px;max-height:44%;overflow:auto}
+.pal{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.pal button{flex:0 0 auto;border:1px solid #cfd7e0;background:#f8fafc;border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;white-space:nowrap}
+.pal button b{display:block;font-size:11px;color:#7a8696;font-weight:400}
+.sel{display:none;margin-top:6px;border-top:1px dashed #d5dce4;padding-top:6px}
+.sel.on{display:block}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sw span{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #aab4c0;display:inline-block}
+.sw span.on{box-shadow:0 0 0 3px #e8912d}
+.bar{display:flex;gap:8px;padding:8px;background:#fff;border-top:1px solid #dde3ea}
+.bar .btn{flex:1}
+.mini{display:flex;gap:6px;align-items:center;font-size:13px}
+.mini input{width:84px;font-size:15px;padding:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:6px 4px;border-bottom:1px solid #edf0f4}
+td:last-child{text-align:left;direction:ltr}
+.note{font-size:12px;color:#6b7785;margin-top:8px}
+</style>
+</head>
+<body>
+<header><b>مصمم المطابخ - بتاع الوميتال</b><a href="../btaa-alumetal/" id="home">الموقع</a></header>
+<nav id="nav">
+<button data-s="0" class="on">١<i>الأوضة</i></button>
+<button data-s="1">٢<i>الوحدات</i></button>
+<button data-s="2">٣<i>شكل 3D</i></button>
+<button data-s="3">٤<i>ابعت</i></button>
+</nav>
+<main>
+<section class="pg on" id="p0">
+ <div class="card">
+  <h3>مقاس أوضة المطبخ (سم)</h3>
+  <div class="row"><div style="flex:1"><label>العرض (الحيطة اللي ورا)</label><input type="number" id="rw" value="360" min="150" max="900" inputmode="numeric"></div>
+  <div style="flex:1"><label>العمق (الجنب)</label><input type="number" id="rd" value="280" min="150" max="900" inputmode="numeric"></div></div>
+  <label>ارتفاع السقف</label><input type="number" id="rh" value="260" min="220" max="350" inputmode="numeric">
+  <label>نوع المطبخ</label>
+  <div class="row"><button class="btn sec" id="kA" style="flex:1">ألوميتال</button><button class="btn sec" id="kM" style="flex:1">MDF</button></div>
+  <div class="note">الأبعاد تقريبية، وبنراجعها معاك بالمعاينة قبل التنفيذ.</div>
+ </div>
+ <div class="card"><b>ابدأ بمطبخ جاهز؟</b><div class="row" style="margin-top:8px"><button class="btn sec" id="demo1" style="flex:1">مطبخ على حرف I</button><button class="btn sec" id="demo2" style="flex:1">مطبخ على حرف L</button></div></div>
+</section>
+<section class="pg" id="p1">
+ <div class="cv" id="c2"><canvas id="plan"></canvas><div class="hint">اسحب الوحدة لتحريكها. بتلزق في الحيطة لوحدها.</div></div>
+ <div class="tray">
+  <div class="pal" id="pal"></div>
+  <div class="sel" id="sel">
+   <div class="row"><b id="selName" style="flex:1"></b>
+    <div class="mini">العرض <input type="number" id="selW" inputmode="numeric"></div></div>
+   <div class="sw" id="selSw"></div>
+   <div class="row"><button class="btn sec" id="dup" style="flex:1">نسخ</button><button class="btn red" id="del" style="flex:1">مسح</button></div>
+  </div>
+ </div>
+</section>
+<section class="pg" id="p2">
+ <div class="cv" id="c3"><canvas id="v3"></canvas><div class="hint">لف المطبخ بصباعك. قرّب وبعّد بصباعين.</div></div>
+ <div class="tray">
+  <div style="font-size:13px;color:#4a5665">لون الدواليب كلها</div><div class="sw" id="swAll"></div>
+  <div style="font-size:13px;color:#4a5665">الرخامة</div><div class="sw" id="swTop"></div>
+ </div>
+</section>
+<section class="pg" id="p3" style="overflow:auto">
+ <div class="card"><h3>تصميمك</h3><table id="sum"></table><div class="note" id="sumNote"></div></div>
+ <div class="card">
+  <button class="btn wa" id="wa" style="width:100%">ابعت التصميم للورشة على واتساب</button>
+  <div class="row" style="margin-top:8px"><button class="btn sec" id="png" style="flex:1">نزّل صورة 3D</button><button class="btn sec" id="cp" style="flex:1">انسخ لينك التصميم</button></div>
+  <div class="note">من غير تسجيل. اللينك بيفتح تصميمك زي ما هو. اتصال: 01155475556</div>
+ </div>
+</section>
+</main>
+<div class="bar"><button class="btn sec" id="prev">السابق</button><button class="btn" id="next">التالي</button></div>
+<script>
+(function(){
+"use strict";
+var WA="201204433469";
+var BODY=[["أبيض","#f4f4f1"],["رمادي فاتح","#c9ced4"],["رمادي غامق","#59616b"],["أسود","#25282c"],["خشب فاتح","#d7b07a"],["خشب جوزي","#8a5a36"],["بيج","#e3d3b5"],["أزرق","#2f5d8a"],["أخضر","#4c7a5a"],["شمبانيا","#c6ad84"]];
+var TOPS=[["رخام أبيض","#e9e9ea"],["جرانيت أسود","#2b2d31"],["رمادي","#8b9199"],["خشب","#b98d5a"]];
+var TYPES={
+ base:{n:"دولاب سفلي",w:60,d:60,h:82,z:0,k:"b"},
+ drawer:{n:"أدراج",w:60,d:60,h:82,z:0,k:"b"},
+ sink:{n:"حوض",w:100,d:60,h:82,z:0,k:"b"},
+ hob:{n:"بوتاجاز",w:60,d:60,h:82,z:0,k:"b"},
+ fridge:{n:"ثلاجة",w:70,d:66,h:180,z:0,k:"t"},
+ tall:{n:"دولاب طويل",w:60,d:60,h:210,z:0,k:"t"},
+ wall:{n:"دولاب علوي",w:60,d:35,h:70,z:140,k:"w"},
+ hood:{n:"شفاط",w:60,d:48,h:55,z:150,k:"w"}
+};
+var S={W:360,D:280,H:260,kind:"A",units:[],top:1,step:0,sel:null,yaw:0.55,zoom:1,nid:1};
+var $=function(i){return document.getElementById(i)};
+function rect(u){var f=u.f==="b"||u.f==="f";return {x:u.x,y:u.y,w:f?u.w:u.d,h:f?u.d:u.w}}
+function overlap(a,b){if(a===b)return false;var A=rect(a),B=rect(b);
+ if(a.z+a.h<=b.z||b.z+b.h<=a.z)return false;
+ return A.x<B.x+B.w-0.5&&B.x<A.x+A.w-0.5&&A.y<B.y+B.h-0.5&&B.y<A.y+A.h-0.5}
+function clash(u){for(var i=0;i<S.units.length;i++)if(overlap(u,S.units[i]))return true;return false}
+function inside(u){var r=rect(u);return r.x>=-0.5&&r.y>=-0.5&&r.x+r.w<=S.W+0.5&&r.y+r.h<=S.D+0.5}
+function place(u,x,y){ // snap to nearest wall
+ var r={w:u.w,h:u.d};
+ var dB=y,dL=x,dR=S.W-x-u.d;
+ var f="b",m=dB;
+ if(dL<m){m=dL;f="l"}
+ if(dR<m){m=dR;f="r"}
+ u.f=f;var rr=rect(u);
+ if(f==="b"){u.y=0;u.x=Math.max(0,Math.min(S.W-rr.w,Math.round(x/5)*5))}
+ else if(f==="l"){u.x=0;u.y=Math.max(0,Math.min(S.D-rr.h,Math.round(y/5)*5))}
+ else{u.x=S.W-rr.w;u.y=Math.max(0,Math.min(S.D-rr.h,Math.round(y/5)*5))}
+}
+function mk(t,w){var T=TYPES[t];var u={id:S.nid++,t:t,w:w||T.w,d:T.d,h:T.h,z:T.z,c:(T.k==="w"||T.k==="b"||T.k==="t")?(S.defc||0):0,f:"b",x:0,y:0};if(t==="fridge")u.c=1;if(t==="hob")u.c=S.defc||0;return u}
+function autoAdd(t,w){
+ var u=mk(t,w);
+ var tries=[];
+ for(var x=0;x<=S.W;x+=5)tries.push(["b",x,0]);
+ for(var y=0;y<=S.D;y+=5)tries.push(["l",0,y]);
+ for(var y2=0;y2<=S.D;y2+=5)tries.push(["r",S.W,y2]);
+ for(var i=0;i<tries.length;i++){var q=tries[i];u.f=q[0];var r=rect(u);
+  u.x=q[0]==="r"?S.W-r.w:q[1];u.y=q[2];
+  if(inside(u)&&!clash(u)){S.units.push(u);S.sel=u.id;return u}}
+ alert("مفيش مكان فاضي. كبّر الأوضة أو امسح وحدة.");return null}
+function byId(id){for(var i=0;i<S.units.length;i++)if(S.units[i].id===id)return S.units[i];return null}
+function load(){S.units=[]}
+// ---------- demos
+function demo(kind){S.W=kind===2?360:400;S.D=kind===2?300:260;S.units=[];S.sel=null;S.defc=0;
+ var add=function(t,w,f,x,y,c){var u=mk(t,w);u.f=f;u.x=x;u.y=y;if(c!=null)u.c=c;S.units.push(u);return u};
+ var W=S.W;
+ if(kind===1){
+  var x=0;[["fridge",70],["base",60],["drawer",60],["sink",100],["hob",60]].forEach(function(a){add(a[0],a[1],"b",x,0);x+=a[1]});
+  x=70;[["wall",60],["wall",60],["hood",60],["wall",60]].forEach(function(a,i){add(a[0],a[1],"b",x,0);x+=a[1]});
+ }else{
+  var x2=0;[["fridge",70],["base",60],["sink",100],["hob",60],["base",60]].forEach(function(a){add(a[0],a[1],"b",x2,0);x2+=a[1]});
+  var y=60;[["drawer",60],["base",60],["base",60]].forEach(function(a){add(a[0],a[1],"r",W-60,y);y+=a[1]});
+  x2=70;[["wall",60],["hood",60],["wall",60]].forEach(function(a){add(a[0],a[1],"b",x2,0);x2+=a[1]});
+ }
+ sync();setStep(1)}
+// ---------- palette & UI
+function swatches(el,arr,cur,fn){el.innerHTML="";arr.forEach(function(c,i){var s=document.createElement("span");s.style.background=c[1];s.title=c[0];if(i===cur)s.className="on";s.onclick=function(){fn(i)};el.appendChild(s)})}
+function buildPal(){var p=$("pal");p.innerHTML="";Object.keys(TYPES).forEach(function(k){var T=TYPES[k],b=document.createElement("button");b.innerHTML="+ "+T.n+"<b>"+T.w+" سم</b>";b.onclick=function(){autoAdd(k);sync()};p.appendChild(b)})}
+function sync(){
+ $("kA").style.outline=S.kind==="A"?"3px solid #e8912d":"none";$("kM").style.outline=S.kind==="M"?"3px solid #e8912d":"none";
+ var u=byId(S.sel);$("sel").className="sel"+(u?" on":"");
+ if(u){$("selName").textContent=TYPES[u.t].n;$("selW").value=u.w;swatches($("selSw"),BODY,u.c,function(i){u.c=i;sync()})}
+ swatches($("swAll"),BODY,S.defc==null?-1:S.defc,function(i){S.defc=i;S.units.forEach(function(q){if(q.t!=="fridge")q.c=i});sync()});
+ swatches($("swTop"),TOPS,S.top,function(i){S.top=i;sync()});
+ draw();
+}
+function setStep(n){S.step=n;[0,1,2,3].forEach(function(i){$("p"+i).className="pg"+(i===n?" on":"");$("nav").children[i].className=i===n?"on":""});
+ $("prev").style.visibility=n===0?"hidden":"visible";$("next").style.visibility=n===3?"hidden":"visible";
+ $("next").textContent=n===0?"ابدأ التصميم":"التالي";
+ if(n===3)summary();
+ setTimeout(function(){resize();draw()},30)}
+// ---------- canvases
+var cp=$("plan"),cv=$("v3"),px,pv;
+var PL={s:1,ox:0,oy:0};
+function fit(c){var r=c.parentNode.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);c.width=Math.max(10,r.width*d);c.height=Math.max(10,r.height*d);c.dpr=d;return c.getContext("2d")}
+function resize(){px=fit(cp);pv=fit(cv);draw()}
+window.addEventListener("resize",resize);
+function shade(hex,k){var n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;
+ r=Math.max(0,Math.min(255,Math.round(r*k)));g=Math.max(0,Math.min(255,Math.round(g*k)));b=Math.max(0,Math.min(255,Math.round(b*k)));return "rgb("+r+","+g+","+b+")"}
+function drawPlan(){
+ var c=cp,g=px;if(!g)return;var w=c.width,h=c.height,d=c.dpr;
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);
+ var pad=26*d;PL.s=Math.min((w-2*pad)/S.W,(h-2*pad)/S.D);PL.ox=(w-S.W*PL.s)/2;PL.oy=(h-S.D*PL.s)/2;
+ var s=PL.s;
+ g.fillStyle="#fff";g.fillRect(PL.ox,PL.oy,S.W*s,S.D*s);
+ g.strokeStyle="#e3e8ee";g.lineWidth=1;g.beginPath();
+ for(var x=100;x<S.W;x+=100){g.moveTo(PL.ox+x*s,PL.oy);g.lineTo(PL.ox+x*s,PL.oy+S.D*s)}
+ for(var y=100;y<S.D;y+=100){g.moveTo(PL.ox,PL.oy+y*s);g.lineTo(PL.ox+S.W*s,PL.oy+y*s)}g.stroke();
+ g.strokeStyle="#12324f";g.lineWidth=5*d;g.beginPath();g.moveTo(PL.ox+S.W*s,PL.oy+S.D*s);g.lineTo(PL.ox+S.W*s,PL.oy);g.lineTo(PL.ox,PL.oy);g.lineTo(PL.ox,PL.oy+S.D*s);g.stroke();
+ g.fillStyle="#12324f";g.font=(12*d)+"px system-ui,Arial";g.textAlign="center";
+ g.fillText(S.W+" سم",PL.ox+S.W*s/2,PL.oy-8*d);
+ g.save();g.translate(PL.ox-10*d,PL.oy+S.D*s/2);g.rotate(-Math.PI/2);g.fillText(S.D+" سم",0,0);g.restore();
+ var order=S.units.slice().sort(function(a,b){return a.z-b.z});
+ order.forEach(function(u){var r=rect(u),bad=clash(u)||!inside(u);
+  var X=PL.ox+r.x*s,Y=PL.oy+r.y*s,Wd=r.w*s,Hd=r.h*s;
+  g.globalAlpha=1;
+  if(u.z===0||bad){g.fillStyle=bad?"#f6b0b0":BODY[u.c][1];g.fillRect(X,Y,Wd,Hd)}else{g.fillStyle="rgba(18,50,79,.08)";g.fillRect(X,Y,Wd,Hd)}
+  g.globalAlpha=1;
+  g.strokeStyle=u.id===S.sel?"#e8912d":"#4a5665";g.lineWidth=(u.id===S.sel?3:1.2)*d;
+  if(u.z>0)g.setLineDash([6*d,4*d]);g.strokeRect(X,Y,Wd,Hd);g.setLineDash([]);
+  // front marker
+  g.strokeStyle="#0008";g.lineWidth=2*d;g.beginPath();
+  if(u.f==="b"){g.moveTo(X+Wd*.3,Y+Hd-3*d);g.lineTo(X+Wd*.7,Y+Hd-3*d)}
+  else if(u.f==="l"){g.moveTo(X+Wd-3*d,Y+Hd*.3);g.lineTo(X+Wd-3*d,Y+Hd*.7)}
+  else{g.moveTo(X+3*d,Y+Hd*.3);g.lineTo(X+3*d,Y+Hd*.7)}g.stroke();
+  var lum=parseInt(BODY[u.c][1].slice(1),16);var rr=lum>>16,gg=(lum>>8)&255,bb=lum&255;
+  g.fillStyle=(rr+gg+bb)/3<110?"#fff":"#1b2430";g.font=(11*d)+"px system-ui,Arial";g.textAlign="center";
+  var txt=TYPES[u.t].n+(u.z>0&&u.t==="wall"?"":"");
+  g.save();g.translate(X+Wd/2,Y+Hd/2);if(u.f!=="b")g.rotate(u.f==="l"?-Math.PI/2:Math.PI/2);
+  var maxw=(u.f==="b"?Wd:Hd)-4;if(u.z===0&&g.measureText(txt).width<maxw)g.fillText(txt,0,-2*d);
+  g.font=(10*d)+"px system-ui,Arial";if(u.z===0)g.fillText(u.w,0,10*d);g.restore();
+ });
+}
+// ---------- 3D
+function V(){var w=cv.width,h=cv.height;var span=Math.max(S.W,S.D)+120;var s=Math.min(w,h*1.15)/span*1.0*S.zoom;
+ return {w:w,h:h,s:s,cx:S.W/2,cy:S.D/2,sin:Math.sin(S.yaw),cos:Math.cos(S.yaw),p:0.62}}
+function P(v,x,y,z){var dx=x-v.cx,dy=y-v.cy;var X=dx*v.cos-dy*v.sin,Y=dx*v.sin+dy*v.cos;
+ return [v.w/2+X*v.s,v.h*0.56+(Y*Math.sin(v.p)-(z-80)*Math.cos(v.p))*v.s,Y]}
+function poly(g,pts,fill,stroke){g.beginPath();pts.forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.stroke()}}
+function boxFaces(v,g,x1,y1,x2,y2,z1,z2,col,u,topCol){
+ var d=cv.dpr;var C=function(x,y,z){return P(v,x,y,z)};
+ var faces=[ // outward normal, corners
+  {n:[0,1],p:[[x1,y2,z1],[x2,y2,z1],[x2,y2,z2],[x1,y2,z2]],k:"F"},
+  {n:[0,-1],p:[[x2,y1,z1],[x1,y1,z1],[x1,y1,z2],[x2,y1,z2]],k:"B"},
+  {n:[1,0],p:[[x2,y2,z1],[x2,y1,z1],[x2,y1,z2],[x2,y2,z2]],k:"R"},
+  {n:[-1,0],p:[[x1,y1,z1],[x1,y2,z1],[x1,y2,z2],[x1,y1,z2]],k:"L"}];
+ faces.forEach(function(f){var ny=f.n[0]*v.sin+f.n[1]*v.cos;if(ny<=0.001)return;
+  var sh=0.72+0.3*Math.abs(f.n[1]*v.cos+f.n[0]*v.sin);
+  var pts=f.p.map(function(q){return C(q[0],q[1],q[2])});
+  poly(g,pts,shade(col,f.k==="F"||f.k==="B"?1:0.82),"rgba(0,0,0,.35)");
+  if(u&&isFront(u,f.k))doors(g,pts,u,col)});
+ var top=[[x1,y1,z2],[x2,y1,z2],[x2,y2,z2],[x1,y2,z2]].map(function(q){return C(q[0],q[1],q[2])});
+ poly(g,top,shade(topCol||col,1.08),"rgba(0,0,0,.35)");
+ return top}
+function isFront(u,k){return (u.f==="b"&&k==="F")||(u.f==="l"&&k==="R")||(u.f==="r"&&k==="L")}
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function doors(g,p,u,col){ // p: bottom-left,bottom-right,top-right,top-left in screen along face (orientation may flip)
+ var d=cv.dpr;
+ // ensure p0->p1 is along width; p0 to p3 is height
+ var A=p[0],B=p[1],Cc=p[2],D=p[3];
+ var pt=function(a,b){var bot=lerp(A,B,a),top=lerp(D,Cc,a);return lerp(bot,top,b)};
+ g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=1.2*d;
+ var line=function(a1,b1,a2,b2){var q=pt(a1,b1),r=pt(a2,b2);g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(r[0],r[1]);g.stroke()};
+ var handle=function(a,b,len,vert){g.strokeStyle="#d9dde2";g.lineWidth=2.2*d;if(vert)line(a,b,a,b+len);else line(a,b,a+len,b);g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=1.2*d};
+ var n=Math.max(1,Math.round(u.w/45));
+ if(u.t==="fridge"){line(0.02,0.62,0.98,0.62);line(0.5,0,0.5,0.62);handle(0.42,0.3,0.1,true);handle(0.58,0.3,0.1,true);handle(0.9,0.7,0.2,true);return}
+ if(u.t==="tall"){line(0.02,0.52,0.98,0.52);line(0.02,0.2,0.98,0.2);
+  g.fillStyle="rgba(20,20,20,.85)";var q=[pt(0.1,0.58),pt(0.9,0.58),pt(0.9,0.72),pt(0.1,0.72)];poly(g,q,"rgba(20,20,20,.85)");
+  handle(0.12,0.77,0.76,false);handle(0.2,0.35,0.6,false);return}
+ if(u.t==="hood"){var q2=[pt(0.1,0.05),pt(0.9,0.05),pt(0.9,0.35),pt(0.1,0.35)];poly(g,q2,"rgba(180,185,190,.7)");return}
+ if(u.t==="drawer"){for(var i=1;i<3;i++)line(0.02,i/3,0.98,i/3);for(var j=0;j<3;j++)handle(0.35,(j+0.8)/3-0.06,0.3,false);return}
+ if(u.t==="hob"){line(0.02,0.82,0.98,0.82);g.fillStyle="rgba(15,15,15,.88)";poly(g,[pt(0.08,0.12),pt(0.92,0.12),pt(0.92,0.7),pt(0.08,0.7)],"rgba(15,15,15,.88)");
+  g.fillStyle="#cfd3d8";for(var k=0;k<4;k++){var c2=pt(0.2+k*0.2,0.9);g.beginPath();g.arc(c2[0],c2[1],1.6*d,0,7);g.fill()}return}
+ if(u.t==="sink"){for(var m=1;m<n;m++)line(m/n,0.02,m/n,0.82);line(0.02,0.82,0.98,0.82);
+  for(var m2=0;m2<n;m2++){handle((m2+0.5)/n-0.1,0.7,0.2,false)}return}
+ // generic doors
+ for(var a=1;a<n;a++)line(a/n,0.03,a/n,0.97);
+ for(var b=0;b<n;b++){var cx=(b+0.5)/n;var ofs=0.5/n*0.7;handle(cx+(b%2?-1:1)*ofs-0.0,u.z>0?0.12:0.78,0.12,true)}
+}
+function draw3D(){
+ var g=pv;if(!g)return;var v=V(),d=cv.dpr;
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,v.w,v.h);
+ var gr=g.createLinearGradient(0,0,0,v.h);gr.addColorStop(0,"#e8edf3");gr.addColorStop(1,"#cfd7e0");g.fillStyle=gr;g.fillRect(0,0,v.w,v.h);
+ var W=S.W,D=S.D,H=S.H;g.lineJoin="round";g.lineWidth=1*d;
+ // floor
+ poly(g,[P(v,0,0,0),P(v,W,0,0),P(v,W,D,0),P(v,0,D,0)],"#ddd6cb","rgba(0,0,0,.25)");
+ g.strokeStyle="rgba(0,0,0,.08)";
+ for(var x=50;x<W;x+=50){var a=P(v,x,0,0),b=P(v,x,D,0);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+ for(var y=50;y<D;y+=50){var a2=P(v,0,y,0),b2=P(v,W,y,0);g.beginPath();g.moveTo(a2[0],a2[1]);g.lineTo(b2[0],b2[1]);g.stroke()}
+ // far walls only
+ var walls=[{c:[W/2,0],p:[[0,0],[W,0]]},{c:[0,D/2],p:[[0,D],[0,0]]},{c:[W,D/2],p:[[W,0],[W,D]]},{c:[W/2,D],p:[[W,D],[0,D]]}];
+ walls.forEach(function(w,i){var Y=(w.c[0]-v.cx)*v.sin+(w.c[1]-v.cy)*v.cos;if(Y>-1)return;
+  poly(g,[P(v,w.p[0][0],w.p[0][1],0),P(v,w.p[1][0],w.p[1][1],0),P(v,w.p[1][0],w.p[1][1],H),P(v,w.p[0][0],w.p[0][1],H)],"rgba(245,247,250,.96)","rgba(0,0,0,.25)")});
+ // sort units far->near by center depth
+ var list=S.units.map(function(u){var r=rect(u);var cx=r.x+r.w/2,cy=r.y+r.h/2;return {u:u,r:r,dep:(cx-v.cx)*v.sin+(cy-v.cy)*v.cos}});
+ list.sort(function(a,b){return a.dep-b.dep||a.u.z-b.u.z});
+ list.forEach(function(o){var u=o.u,r=o.r,col=BODY[u.c][1];
+  var top=S.top;
+  if(u.k==="x"){}
+  if(TYPES[u.t].k==="b"){
+   // body then counter top slab
+   boxFaces(v,g,r.x,r.y,r.x+r.w,r.y+r.h,0,u.h-3,col,u,null);
+   boxFaces(v,g,r.x-1,r.y-1,r.x+r.w+1,r.y+r.h+3,u.h-3,u.h,TOPS[top][1],null,TOPS[top][1]);
+  }else if(TYPES[u.t].k==="t"){boxFaces(v,g,r.x,r.y,r.x+r.w,r.y+r.h,0,u.h,col,u,null)}
+  else{boxFaces(v,g,r.x,r.y,r.x+r.w,r.y+r.h,u.z,u.z+u.h,col,u,null)}
+ });
+ // outline of room front edges
+ g.fillStyle="#12324f";g.font=(11*d)+"px system-ui,Arial";g.textAlign="center";
+ var lab=P(v,W/2,D,0);
+ g.fillText(W+" × "+D+" سم",lab[0],Math.min(v.h-8*d,lab[1]+16*d));
+}
+function draw(){if(S.step===1)drawPlan();else if(S.step===2)draw3D()}
+// ---------- plan interaction
+var drag=null;
+function ptr(e,c){var r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*c.dpr,y:(e.clientY-r.top)*c.dpr}}
+function hit(p){var x=(p.x-PL.ox)/PL.s,y=(p.y-PL.oy)/PL.s;var best=null;
+ S.units.forEach(function(u){var r=rect(u);if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h){if(!best||u.z>=best.z)best=u}});return best?{u:best,x:x,y:y}:null}
+cp.addEventListener("pointerdown",function(e){var p=ptr(e,cp),h=hit(p);
+ if(h){S.sel=h.u.id;var r=rect(h.u);drag={u:h.u,dx:h.x-r.x,dy:h.y-r.y,o:{x:h.u.x,y:h.u.y,f:h.u.f},moved:false};try{cp.setPointerCapture(e.pointerId)}catch(_){}}
+ else S.sel=null;sync();e.preventDefault()});
+cp.addEventListener("pointermove",function(e){if(!drag)return;var p=ptr(e,cp);var x=(p.x-PL.ox)/PL.s-drag.dx,y=(p.y-PL.oy)/PL.s-drag.dy;
+ var u=drag.u;drag.moved=true;
+ // choose wall by distance of cursor-point rect; use rect of current facing for width
+ place(u,x,y);draw()});
+function endDrag(){if(!drag)return;var u=drag.u;if(drag.moved&&(clash(u)||!inside(u))){u.x=drag.o.x;u.y=drag.o.y;u.f=drag.o.f}drag=null;sync()}
+cp.addEventListener("pointerup",endDrag);cp.addEventListener("pointercancel",endDrag);
+$("selW").addEventListener("change",function(){var u=byId(S.sel);if(!u)return;var w=Math.max(30,Math.min(150,+this.value||u.w));var old=u.w;u.w=w;
+ if(clash(u)||!inside(u)){u.w=old;this.value=old}sync()});
+$("del").onclick=function(){S.units=S.units.filter(function(u){return u.id!==S.sel});S.sel=null;sync()};
+$("dup").onclick=function(){var u=byId(S.sel);if(!u)return;var n=autoAdd(u.t,u.w);if(n){n.c=u.c;n.h=u.h}sync()};
+// ---------- 3D interaction (rotate + pinch)
+var pts={},last=null,pd0=0,z0=1;
+cv.addEventListener("pointerdown",function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ var ks=Object.keys(pts);if(ks.length===2){var a=pts[ks[0]],b=pts[ks[1]];pd0=Math.hypot(a.x-b.x,a.y-b.y);z0=S.zoom}e.preventDefault()});
+cv.addEventListener("pointermove",function(e){var p=pts[e.pointerId];if(!p)return;var ks=Object.keys(pts);
+ if(ks.length>=2){pts[e.pointerId]={x:e.clientX,y:e.clientY};var a=pts[ks[0]],b=pts[ks[1]];var dd=Math.hypot(a.x-b.x,a.y-b.y);if(pd0>5){S.zoom=Math.max(0.5,Math.min(3,z0*dd/pd0))}draw3D();return}
+ S.yaw+=(e.clientX-p.x)*0.012;S.yaw=Math.max(-1.3,Math.min(1.3,S.yaw));pts[e.pointerId]={x:e.clientX,y:e.clientY};draw3D()});
+function up(e){delete pts[e.pointerId]}cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",function(e){S.zoom=Math.max(0.5,Math.min(3,S.zoom*(e.deltaY<0?1.1:0.9)));draw3D();e.preventDefault()},{passive:false});
+// ---------- summary / share
+function counts(){var c={};S.units.forEach(function(u){var k=TYPES[u.t].n;c[k]=(c[k]||0)+1});return c}
+function run(){var l=0;S.units.forEach(function(u){if(TYPES[u.t].k==="b"||TYPES[u.t].k==="t")l+=u.w});return l}
+function summary(){var t=$("sum"),c=counts(),h="";
+ h+="<tr><td>مقاس الأوضة</td><td>"+S.W+" × "+S.D+" سم</td></tr><tr><td>النوع</td><td>"+(S.kind==="A"?"ألوميتال":"MDF")+"</td></tr>";
+ Object.keys(c).forEach(function(k){h+="<tr><td>"+k+"</td><td>"+c[k]+"</td></tr>"});
+ h+="<tr><td>طول الدواليب السفلية والطويلة</td><td>"+run()+" سم</td></tr>";
+ t.innerHTML=h;$("sumNote").textContent=S.units.length?"":"لسه مفيش وحدات. ارجع للخطوة ٢ وضيف."}
+function enc(){var o={W:S.W,D:S.D,H:S.H,k:S.kind,t:S.top,d:S.defc,u:S.units.map(function(u){return [u.t,u.w,u.f,u.x,u.y,u.c]})};
+ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function dec(s){s=s.replace(/-/g,"+").replace(/_/g,"/");var o=JSON.parse(decodeURIComponent(escape(atob(s))));
+ S.W=o.W;S.D=o.D;S.H=o.H||260;S.kind=o.k||"A";S.top=o.t||0;S.defc=o.d;S.units=o.u.map(function(a){var u=mk(a[0],a[1]);u.f=a[2];u.x=a[3];u.y=a[4];u.c=a[5];return u})}
+function link(){return location.href.split("#")[0].split("?")[0]+"#d="+enc()}
+$("wa").onclick=function(){var c=counts(),L=["السلام عليكم، ده تصميم مطبخي من مصمم بتاع الوميتال:","الأوضة: "+S.W+" × "+S.D+" سم","النوع: "+(S.kind==="A"?"ألوميتال":"MDF")];
+ Object.keys(c).forEach(function(k){L.push("- "+k+": "+c[k])});L.push("لون الدواليب: "+(S.defc!=null?BODY[S.defc][0]:"مختلط"));L.push("الرخامة: "+TOPS[S.top][0]);L.push("لينك التصميم: "+link());
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(L.join("\n")),"_blank")};
+$("cp").onclick=function(){var l=link();if(navigator.clipboard)navigator.clipboard.writeText(l).then(function(){$("cp").textContent="اتنسخ"},function(){prompt("انسخ اللينك",l)});else prompt("انسخ اللينك",l)};
+$("png").onclick=function(){var s0=S.step;S.step=2;draw3D();var a=document.createElement("a");a.download="تصميم-المطبخ.png";a.href=cv.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();S.step=s0};
+// ---------- wiring
+$("nav").onclick=function(e){var b=e.target.closest("button");if(b)go(+b.dataset.s)};
+function go(n){if(S.step===0&&n>0)readRoom();setStep(n)}
+function readRoom(){var W=Math.max(150,Math.min(900,+$("rw").value||360)),D=Math.max(150,Math.min(900,+$("rd").value||280)),H=Math.max(220,Math.min(350,+$("rh").value||260));
+ if(W!==S.W||D!==S.D){S.W=W;S.D=D;S.units=S.units.filter(function(u){return inside(u)})}S.H=H}
+$("next").onclick=function(){go(Math.min(3,S.step+1))};
+$("prev").onclick=function(){go(Math.max(0,S.step-1))};
+$("kA").onclick=function(){S.kind="A";sync()};$("kM").onclick=function(){S.kind="M";sync()};
+$("demo1").onclick=function(){demo(1);$("rw").value=S.W;$("rd").value=S.D};$("demo2").onclick=function(){demo(2);$("rw").value=S.W;$("rd").value=S.D};
+buildPal();S.defc=0;
+(function init(){var h=location.hash,q=location.search,m=/d=([^&]+)/.exec(h);
+ if(m){try{dec(m[1]);$("rw").value=S.W;$("rd").value=S.D;$("rh").value=S.H}catch(_){}}
+ sync();var st=/step=(\d)/.exec(q);if(m)setStep(2);else if(st)setStep(+st[1]);else setStep(0);
+ var dm=/demo=(\d)/.exec(q);if(dm){demo(+dm[1]);$("rw").value=S.W;$("rd").value=S.D;if(st)setStep(+st[1])}
+ var yw=/yaw=(-?[\d.]+)/.exec(q);if(yw){S.yaw=+yw[1];draw()}
+})();
+})();
+</script>
+</body>
+</html>
