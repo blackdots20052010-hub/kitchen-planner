@@ -254,7 +254,14 @@ body.sp-closed #spTab{left:0}
 .lpc:active{border-color:#f5c518}
 #sidep button.spbig{display:flex;align-items:center;justify-content:center;gap:5px;background:#f5c518;color:#15130f;border:none;font-weight:800}
 #sidep button.spbig svg{stroke:#15130f;fill:none;stroke-width:1.8}
-</style></head><body>
+
+#splash{position:fixed;inset:0;z-index:9999;background:#12120c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s}
+#splash.off{opacity:0;pointer-events:none}
+.spl-logo{color:#f5c518;font:800 20px/1.2 inherit;letter-spacing:.5px}
+.spl-ring{width:34px;height:34px;border-radius:50%;border:3px solid #33332a;border-top-color:#f5c518;animation:splspin .8s linear infinite}
+@keyframes splspin{to{transform:rotate(360deg)}}
+.spl-tip{color:#9a9a86;font-size:12px}
+</style></head><body><div id="splash"><div class="spl-logo">مصمم المطابخ</div><div class="spl-ring"></div><div class="spl-tip">جاري التحميل…</div></div>
 <div id="app">
 <header><div id="brand"><i></i><div><span data-i="title">مصمم المطابخ</span><small data-i="sub">ألوميتال · مجاني بدون تسجيل</small></div></div>
 <a id="easy" href="easy.html" title="الوضع البسيط">بسيط</a>
@@ -1708,9 +1715,12 @@ function mkUnit(u){
  }
  if(String(u.id)===String(sel)&&g.userData.faces){
   const cm=new THREE.MeshBasicMaterial({color:0xffd21e});
-  g.userData.faces.forEach((f,i)=>{const c=new THREE.Mesh(new THREE.SphereGeometry(0.038,16,12),cm);
+  const hm=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+  g.userData.faces.forEach((f,i)=>{const c=new THREE.Mesh(new THREE.SphereGeometry(0.05,16,12),cm);
    c.position.set(f.pv.position.x+f.w/2,f.pv.position.y,f.pv.position.z+0.10);
-   c.userData.circ={uid:u.id,idx:i};g.add(c)});
+   c.userData.circ={uid:u.id,idx:i};g.add(c);
+   const hp=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,8),hm);
+   hp.position.copy(c.position);hp.userData.circ={uid:u.id,idx:i};g.add(hp)});
  }
  g.position.set(u.x*M,0,u.y*M);g.rotation.y=(u.rot||0)*Math.PI/180;
  return g}
@@ -2553,7 +2563,8 @@ function aApply(L,ctx){
  }catch(e){}
  sel=0;save();
  wizHide();setView('3d');
- try{build3();frame3();render3();renderDock(true)}catch(e){}
+ requestAnimationFrame(()=>setTimeout(()=>{try{build3();frame3();render3();renderDock(true)}catch(e){}
+  const _sp=document.getElementById('splash');if(_sp){_sp.classList.add('off');setTimeout(()=>{try{_sp.remove()}catch(e){}},320)}},0));
  setTimeout(()=>{try{orb.th=-0.30;orb.ph=1.36;orb.r=Math.max(4.4,S.room.w*0.015);render3()}catch(e){}},160);
  toast('الرصّة جاهزة: '+L.name);
 }
