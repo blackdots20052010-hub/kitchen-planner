@@ -2426,6 +2426,7 @@ function packSheets(rows){
  return out;
 }
 function sheetWaste(sh){var A=2440*1220,a=0;sh.items.forEach(function(it){a+=it.l*it.w});return Math.max(0,1-a/A)}
+function grainPart(n){var k=String(n||'').toLowerCase();return k.indexOf('door')>=0||k.indexOf('front')>=0||k.indexOf('filler')>=0||k.indexOf('ضلف')>=0}
 function svgSheet(sh){
  var SW=2440,SH=1220,W=320,H=Math.round(320*SH/SW);
  var o='<svg viewBox="0 0 '+SW+' '+SH+'" width="'+W+'" height="'+H+'" style="background:#f7f4ea;border:1px solid #c9c2ab;border-radius:4px">';
@@ -2433,6 +2434,7 @@ function svgSheet(sh){
   o+='<rect x="'+it.x+'" y="'+it.y+'" width="'+it.l+'" height="'+it.w+'" fill="#e6dcc0" stroke="#8a7f5e" stroke-width="6"/>';
   o+='<text x="'+(it.x+it.l/2)+'" y="'+(it.y+it.w/2+14)+'" font-size="50" text-anchor="middle" fill="#3a3527" font-family="Tahoma,Arial">'+t(it.n)+'</text>';
   o+='<text x="'+(it.x+it.l/2)+'" y="'+(it.y+it.w/2+76)+'" font-size="38" text-anchor="middle" fill="#6b6455" font-family="Tahoma,Arial">'+it.l+'x'+it.w+'</text>';
+  if(grainPart(it.n)){o+='<line x1="'+(it.x+20)+'" y1="'+(it.y+it.w/2)+'" x2="'+(it.x+it.l-20)+'" y2="'+(it.y+it.w/2)+'" stroke="#b06a00" stroke-width="8" stroke-dasharray="24 16"/>';o+='<text x="'+(it.x+it.l-24)+'" y="'+(it.y+it.w/2-14)+'" font-size="34" text-anchor="end" fill="#b06a00" font-family="Tahoma,Arial">عرق</text>'}
  });
  return o+'</svg>';
 }
@@ -2449,11 +2451,11 @@ function showSheets(){
  for(var k=shs.length;k<cs.need;k++){h+='<div class="shc"><div class="sht">لوح '+(k+1)+' · احتياطي</div><div style="width:320px;height:160px;background:#f7f4ea;border:1px dashed #c9c2ab;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#8a7f5e;font-size:12px">فاضي (هامش هالك)</div></div>'}
  h+='</div>';
  var tot=cs.pack?Math.max(0,1-(cs.area/(cs.pack*cs.sw))):0;
- modal(head('التقسيمة · '+cs.need+' لوح · هالك التقطيع '+(tot*100).toFixed(1)+'٪')+'<p style="font-size:12px;color:#555;margin:0 0 8px">اللوح 2.44 × 1.22 م. القطع مرتبة من الكبير للصغير، والتدوير ٩٠ درجة مسموح لما مفيش اتجاه عرق.</p>'+h,[{t:t('print'),f:printM},{t:'رجوع',f:function(){showCut()}},{t:t('close'),f:closeM}]);
+ modal(head('التقسيمة · '+cs.need+' لوح · هالك التقطيع '+(tot*100).toFixed(1)+'٪')+'<p style="font-size:12px;color:#555;margin:0 0 8px">الخطوط البرتقالية المتقطعة = اتجاه العرق (مهم للضلف والوشوش). اللوح 2.44 × 1.22 م. القطع مرتبة من الكبير للصغير، والتدوير ٩٠ درجة مسموح لما مفيش اتجاه عرق.</p>'+h,[{t:t('print'),f:printM},{t:'رجوع',f:function(){showCut()}},{t:t('close'),f:closeM}]);
 }
 function showCut(){if(!S.units.length){toast(t('empty'));return}
- const rows=cutRows(),sh=sheets(rows);let r='';rows.forEach((x,i)=>{r+='<tr><td>'+(i+1)+'</td><td>'+t(x.n)+'</td><td>'+x.l+'</td><td>'+x.w+'</td><td>'+x.q+'</td><td>'+x.fs.join(' / ')+'</td><td>#'+x.us.join(',#')+'</td></tr>'});
- modal(head(t('cTitle'))+cutSumm()+'<table class="wide"><tr><th>#</th><th>'+t('part')+'</th><th>'+t('len')+'</th><th>'+t('wid')+'</th><th>'+t('qty')+'</th><th>'+t('finish')+'</th><th>'+t('unit')+'</th></tr>'+r+'</table>'+barsHTML(rows)+'<p><b>'+sh.n+' '+t('pieces')+'</b></p><p style="color:#444;line-height:1.7">'+t('cutNote')+'</p>',[{t:'التقسيمة',f:function(){showSheets()}},{t:'CSV',f:function(){const cs=cutSheetCount(rows);let c='sheets_needed,'+cs.need+'\nsheet_size_mm,2440x1220\nsheet_area_m2,2.98\nwaste_percent,'+Math.round(cs.w*100)+'\npart,length_mm,width_mm,qty,finish,units\n';rows.forEach(function(x){c+=x.n+','+x.l+','+x.w+','+x.q+',"'+x.fs.join(' / ')+'","'+x.us.join(' ')+'"\n'});dlBlob(new Blob(['\ufeff'+c],{type:'text/csv'}),'cut-list.csv')}},{t:t('print'),f:printM},{t:t('close'),f:closeM}]);
+ const rows=cutRows(),sh=sheets(rows);let r='';rows.forEach((x,i)=>{r+='<tr><td>'+(i+1)+'</td><td>'+t(x.n)+'</td><td>'+x.l+'</td><td>'+x.w+'</td><td>'+x.q+'</td><td>'+x.fs.join(' / ')+'</td><td>#'+x.us.join(',#')+'</td><td>'+(grainPart(x.n)?'→':'')+'</td></tr>'});
+ modal(head(t('cTitle'))+cutSumm()+'<table class="wide"><tr><th>#</th><th>'+t('part')+'</th><th>'+t('len')+'</th><th>'+t('wid')+'</th><th>'+t('qty')+'</th><th>'+t('finish')+'</th><th>'+t('unit')+'</th><th>عرق</th></tr>'+r+'</table>'+barsHTML(rows)+'<p><b>'+sh.n+' '+t('pieces')+'</b></p><p style="color:#444;line-height:1.7">'+t('cutNote')+'</p>',[{t:'التقسيمة',f:function(){showSheets()}},{t:'CSV',f:function(){const cs=cutSheetCount(rows);let c='sheets_needed,'+cs.need+'\nsheet_size_mm,2440x1220\nsheet_area_m2,2.98\nwaste_percent,'+Math.round(cs.w*100)+'\npart,length_mm,width_mm,qty,finish,units,grain\n';rows.forEach(function(x){c+=x.n+','+x.l+','+x.w+','+x.q+',"'+x.fs.join(' / ')+'","'+x.us.join(' ')+'",'+(grainPart(x.n)?'yes':'no')+'\n'});dlBlob(new Blob(['\ufeff'+c],{type:'text/csv'}),'cut-list.csv')}},{t:t('print'),f:printM},{t:t('close'),f:closeM}]);
  try{var wc=document.querySelector('.wch');if(wc)wc.onclick=function(e){var b=e.target.closest('button');if(!b)return;S.waste=+b.dataset.w;save();showCut()}}catch(e){}
 }
 /* shop drawings: plan + 4 wall elevations + unit list */
