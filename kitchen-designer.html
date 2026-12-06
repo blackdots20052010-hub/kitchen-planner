@@ -274,6 +274,20 @@ body.sp-closed #spTab{left:0}
  body.sp-closed #spTab{left:0}
  #dock{width:100%;max-width:100%}
 }
+
+@media(max-width:700px){
+ #fbar{display:none!important}
+ #laybar{bottom:62px;padding:6px 6px}
+ #laybar button{min-width:66px;padding:4px 5px}
+ #laybar button svg{width:32px;height:26px}
+ #steps{left:0;right:0;top:auto;bottom:122px;transform:none;flex-direction:row;justify-content:space-between;gap:6px;padding:6px 8px;border:1px solid #2e2e22;border-left:none;border-right:none;border-radius:0;box-shadow:0 -6px 18px #0006}
+ #steps button{flex:1 1 0;width:auto;min-width:0;min-height:38px;flex-direction:row;gap:5px;border-radius:10px;font-size:9.5px;padding:4px 2px}
+ #steps button b{font-size:13px}
+ #dock{bottom:0;height:44dvh;border-radius:18px 18px 0 0;border-left:none;border-top:1px solid #33332a;padding-bottom:10px;box-shadow:0 -20px 44px #000a}
+ body.panel-open #steps{bottom:calc(44dvh + 2px)}
+ body.panel-open #laybar{display:none}
+ body.panel-open #bbar{display:none}
+}
 </style></head><body><div id="splash"><div class="spl-logo">مصمم المطابخ</div><div class="spl-ring"></div><div class="spl-tip">جاري التحميل…</div></div>
 <div id="app">
 <header><div id="brand"><i></i><div><span data-i="title">مصمم المطابخ</span><small data-i="sub">ألوميتال · مجاني بدون تسجيل</small></div></div>
@@ -2142,7 +2156,7 @@ function selBar(){
   (u.kind==='appliance'?apInfo(u):'')+'<div class="row" style="align-items:center"><div class="stp"><button id="wm">−</button><input id="wv" type="number" value="'+u.w+'" inputmode="numeric"><button id="wp">+</button></div>'+
   '<button class="btn sm" id="bcls">اقفل الضلف</button><button class="btn sm" id="bst">سحّاب ستانلس</button><button class="btn sm" id="shm">− أرفف</button><button class="btn sm" id="shv" style="pointer-events:none">'+((u.sh)||0)+'</button><button class="btn sm" id="shp">+ أرفف</button><button class="btn sm" id="bdiv">▥ '+t('div')+' '+((u.div||0))+'</button><button class="btn sm" id="bshp">⧉ '+t('applyShape')+'</button><button class="btn sm" id="brot">↻ '+t('rot')+'</button><button class="btn sm" id="bdup">⧉ '+t('dup')+'</button><button class="btn sm" id="biso">'+(S.iso===u.id?'◉ عزل':'◎ عزل')+'</button><button class="btn sm" id="bhide">'+(u.hid?'👁 إظهار':'🚫 إخفاء')+'</button><button class="btn sm" id="block">'+(u.lock?'🔒 مقفول':'🔓 قفل')+'</button><button class="btn sm" id="bnc">'+(u.nc?'▭ بدون رخام':'▬ رخام')+'</button><button class="btn sm" id="bdel">🗑 '+t('del')+'</button></div>'+
   (LAYER(u.kind)!=='o'&&u.kind!=='fridge'?'<div class="lb">'+t('color')+'</div>'+sw(FR,u.col||S.front,'swu'):'')+'</div>'}
-function setPanel(o){$('dock').classList.toggle('on',o);$('bd').classList.toggle('on',o);try{const ut=document.getElementById('utb');if(ut)ut.style.display=o?'none':'';const tb=document.getElementById('tbar');if(tb)tb.style.display=o?'none':''}catch(e){}}
+function setPanel(o){$('dock').classList.toggle('on',o);$('bd').classList.toggle('on',o);try{document.body.classList.toggle('panel-open',!!o)}catch(e){}try{const ut=document.getElementById('utb');if(ut)ut.style.display=o?'none':'';const tb=document.getElementById('tbar');if(tb)tb.style.display=o?'none':''}catch(e){}}
 function renderDock(keepScroll){
  const sc=dock.scrollTop;let h='';
  const PH='<div class="phead"><div class="t">'+t('s'+step)+'<small>'+step+' / 4</small></div><button id="dxc" aria-label="close">×</button></div>';
