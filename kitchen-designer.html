@@ -1876,11 +1876,20 @@ function render3(){
  const rc=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
  function ray(e){const r=cv.getBoundingClientRect();rc.setFromCamera(new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1),cam)}
  function hitUnit(e){ray(e);const hs=rc.intersectObjects(unitsG.children,true);if(!hs.length)return null;let o=hs[0].object;while(o&&!(o.userData&&o.userData.uid))o=o.parent;return o?find(o.userData.uid):null}
+ function hitUnit2(e){
+  const u=hitUnit(e);if(u)return u;
+  const p=floorPt(e);if(!p)return null;
+  const X=p.x*100,Z=p.z*100;let best=null,bd=1e9;
+  S.units.forEach(o=>{if(o.hid)return;const f=foot(o);
+   const dx=Math.max(f.x0-X,0,X-f.x1),dz=Math.max(f.y0-Z,0,Z-f.y1);
+   const d=Math.hypot(dx,dz);if(d<bd){bd=d;best=o}});
+  return (best&&bd<=30)?best:null
+ }
  function floorPt(e){ray(e);const p=new THREE.Vector3();return rc.ray.intersectPlane(plane,p)?p:null}
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});tap={x:e.clientX,y:e.clientY,t:Date.now(),m:false,u:null};
   if(pts.size===1&&!walk.on&&R3){ray(e);const cs=rc.intersectObjects(unitsG.children,true);let circ=null;for(const h of cs){let o=h.object;if(o.userData&&o.userData.circ){circ=o;break}}
    if(circ){const g=unitsG.children.find(x=>x.userData.uid===circ.userData.circ.uid);const f=g&&g.userData.faces&&g.userData.faces[circ.userData.circ.idx];if(f){f.open=!f.open;(UOPEN[circ.userData.circ.uid]=UOPEN[circ.userData.circ.uid]||[])[circ.userData.circ.idx]=f.open;animOpen()}tap=null;return}}
-  if(pts.size===1&&!walk.on&&R3){const u=hitUnit(e);if(u&&!u.lock){tap.u=u;const p=floorPt(e);ud={u,moved:false,ox:p?u.x-p.x*100:0,oy:p?u.y-p.z*100:0}}}
+  if(pts.size===1&&!walk.on&&R3){const u=hitUnit2(e);if(u&&!u.lock){tap.u=u;const p=floorPt(e);ud={u,moved:false,ox:p?u.x-p.x*100:0,oy:p?u.y-p.z*100:0}}}
   if(pts.size===2){ud=null;const p=[...pts.values()];pd=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}});
  cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
   if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>6)tap.m=true;
