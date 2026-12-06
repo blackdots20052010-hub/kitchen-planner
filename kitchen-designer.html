@@ -1634,6 +1634,17 @@ function drawSt(g,w,d,h,pl){
   B(bw*0.8,0.014,0.022,sm,0,yy+0.058,bd/2+0.014,g)
  }
 }
+
+function drawShelves(g,u,w,d,y0,hh,bm){
+ const n=u.sh||0;if(n<=0)return;
+ const bd=Math.max(0.02,d-0.06),bw=Math.max(0.02,w-2*PT_-0.012);
+ const bmS=mat(shadeHex(u.col||S.front,1.14),{r:0.72});
+ for(let i=1;i<=n;i++){const y=y0+hh*i/(n+1);B(bw,0.018,bd,bmS,0,y,-0.005,g)}
+}
+function backPanel(g,w,d,y0,hh,bm){
+ if(S.mk&&S.mk.back===0)return;
+ B(Math.max(0.02,w-2*PT_),Math.max(0.02,hh),0.006,bm,0,y0+hh/2,-d/2+0.004,g)
+}
 function mkUnit(u){
  const M=0.01,g=new THREE.Group(),w=u.w*M,d=u.d*M,h=u.h*M,e=(u.e||0)*M;
  const col=u.col||S.front,UM=unitMat(u),fm=matF(col,UM.mA),fmB=matF(col,UM.mB),frM=frMat(col),bm=mat(shade(col,0.9).replace(/rgb\((\d+),(\d+),(\d+)\)/,(m,a,b,c)=>'#'+[a,b,c].map(v=>(+v).toString(16).padStart(2,'0')).join('')),{r:0.7}),k=u.kind;
@@ -1647,7 +1658,7 @@ function mkUnit(u){
   const pl=0.1,ct=0.03,bh=h-pl-ct;
   B(w-0.02,pl,d-0.06,mat('#2b2a27'),0,pl/2,-0.02,g);
   const PT2=PT_;const carc2=(y0c,hhc)=>{B(PT2,hhc,d,bm,-w/2+PT2/2,y0c+hhc/2,0,g);B(PT2,hhc,d,bm,w/2-PT2/2,y0c+hhc/2,0,g);B(Math.max(0.01,w-2*PT2),PT2,d,bm,0,y0c+PT2/2,0,g);B(Math.max(0.01,w-2*PT2),PT2,d,bm,0,y0c+hhc-PT2/2,0,g)};
-  carc2(pl,bh);
+  carc2(pl,bh);backPanel(g,w,d,pl,bh,bm);if(k!=='drawer'&&k!=='mix')drawShelves(g,u,w,d,pl,bh,bm);
   const fz=d/2+DT_/2+0.001;
   if(k==='drawer'){const n=u.drawers||3,dh=bh/n;for(let i=0;i<n;i++){if(dh>0.1)doorFace(g,w,dh,DT_,0,pl+dh*i+dh/2,fz,fm,frM);else B(w,dh,DT_,fm,0,pl+dh*i+dh/2,fz,g);handle(g,0,pl+dh*i+dh*0.78,fz,false,Math.min(0.3,w*0.5))}}
   else if(k==='mix'){const nd=u.drawers||3,dd=bh*0.58,ndh=dd/nd;
@@ -1665,7 +1676,7 @@ function mkUnit(u){
   if(k==='sink'){B(w*0.55,0.004,d*0.6,mat('#8c99a3',{m:0.7,r:0.3}),-w*0.08,h+0.001,0,g);const tp=new THREE.Mesh(new THREE.CylinderGeometry(0.013,0.013,0.2,8),mat('#aeb2b8',{m:0.9,r:0.2}));tp.position.set(w*0.32,h+0.1,-d*0.28);g.add(tp);B(0.015,0.015,0.1,mat('#aeb2b8',{m:0.9}),w*0.32,h+0.2,-d*0.23,g)}
   if(k==='hob'){const hb=mat('#111');[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(p=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.006,16),hb);c.position.set(p[0]*Math.min(0.15,w*0.22),h+0.004,p[1]*0.12);g.add(c)})}
  }else if(k==='wall'){
-  {const PT3=PT_;const c3=(y0c,hhc)=>{B(PT3,hhc,d,bm,-w/2+PT3/2,y0c+hhc/2,0,g);B(PT3,hhc,d,bm,w/2-PT3/2,y0c+hhc/2,0,g);B(Math.max(0.01,w-2*PT3),PT3,d,bm,0,y0c+PT3/2,0,g);B(Math.max(0.01,w-2*PT3),PT3,d,bm,0,y0c+hhc-PT3/2,0,g)};c3(e,h)}const fz=d/2+DT_/2+0.001,n=u.doors||1,dw=w/n;
+  {const PT3=PT_;const c3=(y0c,hhc)=>{B(PT3,hhc,d,bm,-w/2+PT3/2,y0c+hhc/2,0,g);B(PT3,hhc,d,bm,w/2-PT3/2,y0c+hhc/2,0,g);B(Math.max(0.01,w-2*PT3),PT3,d,bm,0,y0c+PT3/2,0,g);B(Math.max(0.01,w-2*PT3),PT3,d,bm,0,y0c+hhc-PT3/2,0,g)};c3(e,h);backPanel(g,w,d,e,h,bm);drawShelves(g,u,w,d,e,h,bm)}const fz=d/2+DT_/2+0.001,n=u.doors||1,dw=w/n;
   const hh=k==='micro'?h*0.55:h;
   if(k==='micro'){B(w-0.02,h-hh-0.01,0.02,mat('#1a1a1a',{r:0.35}),0,e+hh+(h-hh)/2,d/2-0.02,g);B(w-0.03,0.012,d-0.03,mat('#2b2b2b'),0,e+hh,fz-0.02,g)}
   for(let i=0;i<n;i++){doorFace(g,dw,hh,DT_,-w/2+dw*i+dw/2,e+hh/2,fz,fm,frM,u.glass?mat('#cfe3ee',{a:0.55,r:0.1}):null);if(UM.mA.seam&&!u.glass)seamL(g,-w/2+dw*i+dw/2,e+hh*0.5,dw*0.96,fz);
@@ -1731,6 +1742,7 @@ function mkLay(g,u,o){
   B(Math.max(0.01,w-2*PT),PT,d,bm,0,y0c+PT/2,0,g);B(Math.max(0.01,w-2*PT),PT,d,bm,0,y0c+hhc-PT/2,0,g)};
  if(base){B(w-0.02,pl,d-0.06,mat('#2b2a27'),0,pl/2,-0.02,g);carc(pl,bh)}
  else{carc(e,h)}
+ backPanel(g,w,d,base?pl:e,base?bh:h,bm);drawShelves(g,u,w,d,base?pl:e,base?bh:h,bm);
  const cols=layCols(u),n=cols.length,cw=w/n,fz=d/2+DT_/2+0.001;
  const seamM=new THREE.MeshStandardMaterial({color:fm.color.clone().multiplyScalar(0.42),roughness:0.85}),seam=(x,y,sw,sh)=>B(sw,sh,0.0016,seamM,x,y,fz+0.0096,g);
  cols.forEach((toks,ci)=>{
@@ -2096,7 +2108,7 @@ function selBar(){
  const u=find(sel);if(!u)return '';
  return '<div id="selbar"><div class="t"><span>#'+num(u)+' '+uname(u)+' '+u.w+'×'+u.d+'</span><button class="btn sm" id="selx">✕</button></div>'+
   (u.kind==='appliance'?apInfo(u):'')+'<div class="row" style="align-items:center"><div class="stp"><button id="wm">−</button><input id="wv" type="number" value="'+u.w+'" inputmode="numeric"><button id="wp">+</button></div>'+
-  '<button class="btn sm" id="bcls">اقفل الضلف</button><button class="btn sm" id="bst">سحّاب ستانلس</button><button class="btn sm" id="bdiv">▥ '+t('div')+' '+((u.div||0))+'</button><button class="btn sm" id="bshp">⧉ '+t('applyShape')+'</button><button class="btn sm" id="brot">↻ '+t('rot')+'</button><button class="btn sm" id="bdup">⧉ '+t('dup')+'</button><button class="btn sm" id="biso">'+(S.iso===u.id?'◉ عزل':'◎ عزل')+'</button><button class="btn sm" id="bhide">'+(u.hid?'👁 إظهار':'🚫 إخفاء')+'</button><button class="btn sm" id="block">'+(u.lock?'🔒 مقفول':'🔓 قفل')+'</button><button class="btn sm" id="bnc">'+(u.nc?'▭ بدون رخام':'▬ رخام')+'</button><button class="btn sm" id="bdel">🗑 '+t('del')+'</button></div>'+
+  '<button class="btn sm" id="bcls">اقفل الضلف</button><button class="btn sm" id="bst">سحّاب ستانلس</button><button class="btn sm" id="shm">− أرفف</button><button class="btn sm" id="shv" style="pointer-events:none">'+((u.sh)||0)+'</button><button class="btn sm" id="shp">+ أرفف</button><button class="btn sm" id="bdiv">▥ '+t('div')+' '+((u.div||0))+'</button><button class="btn sm" id="bshp">⧉ '+t('applyShape')+'</button><button class="btn sm" id="brot">↻ '+t('rot')+'</button><button class="btn sm" id="bdup">⧉ '+t('dup')+'</button><button class="btn sm" id="biso">'+(S.iso===u.id?'◉ عزل':'◎ عزل')+'</button><button class="btn sm" id="bhide">'+(u.hid?'👁 إظهار':'🚫 إخفاء')+'</button><button class="btn sm" id="block">'+(u.lock?'🔒 مقفول':'🔓 قفل')+'</button><button class="btn sm" id="bnc">'+(u.nc?'▭ بدون رخام':'▬ رخام')+'</button><button class="btn sm" id="bdel">🗑 '+t('del')+'</button></div>'+
   (LAYER(u.kind)!=='o'&&u.kind!=='fridge'?'<div class="lb">'+t('color')+'</div>'+sw(FR,u.col||S.front,'swu'):'')+'</div>'}
 function setPanel(o){$('dock').classList.toggle('on',o);$('bd').classList.toggle('on',o);try{const ut=document.getElementById('utb');if(ut)ut.style.display=o?'none':'';const tb=document.getElementById('tbar');if(tb)tb.style.display=o?'none':''}catch(e){}}
 function renderDock(keepScroll){
@@ -2104,6 +2116,9 @@ function renderDock(keepScroll){
  const PH='<div class="phead"><div class="t">'+t('s'+step)+'<small>'+step+' / 4</small></div><button id="dxc" aria-label="close">×</button></div>';
  if(step===1){
   h='<div class="row"><label class="f">'+t('w')+'<input id="rw" type="number" inputmode="numeric" value="'+S.room.w+'"></label><label class="f">'+t('d')+'<input id="rd" type="number" inputmode="numeric" value="'+S.room.d+'"></label><label class="f">'+t('h')+'<input id="rh" type="number" inputmode="numeric" value="'+S.room.h+'"></label></div>'+
+  '<div class="lb">خامة المطبخ</div><div class="chips" id="mkmat"><button data-m="alu" class="'+(((S.mk&&S.mk.m)||'alu')==='alu'?'on':'')+'">ألوميتال</button><button data-m="mdf" class="'+((S.mk&&S.mk.m)==='mdf'?'on':'')+'">MDF</button><button data-m="fib" class="'+((S.mk&&S.mk.m)==='fib'?'on':'')+'">فيبر</button></div>'+
+  '<div class="lb">نوع المطبخ</div><div class="chips" id="mktype"><button data-y="mod" class="'+(((S.mk&&S.mk.type)||'mod')==='mod'?'on':'')+'">مودرن</button><button data-y="classic" class="'+((S.mk&&S.mk.type)==='classic'?'on':'')+'">كلاسيك</button><button data-y="minimal" class="'+((S.mk&&S.mk.type)==='minimal'?'on':'')+'">مينيمال</button></div>'+
+  '<div class="lb">ظهر الوحدات</div><div class="chips" id="mkback"><button data-b="1" class="'+((!S.mk||S.mk.back!==0)?'on':'')+'">بظهر</button><button data-b="0" class="'+((S.mk&&S.mk.back===0)?'on':'')+'">من غير ظهر</button></div>'+
   '<div class="tip">'+t('roomTip')+'</div><div class="lb">'+t('tpl')+'</div><div class="chips" id="tpls"><button data-t="">'+t('tEmpty')+'</button><button data-t="straight">'+t('tStraight')+'</button><button data-t="L">'+t('tL')+'</button><button data-t="U">'+t('tU')+'</button><button data-t="island">'+t('tIsl')+'</button></div>'+
   '<div class="row nav"><button class="btn y" id="n1">'+t('next')+' ←</button></div>'}
  if(step===2){
@@ -2154,6 +2169,10 @@ function bindDock(){
   const apply=()=>{const w=+q('rw').value,d=+q('rd').value,h=+q('rh').value;snap();if(w>=100&&w<=2000)S.room.w=w;if(d>=100&&d<=2000)S.room.d=d;if(h>=200&&h<=450)S.room.h=h;S.units.forEach(u=>fitUnit(u,u.x,u.y,true));save();if(view==='2d')render2();else{build3();frame3();render3()}};
   ['rw','rd','rh'].forEach(i=>q(i).addEventListener('change',apply));
   q('tpls').onclick=e=>{const b=e.target.closest('button');if(!b)return;relayout(b.dataset.t||'')};
+  const mkSet=()=>{save();if(view==='2d')render2();else{build3();render3()}renderDock(true)};
+  if(q('mkmat'))q('mkmat').onclick=e=>{const b=e.target.closest('button');if(!b)return;snap();S.mk=S.mk||{};S.mk.m=b.dataset.m;mkSet()};
+  if(q('mktype'))q('mktype').onclick=e=>{const b=e.target.closest('button');if(!b)return;snap();S.mk=S.mk||{};S.mk.type=b.dataset.y;mkSet()};
+  if(q('mkback'))q('mkback').onclick=e=>{const b=e.target.closest('button');if(!b)return;snap();S.mk=S.mk||{};S.mk.back=+b.dataset.b;mkSet()};
   q('n1').onclick=()=>go(2)}
  if(step===2||step===3){
   const u=find(sel);if(u){
@@ -2168,6 +2187,8 @@ function bindDock(){
    if(q('bcls'))q('bcls').onclick=()=>{closeFaces(sel)};
    if(q('bst'))q('bst').onclick=()=>{if(!BASEISH(u.kind)){alert('الرفوف الستانلس بتتركب في الوحدات السفلية (قاعدة، حوض، بوتاجاز)');return}snap();u.st=!u.st;save();refresh()};
    if(q('bdiv'))q('bdiv').onclick=()=>{snap();u.div=((u.div||0)+1)%5;save();refresh()};
+   if(q('shm'))q('shm').onclick=()=>{snap();u.sh=Math.max(0,(u.sh||0)-1);save();refresh()};
+   if(q('shp'))q('shp').onclick=()=>{snap();u.sh=Math.min(6,(u.sh||0)+1);save();refresh()};
    if(q('bnc'))q('bnc').onclick=()=>{snap();u.nc=!u.nc;save();refresh()};
    if(q('bshp'))q('bshp').onclick=()=>{snap();S.units.forEach(x=>{if(x.kind===u.kind&&x!==u){x.doors=u.doors;x.drawers=u.drawers;x.div=u.div;x.glass=u.glass}});save();refresh();toast(t('shapeDone'))};
    q('selx').onclick=()=>{sel=0;refresh()};
