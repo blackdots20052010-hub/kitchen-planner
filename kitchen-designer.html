@@ -261,6 +261,19 @@ body.sp-closed #spTab{left:0}
 .spl-ring{width:34px;height:34px;border-radius:50%;border:3px solid #33332a;border-top-color:#f5c518;animation:splspin .8s linear infinite}
 @keyframes splspin{to{transform:rotate(360deg)}}
 .spl-tip{color:#9a9a86;font-size:12px}
+
+#laybar{position:fixed;left:0;right:0;bottom:122px;z-index:56;display:flex;gap:6px;padding:7px 8px;background:#f7f5efee;border-top:1px solid #e3ddca;border-bottom:1px solid #e3ddca;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#laybar button{flex:0 0 auto;min-width:72px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid #e6e2d6;border-radius:12px;padding:5px 6px;font:inherit;color:#15130f}
+#laybar button svg{width:36px;height:29px;stroke:#8d8d7a;stroke-width:2;fill:none}
+#laybar button b{font-size:10.5px;font-weight:800;white-space:nowrap}
+#laybar button:active{border-color:#f5c518;background:#fffbe8}
+@media(max-width:700px){
+ body.side #stage{inset:0}
+ #sidep{width:76px;background:#15150ff2;z-index:34;box-shadow:6px 0 20px #0008}
+ #spTab{left:76px}
+ body.sp-closed #spTab{left:0}
+ #dock{width:100%;max-width:100%}
+}
 </style></head><body><div id="splash"><div class="spl-logo">مصمم المطابخ</div><div class="spl-ring"></div><div class="spl-tip">جاري التحميل…</div></div>
 <div id="app">
 <header><div id="brand"><i></i><div><span data-i="title">مصمم المطابخ</span><small data-i="sub">ألوميتال · مجاني بدون تسجيل</small></div></div>
@@ -2741,6 +2754,24 @@ applyLang();
 
 /* ---------- icon bars ---------- */
 
+
+/* ---------- layout quick bar (5 big buttons above the canvas) ---------- */
+const LAYB=[
+ ['','غرفة فاضية','<rect x="6" y="6" width="48" height="36" rx="2"/><path d="M6 42h48" stroke-dasharray="3 3"/>'],
+ ['straight','حيطة واحدة','<rect x="6" y="6" width="48" height="36" rx="2"/><rect x="12" y="8" width="36" height="7" rx="1" fill="#f5c518" stroke="none"/>'],
+ ['L','حيطتين L','<rect x="6" y="6" width="48" height="36" rx="2"/><rect x="12" y="8" width="30" height="7" rx="1" fill="#f5c518" stroke="none"/><rect x="8" y="15" width="7" height="21" rx="1" fill="#f5c518" stroke="none"/>'],
+ ['U','٣ حيطان U','<rect x="6" y="6" width="48" height="36" rx="2"/><rect x="12" y="8" width="36" height="7" rx="1" fill="#f5c518" stroke="none"/><rect x="8" y="15" width="7" height="20" rx="1" fill="#f5c518" stroke="none"/><rect x="45" y="15" width="7" height="20" rx="1" fill="#f5c518" stroke="none"/>'],
+ ['island','جزيرة','<rect x="6" y="6" width="48" height="36" rx="2"/><rect x="12" y="8" width="36" height="7" rx="1" fill="#f5c518" stroke="none"/><rect x="22" y="26" width="16" height="9" rx="1" fill="#f5c518" stroke="none"/>']
+];
+function buildLayBar(){
+ if(document.getElementById('laybar'))return;
+ const el=document.createElement('div');el.id='laybar';
+ el.innerHTML=LAYB.map(c=>'<button data-l="'+c[0]+'"><svg viewBox="0 0 60 48">'+c[2]+'</svg><b>'+c[1]+'</b></button>').join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  try{relayout(b.dataset.l);setPanel(false);toast('تم ترتيب الوحدات جوه نفس الغرفة')}catch(err){toast('مش قادر أرص')}});
+ document.body.appendChild(el);
+}
+
 /* ---------- layouts page ---------- */
 const LAYCARDS=[
  ['','غرفة فاضية','من غير وحدات','<rect x="6" y="6" width="48" height="36" rx="2"/><path d="M6 42h48" stroke-dasharray="3 3"/>'],
@@ -2882,7 +2913,7 @@ function utbUp(){
  el.style.top=Math.max(8,Math.round(fbt-8-H))+'px';
 }
 
-buildBars();buildUTB();wizWire();updBadge();
+buildBars();buildUTB();buildLayBar();wizWire();updBadge();
 setTimeout(function(){try{if(!_q.get('mk')){step=1;setPanel(true);renderDock()}}catch(e){}},400);
 if(qs.get('step'))go(+qs.get('step'));
 if(qs.get('sel')){const uu=S.units[+qs.get('sel')];sel=uu?uu.id:0;renderDock(true)}
