@@ -294,6 +294,13 @@ body.sp-closed #spTab{left:0}
 .summ .sr span{font-size:10.5px;color:#6b6455}
 .summ .sr b{font-size:13px;color:#15130f}
 .summ .sr.tot{grid-column:1/-1;background:#fff6d6;border-color:#f0d97a}
+
+.summ .wch{display:inline-flex;gap:5px}
+.summ .wch button{font:800 12px/1 inherit;padding:5px 9px;border-radius:9px;border:1px solid #d8d0b4;background:#fff;color:#15130f}
+.summ .wch button.on{background:#f5c518;border-color:#e0b100}
+.shwrap{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.shc{display:flex;flex-direction:column;gap:4px}
+.shc .sht{font-size:11px;color:#5b5546;font-weight:800}
 </style></head><body><div id="splash"><div class="spl-logo">مصمم المطابخ</div><div class="spl-ring"></div><div class="spl-tip">جاري التحميل…</div></div>
 <div id="app">
 <header><div id="brand"><i></i><div><span data-i="title">مصمم المطابخ</span><small data-i="sub">ألوميتال · مجاني بدون تسجيل</small></div></div>
@@ -2384,24 +2391,71 @@ function barsHTML(rows){
  return h+'</table><p style="color:#6b675c;font-size:12px">'+t('barsNote')+'</p>'}
 
 function cutSumm(){
- const rows=cutRows();let m=0,area=0,q=0;
- rows.forEach(r=>{m+=r.l*r.q/1000;area+=r.l*r.w*r.q/1e6;q+=r.q});
- const waste=0.15,req=area*(1+waste);
- const top=S.units.filter(u=>BASEISH(u.kind)).reduce((a,u)=>a+(u.w*u.d)/10000,0);
- const cw=(S.room&&S.room.w?1:1);
+ const rows=cutRows();const cs=cutSheetCount(rows);
+ const realWaste=cs.pack?Math.max(0,1-(cs.area/(cs.pack*cs.sw))):0;
+ const wp=Math.round(cs.w*100);
  return '<div class="summ">'+
-  '<div class="sr"><span>إجمالي أطوال القطع</span><b>'+m.toFixed(1)+' م</b></div>'+
-  '<div class="sr"><span>عدد القطع</span><b>'+q+'</b></div>'+
-  '<div class="sr"><span>مساحة الألواح (صافي)</span><b>'+area.toFixed(2)+' م²</b></div>'+
-  '<div class="sr"><span>الهالك '+Math.round(waste*100)+'٪</span><b>+'+((req-area)).toFixed(2)+' م²</b></div>'+
-  '<div class="sr tot"><span>ألواح مطلوبة (مع الهالك)</span><b>'+req.toFixed(2)+' م² · ~'+Math.max(1,Math.ceil(req/(2.44*1.22)))+' لوح</b></div>'+
-  '<div class="sr"><span>مساحة السطح (الرخام)</span><b>'+top.toFixed(2)+' م²</b></div>'+
+  '<div class="sr"><span>إجمالي أطوال القطع</span><b>'+rows.reduce(function(a,r){return a+r.l*r.q/1000},0).toFixed(1)+' م</b></div>'+
+  '<div class="sr"><span>عدد القطع</span><b>'+rows.reduce(function(a,r){return a+r.q},0)+'</b></div>'+
+  '<div class="sr"><span>مساحة القطع (صافي)</span><b>'+cs.area.toFixed(2)+' م²</b></div>'+
+  '<div class="sr"><span>مقاس اللوح</span><b>2.44 × 1.22 م = 2.98 م²</b></div>'+
+  '<div class="sr tot"><span>عدد الألواح المطلوبة</span><b style="font-size:20px">'+cs.need+' لوح</b></div>'+
+  '<div class="sr"><span>الهالك الفعلي من خطة التقطيع</span><b>'+(realWaste*100).toFixed(1)+'٪</b></div>'+
+  '<div class="sr"><span>مساحة السطح (الرخام)</span><b>'+S.units.filter(function(u){return BASEISH(u.kind)}).reduce(function(a,u){return a+(u.w*u.d)/10000},0).toFixed(2)+' م²</b></div>'+
+  '<div class="sr" style="grid-column:1/-1"><span>هامش الهالك المستخدم في حساب الألواح</span><b><span class="wch"><button data-w="0.06" class="'+(wp===6?'on':'')+'">٦٪</button><button data-w="0.10" class="'+(wp===10?'on':'')+'">١٠٪</button><button data-w="0.15" class="'+(wp===15?'on':'')+'">١٥٪</button></span></b></div>'+
  '</div>';
 }
 
+function packSheets(rows){
+ const SW=2440,SH=1220,pieces=[];
+ rows.forEach(function(r){for(var i=0;i<r.q;i++)pieces.push({n:r.n,l:r.l,w:r.w})});
+ pieces.sort(function(a,b){return (b.l*b.w)-(a.l*a.w)});
+ function mk(){return {rows:[],usedH:0,items:[]}}
+ function fit(sh,p,rot){
+  var l=rot?p.w:p.l,w=rot?p.l:p.w;
+  if(w>SH||l>SW)return false;
+  for(var i=0;i<sh.rows.length;i++){var row=sh.rows[i];if(row.h>=w&&row.x+l<=SW){row.items.push({n:p.n,l:l,w:w,x:row.x,y:row.y,rot:rot});row.x+=l;return true}}
+  if(sh.usedH+w<=SH){sh.rows.push({y:sh.usedH,h:w,x:l,items:[{n:p.n,l:l,w:w,x:0,y:sh.usedH,rot:rot}]});sh.usedH+=w;return true}
+  return false;
+ }
+ var out=[];
+ pieces.forEach(function(p){var ok=false;
+  for(var i=0;i<out.length;i++){var sh=out[i];if(fit(sh,p,false)){ok=true;break}if(fit(sh,p,true)){ok=true;break}}
+  if(!ok){var s2=mk();if(fit(s2,p,false)||fit(s2,p,true))out.push(s2)}});
+ out.forEach(function(sh){sh.items=[];sh.rows.forEach(function(r){r.items.forEach(function(it){sh.items.push(it)})})});
+ return out;
+}
+function sheetWaste(sh){var A=2440*1220,a=0;sh.items.forEach(function(it){a+=it.l*it.w});return Math.max(0,1-a/A)}
+function svgSheet(sh){
+ var SW=2440,SH=1220,W=320,H=Math.round(320*SH/SW);
+ var o='<svg viewBox="0 0 '+SW+' '+SH+'" width="'+W+'" height="'+H+'" style="background:#f7f4ea;border:1px solid #c9c2ab;border-radius:4px">';
+ sh.items.forEach(function(it){
+  o+='<rect x="'+it.x+'" y="'+it.y+'" width="'+it.l+'" height="'+it.w+'" fill="#e6dcc0" stroke="#8a7f5e" stroke-width="6"/>';
+  o+='<text x="'+(it.x+it.l/2)+'" y="'+(it.y+it.w/2+14)+'" font-size="50" text-anchor="middle" fill="#3a3527" font-family="Tahoma,Arial">'+t(it.n)+'</text>';
+  o+='<text x="'+(it.x+it.l/2)+'" y="'+(it.y+it.w/2+76)+'" font-size="38" text-anchor="middle" fill="#6b6455" font-family="Tahoma,Arial">'+it.l+'x'+it.w+'</text>';
+ });
+ return o+'</svg>';
+}
+function cutSheetCount(rows){
+ var SWm=2.44*1.22,a=0;rows.forEach(function(r){a+=r.l*r.w*r.q/1e6});
+ var w=(S.waste==null?0.15:+S.waste);
+ var pack=packSheets(rows).length;
+ return {need:Math.max(pack,Math.ceil(a*(1+w)/SWm)),pack:pack,area:a,sw:SWm,w:w};
+}
+function showSheets(){
+ var rows=cutRows(),shs=packSheets(rows),cs=cutSheetCount(rows);
+ var h='<div class="shwrap">';
+ shs.forEach(function(sh,i){h+='<div class="shc"><div class="sht">لوح '+(i+1)+' · هالك '+(sheetWaste(sh)*100).toFixed(1)+'٪</div>'+svgSheet(sh)+'</div>'});
+ for(var k=shs.length;k<cs.need;k++){h+='<div class="shc"><div class="sht">لوح '+(k+1)+' · احتياطي</div><div style="width:320px;height:160px;background:#f7f4ea;border:1px dashed #c9c2ab;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#8a7f5e;font-size:12px">فاضي (هامش هالك)</div></div>'}
+ h+='</div>';
+ var tot=cs.pack?Math.max(0,1-(cs.area/(cs.pack*cs.sw))):0;
+ modal(head('التقسيمة · '+cs.need+' لوح · هالك التقطيع '+(tot*100).toFixed(1)+'٪')+'<p style="font-size:12px;color:#555;margin:0 0 8px">اللوح 2.44 × 1.22 م. القطع مرتبة من الكبير للصغير، والتدوير ٩٠ درجة مسموح لما مفيش اتجاه عرق.</p>'+h,[{t:t('print'),f:printM},{t:'رجوع',f:function(){showCut()}},{t:t('close'),f:closeM}]);
+}
 function showCut(){if(!S.units.length){toast(t('empty'));return}
  const rows=cutRows(),sh=sheets(rows);let r='';rows.forEach((x,i)=>{r+='<tr><td>'+(i+1)+'</td><td>'+t(x.n)+'</td><td>'+x.l+'</td><td>'+x.w+'</td><td>'+x.q+'</td><td>'+x.fs.join(' / ')+'</td><td>#'+x.us.join(',#')+'</td></tr>'});
- modal(head(t('cTitle'))+cutSumm()+'<table class="wide"><tr><th>#</th><th>'+t('part')+'</th><th>'+t('len')+'</th><th>'+t('wid')+'</th><th>'+t('qty')+'</th><th>'+t('finish')+'</th><th>'+t('unit')+'</th></tr>'+r+'</table>'+barsHTML(rows)+'<p><b>'+sh.n+' '+t('pieces')+' · ~'+sh.sh+' '+t('sheets')+'</b></p><p style="color:#444;line-height:1.7">'+t('cutNote')+'</p>',[{t:'CSV',f:()=>{let c='part,length_mm,width_mm,qty,finish,units\n';rows.forEach(x=>{c+=x.n+','+x.l+','+x.w+','+x.q+',"'+x.fs.join(' / ')+'","'+x.us.join(' ')+'"\n'});dlBlob(new Blob(['\ufeff'+c],{type:'text/csv'}),'cut-list.csv')}},{t:t('print'),f:printM},{t:t('close'),f:closeM}])}
+ modal(head(t('cTitle'))+cutSumm()+'<table class="wide"><tr><th>#</th><th>'+t('part')+'</th><th>'+t('len')+'</th><th>'+t('wid')+'</th><th>'+t('qty')+'</th><th>'+t('finish')+'</th><th>'+t('unit')+'</th></tr>'+r+'</table>'+barsHTML(rows)+'<p><b>'+sh.n+' '+t('pieces')+'</b></p><p style="color:#444;line-height:1.7">'+t('cutNote')+'</p>',[{t:'التقسيمة',f:function(){showSheets()}},{t:'CSV',f:function(){const cs=cutSheetCount(rows);let c='sheets_needed,'+cs.need+'\nsheet_size_mm,2440x1220\nsheet_area_m2,2.98\nwaste_percent,'+Math.round(cs.w*100)+'\npart,length_mm,width_mm,qty,finish,units\n';rows.forEach(function(x){c+=x.n+','+x.l+','+x.w+','+x.q+',"'+x.fs.join(' / ')+'","'+x.us.join(' ')+'"\n'});dlBlob(new Blob(['\ufeff'+c],{type:'text/csv'}),'cut-list.csv')}},{t:t('print'),f:printM},{t:t('close'),f:closeM}]);
+ try{var wc=document.querySelector('.wch');if(wc)wc.onclick=function(e){var b=e.target.closest('button');if(!b)return;S.waste=+b.dataset.w;save();showCut()}}catch(e){}
+}
 /* shop drawings: plan + 4 wall elevations + unit list */
 function shopCanvas(){
  const W=1600,H=1260,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
