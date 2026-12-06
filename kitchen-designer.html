@@ -2563,8 +2563,7 @@ function aApply(L,ctx){
  }catch(e){}
  sel=0;save();
  wizHide();setView('3d');
- requestAnimationFrame(()=>setTimeout(()=>{try{build3();frame3();render3();renderDock(true)}catch(e){}
-  const _sp=document.getElementById('splash');if(_sp){_sp.classList.add('off');setTimeout(()=>{try{_sp.remove()}catch(e){}},320)}},0));
+ try{build3();frame3();render3();renderDock(true)}catch(e){}
  setTimeout(()=>{try{orb.th=-0.30;orb.ph=1.36;orb.r=Math.max(4.4,S.room.w*0.015);render3()}catch(e){}},160);
  toast('الرصّة جاهزة: '+L.name);
 }
@@ -2893,4 +2892,6 @@ if(qs.get('lays'))setTimeout(()=>{try{openLays()}catch(e){}},600);
 if(qs.get('modal')==='shop')showShop();if(qs.get('modal')==='cut')showCut();if(qs.get('modal')==='quote')showQuote();if(qs.get('modal')==='ded')showDed();
 
 </script>
+<script>function kdSplashOff(){var s=document.getElementById('splash');if(!s)return;s.classList.add('off');setTimeout(function(){try{s.remove()}catch(e){}},300)}
+window.addEventListener('load',function(){setTimeout(kdSplashOff,120)});setTimeout(kdSplashOff,3500);</script>
 </body></html>
