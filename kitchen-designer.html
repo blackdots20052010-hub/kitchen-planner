@@ -240,6 +240,20 @@ body.sp-closed #stage{inset:0}
 #spTab{position:fixed;top:50%;transform:translateY(-50%);z-index:36;width:24px;height:70px;display:flex;align-items:center;justify-content:center;background:#f5c518;border:none;border-radius:0 12px 12px 0;box-shadow:3px 0 14px #0007;left:92px;transition:left .26s ease;padding:0}
 body.sp-closed #spTab{left:0}
 #spTab svg{width:15px;height:15px;stroke:#15130f;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+#laysPage{position:fixed;inset:0;z-index:70;background:#0f0f0a;display:none;flex-direction:column;overflow:auto}
+#laysPage.on{display:flex}
+.lphead{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#15150f;border-bottom:1px solid #2a2a20;z-index:2}
+.lphead b{color:#f2efe6;font-size:16px}
+#lpX{width:34px;height:34px;border-radius:10px;border:1px solid #34342a;background:#20201a;color:#e9e9df;font-size:20px;line-height:1}
+.lpgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.lpc{display:flex;flex-direction:column;align-items:center;gap:4px;background:#1b1b14;border:1px solid #33332a;border-radius:14px;padding:10px 8px;color:#e9e9df;font:inherit}
+.lpc svg{width:100%;max-width:112px;height:auto;stroke:#8d8d7a;stroke-width:1.4;fill:none}
+.lpc b{font-size:12.5px}
+.lpc span{font-size:10px;color:#9a9a86;text-align:center;line-height:1.25}
+.lpc:active{border-color:#f5c518}
+#sidep button.spbig{display:flex;align-items:center;justify-content:center;gap:5px;background:#f5c518;color:#15130f;border:none;font-weight:800}
+#sidep button.spbig svg{stroke:#15130f;fill:none;stroke-width:1.8}
 </style></head><body>
 <div id="app">
 <header><div id="brand"><i></i><div><span data-i="title">مصمم المطابخ</span><small data-i="sub">ألوميتال · مجاني بدون تسجيل</small></div></div>
@@ -930,7 +944,7 @@ const WA='201204433469',TEL='01155475556';
 /* ---------- i18n ---------- */
 const TX={
 ar:{title:'مصمم المطابخ',sub:'ألوميتال · مجاني بدون تسجيل',s1:'الغرفة',s2:'الوحدات',s3:'الألوان',s4:'الملخص',
- w:'العرض (سم)',d:'الطول (سم)',h:'السقف (سم)',next:'التالي',back:'رجوع',tpl:'تصميمات جاهزة',tEmpty:'فاضي',tStraight:'مستقيم',tL:'حرف L',tU:'حرف U',tIsl:'مع جزيرة',
+ w:'العرض (سم)',d:'الطول (سم)',h:'السقف (سم)',next:'التالي',back:'رجوع',tpl:'تصميمات جاهزة',tEmpty:'غرفة فاضية',tStraight:'حيطة واحدة',tL:'حيطتين L',tU:'٣ حيطان U',tIsl:'جزيرة',
  roomTip:'اكتب مقاس المطبخ بالسنتي، أو ابدأ بتصميم جاهز وعدّل عليه.',
  cAll:'الكل',cBase:'أرضية',cWall:'علوية',cTall:'طويلة وأجهزة',cAcc:'إكسسوار',cAl:'شبابيك وأبواب ألوميتال',cApp:'أجهزة',
  addTip:'اضغط على وحدة لإضافتها. اسحبها في الـ3D أو المسقط وهتلزق في الحيطة.',
@@ -1349,6 +1363,49 @@ function build(tplName){
  if(tplName==='island'){['ov60','dr60','sk120','hb60','b60'].forEach(k=>add(k,'A'));['w60','w80','hd60','w60'].forEach(k=>add(k,'A'));add('fr70','C');add('is120')}
  sel=0;
 }
+
+function placeAt(u,wall){
+ const L=wallLen(wall);
+ const occ=others(u,wall).map(o=>[along(o),along(o)+o.w]).sort((a,b)=>a[0]-b[0]);
+ let s=0;
+ for(const seg of occ){if(seg[0]>=s+u.w-0.5)break;if(seg[1]>s)s=seg[1]}
+ if(s+u.w<=L+0.5){setAlong(u,wall,s);return true}
+ return false
+}
+function relayout(tplName){
+ snap();
+ const keep=S.units.filter(u=>u.kind==='appliance'||u.usr);
+ let cabs=S.units.filter(u=>u.kind!=='appliance'&&!u.usr);
+ S.units=keep.slice();sel=0;
+ const wallsFor=u=>{
+  if(tplName==='straight')return ['A'];
+  if(tplName==='L')return ['A','C'];
+  if(tplName==='U')return ['A','D','C'];
+  return ['A','C','D']};
+ if(tplName!==''){
+  if(!cabs.length){
+   const g=k=>CAT.find(c=>c.k===k);
+   const list=tplName==='straight'?['fr70','dr60','sk120','b60','hb60','b80','w60','w80','hd60','w60']:
+    tplName==='L'?['t60','dr60','sk120','hb60','b60','w60','wg60','hd60','w60','b60','dr60','b80','fr70','w60']:
+    tplName==='U'?['b60','dr60','sk120','hb60','b60','w60','w80','hd60','w80','fr70','b60','dr60','b60','b60','dr60','b80','w60','w60']:
+    ['ov60','dr60','sk120','hb60','b60','w60','w80','hd60','w60','fr70'];
+   list.forEach(k=>{const d=g(k);if(!d)return;const u=Object.assign({},d,{id:S.nid++,e:d.e||0,rot:0,x:0,y:0,hid:0,col:null});u.cat=d.c;delete u.c;cabs.push(u)});
+  }
+  cabs.sort((a,b)=>LORD[LAYER(a.kind)]-LORD[LAYER(b.kind)]);
+  cabs.forEach(u=>{
+   if(u.kind==='island'){u.x=S.room.w/2;u.y=S.room.d/2;S.units.push(u);return}
+   let ok=false;for(const w of wallsFor(u)){if(placeAt(u,w)){ok=true;break}}
+   if(!ok){u.x=S.room.w/2;u.y=S.room.d/2}
+   S.units.push(u)});
+  if(tplName==='island'&&!S.units.some(u=>u.kind==='island')){
+   const d=CAT.find(c=>c.k==='is120');
+   if(d){const u=Object.assign({},d,{id:S.nid++,e:0,rot:0,x:S.room.w/2,y:S.room.d/2,hid:0,col:null});u.cat=d.c;delete u.c;S.units.push(u)}}
+ }
+ save();
+ if(view==='2d')render2();else{build3();frame3();render3()}
+ renderDock(true);
+}
+
 /* ---------- 2D ---------- */
 const c2=$('c2'),g2=c2.getContext('2d');let V={s:1,ox:0,oy:0},drag=null;
 function size(cv){const r=cv.parentNode.getBoundingClientRect();const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);return{w:r.width,h:r.height,dpr}}
@@ -2096,7 +2153,7 @@ function bindDock(){
  if(step===1){
   const apply=()=>{const w=+q('rw').value,d=+q('rd').value,h=+q('rh').value;snap();if(w>=100&&w<=2000)S.room.w=w;if(d>=100&&d<=2000)S.room.d=d;if(h>=200&&h<=450)S.room.h=h;S.units.forEach(u=>fitUnit(u,u.x,u.y,true));save();if(view==='2d')render2();else{build3();frame3();render3()}};
   ['rw','rd','rh'].forEach(i=>q(i).addEventListener('change',apply));
-  q('tpls').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t===''){snap();S.units=[];sel=0}else build(b.dataset.t);save();if(view!=='2d'){build3();frame3();render3()}else render2();renderDock(true)};
+  q('tpls').onclick=e=>{const b=e.target.closest('button');if(!b)return;relayout(b.dataset.t||'')};
   q('n1').onclick=()=>go(2)}
  if(step===2||step===3){
   const u=find(sel);if(u){
@@ -2611,7 +2668,7 @@ applyLang();
 (function(){
  if(document.getElementById('sidep'))return;
  const sp=document.createElement('div');sp.id='sidep';
- const lays=[['','فاضي'],['straight','مستقيم'],['L','L'],['U','U'],['island','جزيرة']];
+ const lays=[['','غرفة فاضية'],['straight','حيطة واحدة'],['L','حيطتين L'],['U','٣ حيطان U'],['island','جزيرة']];
  const ST='stroke="#d8d8c8" stroke-width="1.4" fill="none"';
  const shp=[
   ['D','ضلفة','<rect x="2" y="2" width="14" height="18" rx="1.5" '+ST+'/><circle cx="13" cy="11" r="1.1" fill="#d8d8c8"/>'],
@@ -2621,10 +2678,11 @@ applyLang();
   ['F','ستانلس','<rect x="2" y="2" width="14" height="18" rx="1.5" '+ST+'/><path d="M4 7h10M4 11h10M4 15h10" '+ST+' stroke="#9fb3c2"/>'],
   ['M','فتحة','<rect x="2" y="2" width="14" height="18" rx="1.5" '+ST+'/><rect x="5" y="5" width="8" height="8" rx="1" fill="#2a2a24" stroke="#d8d8c8" stroke-width="1.2"/>']
  ];
- sp.innerHTML='<div class="spt">رصّات</div>'+lays.map(l=>'<button data-l="'+l[0]+'">'+l[1]+'</button>').join('')+
+ sp.innerHTML='<div class="spt">رصّات</div><button data-lp="1" class="spbig"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg><span>الرصّات</span></button>'+
   '<div class="spt">أشكال وحدات</div>'+shp.map(x=>'<button data-s="'+x[0]+'" class="spb"><svg width="18" height="22" viewBox="0 0 18 22">'+x[2]+'</svg><span>'+x[1]+'</span></button>').join('');
  sp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.l!==undefined){try{build(b.dataset.l||'luxe');setPanel(false)}catch(err){}}
+  if(b.dataset.lp){try{openLays()}catch(err){}}
+  else if(b.dataset.l!==undefined){try{relayout(b.dataset.l);setPanel(false)}catch(err){}}
   else if(b.dataset.s){const u=find(sel);if(!u){toast('اختار وحدة الأول');return}
    snap();const n=Math.max(1,(u.lay||'D').split('|').length);u.lay=Array(n).fill(b.dataset.s).join('|');save();refresh()}
  });
@@ -2642,6 +2700,33 @@ applyLang();
 
 
 /* ---------- icon bars ---------- */
+
+/* ---------- layouts page ---------- */
+const LAYCARDS=[
+ ['','غرفة فاضية','من غير وحدات','<rect x="6" y="6" width="48" height="36" rx="2"/><path d="M6 42h48" stroke-dasharray="3 3"/>'],
+ ['straight','حيطة واحدة','وحدات على حيطة واحدة','<rect x="6" y="6" width="48" height="36" rx="2"/><rect x="12" y="8" width="36" height="7" rx="1" fill="#f5c518" stroke="none"/>'],
+ ['L','حيطتين L','زاوية على حيطتين','<rect x="6" y="6" width="48" height="36" rx="2"/><rect x="12" y="8" width="30" height="7" rx="1" fill="#f5c518" stroke="none"/><rect x="8" y="15" width="7" height="21" rx="1" fill="#f5c518" stroke="none"/>'],
+ ['U','٣ حيطان U','تلات حيطان + ممر','<rect x="6" y="6" width="48" height="36" rx="2"/><rect x="12" y="8" width="36" height="7" rx="1" fill="#f5c518" stroke="none"/><rect x="8" y="15" width="7" height="20" rx="1" fill="#f5c518" stroke="none"/><rect x="45" y="15" width="7" height="20" rx="1" fill="#f5c518" stroke="none"/>'],
+ ['island','جزيرة','حيطة واحدة + جزيرة','<rect x="6" y="6" width="48" height="36" rx="2"/><rect x="12" y="8" width="36" height="7" rx="1" fill="#f5c518" stroke="none"/><rect x="22" y="26" width="16" height="9" rx="1" fill="#f5c518" stroke="none"/>']
+];
+function openLays(){
+ let el=document.getElementById('laysPage');
+ if(!el){
+  el=document.createElement('div');el.id='laysPage';
+  el.innerHTML='<div class="lphead"><b>الرصّات</b><button id="lpX" aria-label="قفل">×</button></div><div class="lpgrid">'+
+   LAYCARDS.map(c=>'<button class="lpc" data-l="'+c[0]+'"><svg viewBox="0 0 60 48">'+c[3]+'</svg><b>'+c[1]+'</b><span>'+c[2]+'</span></button>').join('')+'</div>';
+  document.body.appendChild(el);
+  el.addEventListener('click',e=>{
+   const x=e.target.closest('#lpX');if(x){closeLays();return}
+   const c=e.target.closest('.lpc');if(!c)return;
+   closeLays();
+   try{relayout(c.dataset.l);setPanel(false);toast('تم ترتيب الوحدات جوه نفس الغرفة')}catch(err){toast('مش قادر أرص: '+err.message)}
+  });
+ }
+ el.classList.add('on');
+}
+function closeLays(){const el=document.getElementById('laysPage');if(el)el.classList.remove('on')}
+
 const IC={
  panel:'<svg viewBox="0 0 24 24"><path d="M4 5h6v14H4z"/><path d="M14 5h6v14h-6z"/></svg>',
  cube:'<svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 3v18M4 7.5l8 4.5 8-4.5"/></svg>',
@@ -2660,6 +2745,7 @@ const IC={
  div:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h8"/></svg>',
  color:'<svg viewBox="0 0 24 24"><path d="M12 3l7 7-7 7-7-7z"/><path d="M12 17v4"/></svg>',
  ct:'<svg viewBox="0 0 24 24"><path d="M3 8h18M3 8v3h18V8M6 11v9M18 11v9"/></svg>',
+ refresh:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.7"/><path d="M20 4v5h-5"/></svg>',
  ai:'<svg viewBox="0 0 24 24"><path d="M12 4l1.8 4.7L18.5 10l-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.3z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9z"/></svg>'
 };
 function barBtn(icon,label,fn,extra){const b=document.createElement('button');b.className='ib'+(extra||'');b.type='button';b.innerHTML=IC[icon]+'<span class="tb">'+label+'</span>';b.setAttribute('aria-label',label);b.onclick=fn;return b}
@@ -2679,6 +2765,7 @@ function buildBars(){
  add(tb,barBtn('rot','إعادة',()=>doRedo()));
  add(tb,barBtn('save','حفظ صورة للتصميم',()=>saveImg('3d')));
  add(tb,barBtn('lang','تغيير اللغة',()=>{const l=document.getElementById('lang');if(l)l.click()}));
+ const rfb=barBtn('refresh','إعادة تحميل المشهد',()=>{try{for(const k in UOPEN)delete UOPEN[k];sel=0;build3();frame3();render3();renderDock(true);toast('تم إعادة بناء المشهد')}catch(e){}});rfb.id='brefresh';add(tb,rfb);
  add(tb,barBtn('cut','قائمة القص',()=>showCut(),' y'));
  const ctb=barBtn('ct','رخام مستمر على الوحدات المتجاورة',()=>{S.cont=!S.cont;save();refresh();ctb.classList.toggle('y',!!S.cont);toast(S.cont?'رخام مستمر شغال':'رخام مستمر مقفول')});if(S.cont)ctb.classList.add('y');add(tb,ctb);
  const bb=document.getElementById('bbar');
@@ -2761,6 +2848,7 @@ if(qs.get('step'))go(+qs.get('step'));
 if(qs.get('sel')){const uu=S.units[+qs.get('sel')];sel=uu?uu.id:0;renderDock(true)}
 setView(qs.get('view')||view);
 if(qs.get('panel'))setPanel(true);
+if(qs.get('lays'))setTimeout(()=>{try{openLays()}catch(e){}},600);
 if(qs.get('modal')==='shop')showShop();if(qs.get('modal')==='cut')showCut();if(qs.get('modal')==='quote')showQuote();if(qs.get('modal')==='ded')showDed();
 
 </script>
